@@ -1,15 +1,20 @@
 
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
+
     <meta charset="UTF-8">
+
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
+
     <meta name="theme-color" content="#163b60">
 
     <title>DVTI Digital 2.0 | Solicitante</title>
 
     <style>
+
         :root {
             --azul: #163b60;
             --azul-claro: #2876b9;
@@ -168,6 +173,19 @@
             font-size: 13px;
         }
 
+        .btn-principal:hover:not(:disabled) {
+            background: var(--azul-claro);
+        }
+
+        .btn-nova {
+            background: #16834b;
+            min-height: 48px;
+        }
+
+        .btn-nova:hover:not(:disabled) {
+            background: #116b3d;
+        }
+
         .nova-solicitacao {
             display: flex;
             justify-content: space-between;
@@ -261,9 +279,15 @@
         }
 
         .status.indeferida,
-        .status.cancelada {
+        .status.cancelada,
+        .status.fora_do_prazo {
             background: #fee2e2;
             color: #991b1b;
+        }
+
+        .status.em_atendimento {
+            background: #e0e7ff;
+            color: #3730a3;
         }
 
         .detalhes {
@@ -333,6 +357,7 @@
         }
 
         @media (max-width: 700px) {
+
             .container {
                 padding: 15px;
             }
@@ -378,31 +403,46 @@
             .btn-principal {
                 min-height: 46px;
             }
+
         }
+
     </style>
+
 </head>
 
 <body>
 
     <div id="carregamento" class="carregamento">
+
         Validando acesso ao DVTI Digital...
+
     </div>
 
     <div id="sistema" hidden>
 
         <header class="topo">
+
             <div class="topo-interno">
 
                 <div class="marca">
+
                     <h1>DVTI DIGITAL</h1>
-                    <p>VERSÃO 2.0 | Portal do Solicitante</p>
+
+                    <p>
+                        VERSÃO 2.0 | Portal do Solicitante
+                    </p>
+
                 </div>
 
-                <button id="btn-sair" class="btn-sair">
+                <button id="btn-sair"
+                        class="btn-sair">
+
                     Sair
+
                 </button>
 
             </div>
+
         </header>
 
         <main class="container">
@@ -410,62 +450,97 @@
             <section class="boas-vindas">
 
                 <h2 id="saudacao">
+
                     Bem-vindo(a)!
+
                 </h2>
 
                 <p>
+
                     Portal de solicitações de transporte
                     da Prefeitura Municipal de Nova Lima.
+
                 </p>
 
                 <p id="secretaria"></p>
+
                 <p id="data-atual"></p>
 
             </section>
 
+            <!-- INDICADORES -->
+
             <section class="indicadores">
 
                 <article class="indicador">
+
                     <span>Minhas solicitações</span>
+
                     <strong id="total">—</strong>
+
                 </article>
 
                 <article class="indicador">
+
                     <span>Aguardando análise</span>
+
                     <strong id="pendentes">—</strong>
+
                 </article>
 
                 <article class="indicador">
+
                     <span>Programadas</span>
+
                     <strong id="programadas">—</strong>
+
                 </article>
 
                 <article class="indicador">
+
                     <span>Concluídas</span>
+
                     <strong id="concluidas">—</strong>
+
                 </article>
 
             </section>
+
+            <!-- NOVA SOLICITACAO -->
 
             <section class="painel nova-solicitacao">
 
                 <div>
+
                     <h3>Solicitar transporte</h3>
+
                     <p>
-                        Registre uma nova demanda de transporte
-                        para sua secretaria.
+
+                        Registre uma nova demanda de
+                        transporte para sua secretaria.
+
                     </p>
+
                     <p>
-                        Formulário em fase de integração.
+
+                        Acompanhe posteriormente o protocolo
+                        e a situação do atendimento.
+
                     </p>
+
                 </div>
 
-                <button class="btn-principal"
-                        id="btn-nova" disabled>
+                <button class="btn-principal btn-nova"
+                        id="btn-nova"
+                        type="button">
+
                     + Nova solicitação
+
                 </button>
 
             </section>
+
+            <!-- LISTAGEM DE SOLICITACOES -->
 
             <section class="painel">
 
@@ -474,8 +549,11 @@
                     <h3>Minhas solicitações</h3>
 
                     <button class="btn-principal"
-                            id="btn-atualizar">
+                            id="btn-atualizar"
+                            type="button">
+
                         Atualizar
+
                     </button>
 
                 </div>
@@ -485,7 +563,9 @@
                     <div class="campo">
 
                         <label for="busca">
+
                             Buscar protocolo
+
                         </label>
 
                         <input type="search"
@@ -497,37 +577,65 @@
                     <div class="campo">
 
                         <label for="filtro-status">
+
                             Situação da solicitação
+
                         </label>
 
                         <select id="filtro-status">
 
                             <option value="">
+
                                 Todas as situações
+
                             </option>
 
                             <option value="aguardando_analise">
+
                                 Aguardando análise
+
                             </option>
 
                             <option value="deferida">
+
                                 Deferida
+
                             </option>
 
                             <option value="programada">
+
                                 Programada
+
+                            </option>
+
+                            <option value="em_atendimento">
+
+                                Em atendimento
+
                             </option>
 
                             <option value="concluida">
+
                                 Concluída
+
                             </option>
 
                             <option value="indeferida">
+
                                 Indeferida
+
                             </option>
 
                             <option value="cancelada">
+
                                 Cancelada
+
+                            </option>
+
+                            <option value="fora_do_prazo">
+
+                                Fora do prazo
+
                             </option>
 
                         </select>
@@ -540,61 +648,101 @@
                      class="mensagem"
                      role="status"
                      aria-live="polite">
+
                     Carregando solicitações...
+
                 </div>
 
                 <div id="lista" class="lista"></div>
 
             </section>
 
+            <!-- ORIENTACOES OPERACIONAIS -->
+
             <section class="painel">
 
-                <h3>Orientações para solicitar transporte</h3>
+                <h3>
+
+                    Orientações para solicitar transporte
+
+                </h3>
 
                 <p>
-                    Observe os prazos e horários de atendimento
-                    estabelecidos pela DVTI.
+
+                    Observe os prazos e horários de
+                    atendimento estabelecidos pela DVTI.
+
                 </p>
 
                 <ul class="orientacoes">
 
                     <li>
+
                         Horário de solicitações:
-                        segunda a sexta-feira, das 08h às 17h.
+                        segunda a sexta-feira,
+                        das 08h às 17h.
+
                     </li>
 
                     <li>
+
                         Carro e motocicleta:
-                        antecedência mínima de 2 horas úteis.
+                        antecedência mínima de
+                        2 horas úteis.
+
                     </li>
 
                     <li>
+
                         Van:
-                        antecedência mínima de 3 dias úteis.
+                        antecedência mínima de
+                        3 dias úteis.
+
                     </li>
 
                     <li>
+
                         Micro-ônibus e ônibus:
-                        antecedência mínima de 5 dias úteis.
+                        antecedência mínima de
+                        5 dias úteis.
+
                     </li>
 
                     <li>
-                        Solicitações bloqueadas aos sábados,
-                        domingos e feriados.
+
+                        Solicitações bloqueadas aos
+                        sábados, domingos e feriados.
+
                     </li>
 
                     <li>
-                        Informe corretamente os horários
-                        de embarque e retorno.
+
+                        Informe corretamente os locais,
+                        datas e horários de embarque
+                        e retorno.
+
                     </li>
 
                     <li>
-                        Tolerância de 10 minutos no embarque.
+
+                        Tolerância de 10 minutos
+                        no embarque.
+
                     </li>
 
                     <li>
-                        O envio da solicitação não representa
-                        confirmação automática do atendimento.
+
+                        O envio da solicitação não
+                        representa confirmação automática
+                        do atendimento.
+
+                    </li>
+
+                    <li>
+
+                        Acompanhe a situação de sua
+                        solicitação neste portal.
+
                     </li>
 
                 </ul>
@@ -604,11 +752,17 @@
             <footer class="rodape">
 
                 Prefeitura Municipal de Nova Lima
+
                 <br>
+
                 SEMAD | Divisão Municipal de Transportes
+
                 <br>
+
                 DVTI Digital 2.0 © 2026
+
                 <br>
+
                 Ambiente em desenvolvimento e testes
 
             </footer>
@@ -617,9 +771,12 @@
 
     </div>
 
+    <!-- BIBLIOTECA SUPABASE -->
+
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
     <script src="js/supabase-config.js"></script>
+
     <script src="js/auth.js"></script>
 
     <script>
@@ -630,6 +787,8 @@
 
         let solicitacoes = [];
 
+        let consultando = false;
+
         const nomesStatus = {
 
             aguardando_analise: "Aguardando análise",
@@ -637,6 +796,8 @@
             deferida: "Deferida",
 
             programada: "Programada",
+
+            em_atendimento: "Em atendimento",
 
             concluida: "Concluída",
 
@@ -688,7 +849,9 @@
         function formatarData(data) {
 
             if (!data) {
+
                 return "Não informada";
+
             }
 
             const partes = String(data)
@@ -696,7 +859,9 @@
                 .split("-");
 
             if (partes.length !== 3) {
+
                 return data;
+
             }
 
             return partes.reverse().join("/");
@@ -731,7 +896,9 @@
 
         }
 
+        // ==========================================
         // 01. ATUALIZAR INDICADORES
+        // ==========================================
 
         function atualizarIndicadores() {
 
@@ -741,29 +908,40 @@
             );
 
             preencher(
+
                 "pendentes",
+
                 solicitacoes.filter(
                     s => s.status === "aguardando_analise"
                 ).length
+
             );
 
             preencher(
+
                 "programadas",
+
                 solicitacoes.filter(
                     s => s.status === "programada"
                 ).length
+
             );
 
             preencher(
+
                 "concluidas",
+
                 solicitacoes.filter(
                     s => s.status === "concluida"
                 ).length
+
             );
 
         }
 
-        // 02. CRIAR DETALHES DA SOLICITACAO
+        // ==========================================
+        // 02. DETALHES DA SOLICITACAO
+        // ==========================================
 
         function criarDetalhe(titulo, valor) {
 
@@ -772,7 +950,11 @@
 
             detalhe.append(
 
-                criarElemento("span", "", titulo),
+                criarElemento(
+                    "span",
+                    "",
+                    titulo
+                ),
 
                 criarElemento(
                     "strong",
@@ -786,18 +968,26 @@
 
         }
 
-        // 03. MONTAR CARTAO DE SOLICITACAO
+        // ==========================================
+        // 03. CARTAO DA SOLICITACAO
+        // ==========================================
 
         function criarCartao(solicitacao) {
 
             const cartao = criarElemento(
+
                 "article",
+
                 "solicitacao"
+
             );
 
             const topo = criarElemento(
+
                 "div",
+
                 "solicitacao-topo"
+
             );
 
             const protocolo = criarElemento(
@@ -840,45 +1030,157 @@
             detalhes.append(
 
                 criarDetalhe(
+
                     "Tipo de veículo",
+
                     nomesVeiculos[
                         solicitacao.tipo_veiculo
                     ] || solicitacao.tipo_veiculo
+
                 ),
 
                 criarDetalhe(
+
+                    "Quantidade de passageiros",
+
+                    solicitacao.quantidade_passageiros
+
+                ),
+
+                criarDetalhe(
+
+                    "Local de embarque",
+
+                    solicitacao.origem
+
+                ),
+
+                criarDetalhe(
+
+                    "Destino",
+
+                    solicitacao.destino
+
+                ),
+
+                criarDetalhe(
+
                     "Data do embarque",
+
                     formatarData(
                         solicitacao.data_embarque
                     )
+
                 ),
 
                 criarDetalhe(
+
                     "Horário de embarque",
+
                     formatarHora(
                         solicitacao.hora_embarque
                     )
+
                 ),
 
                 criarDetalhe(
-                    "Horário de retorno",
-                    formatarHora(
-                        solicitacao.hora_retorno
-                    )
+
+                    "Necessita de retorno",
+
+                    solicitacao.necessita_retorno
+                        ? "Sim"
+                        : "Não"
+
                 ),
 
                 criarDetalhe(
-                    "Quantidade de passageiros",
-                    solicitacao.quantidade_passageiros
-                ),
 
-                criarDetalhe(
-                    "Observações",
-                    solicitacao.observacoes ||
-                    "Sem observações"
+                    "Finalidade",
+
+                    solicitacao.finalidade
+
                 )
 
             );
+
+            if (solicitacao.necessita_retorno) {
+
+                detalhes.append(
+
+                    criarDetalhe(
+
+                        "Data de retorno",
+
+                        formatarData(
+                            solicitacao.data_retorno
+                        )
+
+                    ),
+
+                    criarDetalhe(
+
+                        "Horário de retorno",
+
+                        formatarHora(
+                            solicitacao.hora_retorno
+                        )
+
+                    )
+
+                );
+
+            }
+
+            detalhes.append(
+
+                criarDetalhe(
+
+                    "Observações",
+
+                    solicitacao.observacoes ||
+                    "Sem observações"
+
+                )
+
+            );
+
+            if (
+                solicitacao.status === "indeferida" &&
+                solicitacao.justificativa_indeferimento
+            ) {
+
+                detalhes.append(
+
+                    criarDetalhe(
+
+                        "Motivo do indeferimento",
+
+                        solicitacao.justificativa_indeferimento
+
+                    )
+
+                );
+
+            }
+
+            if (
+                solicitacao.status === "cancelada" &&
+                solicitacao.motivo_cancelamento
+            ) {
+
+                detalhes.append(
+
+                    criarDetalhe(
+
+                        "Motivo do cancelamento",
+
+                        solicitacao.motivo_cancelamento
+
+                    )
+
+                );
+
+            }
 
             cartao.append(topo, detalhes);
 
@@ -886,7 +1188,9 @@
 
         }
 
+        // ==========================================
         // 04. FILTRAR SOLICITACOES
+        // ==========================================
 
         function renderizarSolicitacoes() {
 
@@ -922,9 +1226,13 @@
                 lista.append(
 
                     criarElemento(
+
                         "p",
+
                         "",
+
                         "Nenhuma solicitação encontrada."
+
                     )
 
                 );
@@ -941,9 +1249,15 @@
 
         }
 
+        // ==========================================
         // 05. CONSULTAR SOLICITACOES
+        // ==========================================
 
         async function carregarSolicitacoes() {
+
+            if (consultando) return;
+
+            consultando = true;
 
             const botao =
                 elemento("btn-atualizar");
@@ -951,17 +1265,25 @@
             botao.disabled = true;
 
             exibirMensagem(
+
                 "Consultando suas solicitações..."
+
             );
 
             try {
 
                 usuarioAtual =
                     await window.DVTIAuth.exigirAcesso([
+
                         "solicitante"
+
                     ]);
 
                 if (!usuarioAtual) {
+
+                    solicitacoes = [];
+
+                    elemento("lista").replaceChildren();
 
                     elemento("sistema").hidden = true;
 
@@ -983,39 +1305,61 @@
                         .from("solicitacoes")
 
                         .select(
+
                             "id,protocolo," +
                             "solicitante_id," +
                             "tipo_veiculo," +
                             "data_embarque," +
                             "hora_embarque," +
-                            "hora_retorno," +
+                            "origem,destino,finalidade," +
                             "quantidade_passageiros," +
-                            "status,observacoes"
+                            "necessita_retorno," +
+                            "data_retorno," +
+                            "hora_retorno," +
+                            "status,observacoes," +
+                            "justificativa_indeferimento," +
+                            "motivo_cancelamento"
+
                         )
 
                         .eq(
+
                             "solicitante_id",
+
                             usuarioAtual.id
+
                         )
 
                         .order(
+
                             "data_embarque",
+
                             { ascending: false }
+
                         )
 
                         .order(
+
                             "hora_embarque",
+
                             { ascending: false }
+
                         )
 
                         .order(
+
                             "id",
+
                             { ascending: false }
+
                         )
 
                         .range(
+
                             inicio,
+
                             inicio + tamanhoPagina - 1
+
                         );
 
                     if (error) {
@@ -1048,7 +1392,8 @@
                 exibirMensagem(
 
                     "Solicitações atualizadas com sucesso. " +
-                    "Registros de teste podem estar incluídos.",
+                    "Registros encontrados: " +
+                    solicitacoes.length + ".",
 
                     "sucesso"
 
@@ -1061,9 +1406,13 @@
                 elemento("lista").replaceChildren();
 
                 [
+
                     "total",
+
                     "pendentes",
+
                     "programadas",
+
                     "concluidas"
 
                 ].forEach(id => preencher(id, "—"));
@@ -1078,11 +1427,16 @@
                 );
 
                 console.error(
+
                     "Erro na consulta:",
+
                     erro.message
+
                 );
 
             } finally {
+
+                consultando = false;
 
                 botao.disabled = false;
 
@@ -1090,16 +1444,23 @@
 
         }
 
+        // ==========================================
         // 06. IDENTIFICAR SECRETARIA
+        // ==========================================
 
         async function carregarSecretaria() {
 
             if (!usuarioAtual.secretaria_id) {
 
                 preencher(
+
                     "secretaria",
+
                     "Secretaria não vinculada."
+
                 );
+
+                elemento("btn-nova").disabled = true;
 
                 return;
 
@@ -1112,11 +1473,14 @@
 
                     .from("secretarias")
 
-                    .select("*")
+                    .select("id,sigla,nome")
 
                     .eq(
+
                         "id",
+
                         usuarioAtual.secretaria_id
+
                     )
 
                     .single();
@@ -1124,7 +1488,9 @@
                 if (error || !data) {
 
                     throw new Error(
+
                         "Secretaria indisponível."
+
                     );
 
                 }
@@ -1134,10 +1500,15 @@
                     "secretaria",
 
                     "Secretaria: " +
+
                     (
+
                         data.sigla ||
+
                         data.nome ||
+
                         "Secretaria vinculada"
+
                     )
 
                 );
@@ -1145,27 +1516,98 @@
             } catch (erro) {
 
                 preencher(
+
                     "secretaria",
+
                     "Secretaria vinculada ao cadastro."
+
                 );
 
             }
 
         }
 
-        // 07. INICIALIZAR PORTAL
+        // ==========================================
+        // 07. NOVA SOLICITACAO
+        // ==========================================
+
+        elemento("btn-nova").addEventListener(
+
+            "click",
+
+            async function () {
+
+                this.disabled = true;
+
+                try {
+
+                    const usuario =
+                        await window.DVTIAuth.exigirAcesso([
+
+                            "solicitante"
+
+                        ]);
+
+                    if (!usuario) {
+
+                        elemento("sistema").hidden = true;
+
+                        return;
+
+                    }
+
+                    if (!usuario.secretaria_id) {
+
+                        throw new Error(
+
+                            "Usuário sem secretaria vinculada."
+
+                        );
+
+                    }
+
+                    window.location.href =
+                        "nova-solicitacao.html";
+
+                } catch (erro) {
+
+                    exibirMensagem(
+
+                        erro.message ||
+                        "Não foi possível abrir o formulário.",
+
+                        "erro"
+
+                    );
+
+                    this.disabled = false;
+
+                }
+
+            }
+
+        );
+
+        // ==========================================
+        // 08. INICIALIZAR PORTAL
+        // ==========================================
 
         async function inicializar() {
 
             try {
 
                 if (
+
                     !window.DVTIAuth ||
+
                     !window.supabaseClient
+
                 ) {
 
                     throw new Error(
+
                         "Conexão indisponível."
+
                     );
 
                 }
@@ -1201,11 +1643,17 @@
                         "pt-BR",
 
                         {
+
                             timeZone: "America/Sao_Paulo",
+
                             weekday: "long",
+
                             day: "numeric",
+
                             month: "long",
+
                             year: "numeric"
+
                         }
 
                     )
@@ -1235,33 +1683,48 @@
 
                 );
 
+                console.error(erro.message);
+
             }
 
         }
 
-        // 08. EVENTOS DA INTERFACE
+        // ==========================================
+        // 09. EVENTOS DA INTERFACE
+        // ==========================================
 
         elemento("btn-atualizar")
             .addEventListener(
+
                 "click",
+
                 carregarSolicitacoes
+
             );
 
         elemento("busca")
             .addEventListener(
+
                 "input",
+
                 renderizarSolicitacoes
+
             );
 
         elemento("filtro-status")
             .addEventListener(
+
                 "change",
+
                 renderizarSolicitacoes
+
             );
 
         elemento("btn-sair")
             .addEventListener(
+
                 "click",
+
                 async function () {
 
                     this.disabled = true;
@@ -1286,11 +1749,35 @@
                     }
 
                 }
+
             );
+
+        // Atualiza ao retornar do formulario
+        // utilizando o botao voltar do navegador.
+
+        window.addEventListener(
+
+            "pageshow",
+
+            function (evento) {
+
+                if (evento.persisted && usuarioAtual) {
+
+                    elemento("btn-nova").disabled =
+                        !usuarioAtual.secretaria_id;
+
+                    carregarSolicitacoes();
+
+                }
+
+            }
+
+        );
 
         inicializar();
 
     </script>
 
 </body>
+
 </html>
