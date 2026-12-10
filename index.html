@@ -194,6 +194,11 @@
             background: var(--azul-claro);
         }
 
+        .botao-entrar:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
+
         button:focus-visible {
             outline: 3px solid var(--azul-claro);
             outline-offset: 3px;
@@ -213,6 +218,20 @@
             background: #fff7df;
             color: #805900;
             border: 1px solid #f4df9d;
+        }
+
+        .mensagem.erro {
+            display: block;
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fecaca;
+        }
+
+        .mensagem.sucesso {
+            display: block;
+            background: #dcfce7;
+            color: #166534;
+            border: 1px solid #bbf7d0;
         }
 
         .seguranca {
@@ -355,7 +374,9 @@
                             class="mostrar-senha"
                             id="mostrar-senha"
                             aria-pressed="false">
+
                             Mostrar
+
                         </button>
 
                     </div>
@@ -365,9 +386,10 @@
                 <button
                     type="submit"
                     class="botao-entrar"
-                    id="botao-entrar">
+                    id="botao-entrar"
+                    disabled>
 
-                    ENTRAR NO SISTEMA
+                    INICIANDO SISTEMA...
 
                 </button>
 
@@ -412,9 +434,29 @@
 
     </main>
 
+    <!-- BIBLIOTECA OFICIAL SUPABASE -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- CONFIGURACAO DO BANCO DE DADOS -->
+
+    <script src="js/supabase-config.js"></script>
+
+    <!-- MODULO DE AUTENTICACAO -->
+
+    <script src="js/auth.js"></script>
+
+    <!-- CONTROLE DA TELA DE LOGIN -->
+
     <script>
 
-        const senha = document.getElementById("senha");
+        "use strict";
+
+        const email =
+            document.getElementById("email");
+
+        const senha =
+            document.getElementById("senha");
 
         const mostrarSenha =
             document.getElementById("mostrar-senha");
@@ -425,33 +467,171 @@
         const mensagem =
             document.getElementById("mensagem");
 
-        mostrarSenha.addEventListener("click", function () {
+        const botaoEntrar =
+            document.getElementById("botao-entrar");
 
-            const visivel = senha.type === "password";
+        let processando = false;
 
-            senha.type = visivel ? "text" : "password";
+        // 01. EXIBIR MENSAGENS
 
-            mostrarSenha.textContent =
-                visivel ? "Ocultar" : "Mostrar";
+        function exibirMensagem(texto, tipo) {
 
-            mostrarSenha.setAttribute(
-                "aria-pressed", String(visivel)
-            );
+            mensagem.className =
+                "mensagem " + tipo;
 
-        });
+            mensagem.textContent = texto;
 
-        formulario.addEventListener("submit", function (evento) {
+        }
 
-            evento.preventDefault();
+        // 02. CONTROLAR BOTAO DE LOGIN
 
-            mensagem.className = "mensagem aviso";
+        function alterarCarregamento(carregando) {
 
-            mensagem.textContent =
-                "Ambiente em configuração. " +
-                "A autenticação será habilitada " +
-                "após a integração com o Supabase.";
+            processando = carregando;
 
-        });
+            botaoEntrar.disabled = carregando;
+
+            email.disabled = carregando;
+
+            senha.disabled = carregando;
+
+            mostrarSenha.disabled = carregando;
+
+            botaoEntrar.textContent = carregando
+                ? "AUTENTICANDO..."
+                : "ENTRAR NO SISTEMA";
+
+        }
+
+        // 03. MOSTRAR OU OCULTAR SENHA
+
+        mostrarSenha.addEventListener(
+            "click",
+            function () {
+
+                const visivel =
+                    senha.type === "password";
+
+                senha.type =
+                    visivel ? "text" : "password";
+
+                mostrarSenha.textContent =
+                    visivel ? "Ocultar" : "Mostrar";
+
+                mostrarSenha.setAttribute(
+                    "aria-pressed",
+                    String(visivel)
+                );
+
+            }
+        );
+
+        // 04. REALIZAR AUTENTICACAO
+
+        formulario.addEventListener(
+            "submit",
+            async function (evento) {
+
+                evento.preventDefault();
+
+                if (processando) {
+                    return;
+                }
+
+                if (!window.DVTIAuth ||
+                    !window.supabaseClient) {
+
+                    exibirMensagem(
+                        "Conexão indisponível. " +
+                        "Atualize a página e tente novamente.",
+                        "erro"
+                    );
+
+                    return;
+
+                }
+
+                const emailInformado =
+                    email.value.trim();
+
+                const senhaInformada =
+                    senha.value;
+
+                alterarCarregamento(true);
+
+                exibirMensagem(
+                    "Validando suas credenciais...",
+                    "aviso"
+                );
+
+                try {
+
+                    const usuario =
+                        await window.DVTIAuth.entrar(
+                            emailInformado,
+                            senhaInformada
+                        );
+
+                    senha.value = "";
+
+                    exibirMensagem(
+                        "Acesso autorizado. " +
+                        "Bem-vindo(a), " + usuario.nome + "!",
+                        "sucesso"
+                    );
+
+                    window.DVTIAuth.redirecionar(
+                        usuario
+                    );
+
+                } catch (erro) {
+
+                    senha.value = "";
+
+                    exibirMensagem(
+                        erro.message ||
+                        "Não foi possível acessar o sistema.",
+                        "erro"
+                    );
+
+                    alterarCarregamento(false);
+
+                    senha.focus();
+
+                }
+
+            }
+        );
+
+        // 05. VERIFICAR CONEXAO INICIAL
+
+        function inicializarLogin() {
+
+            if (
+                !window.supabaseClient ||
+                !window.DVTIAuth
+            ) {
+
+                exibirMensagem(
+                    "Não foi possível inicializar o sistema. " +
+                    "Verifique a conexão com a internet.",
+                    "erro"
+                );
+
+                botaoEntrar.disabled = true;
+
+                botaoEntrar.textContent =
+                    "SISTEMA INDISPONÍVEL";
+
+                return;
+
+            }
+
+            alterarCarregamento(false);
+
+        }
+
+        inicializarLogin();
 
     </script>
 
