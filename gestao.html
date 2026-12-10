@@ -1,0 +1,1255 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#163b60">
+
+    <title>DVTI Digital 2.0 | Gestão</title>
+
+    <style>
+
+        :root {
+            --azul: #163b60;
+            --azul-escuro: #102c49;
+            --azul-claro: #2876b9;
+            --fundo: #edf2f7;
+            --texto: #263547;
+            --cinza: #64748b;
+            --branco: #ffffff;
+            --verde: #16834b;
+            --borda: #dce3eb;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--fundo);
+            color: var(--texto);
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        button {
+            font-family: inherit;
+            cursor: pointer;
+        }
+
+        .sidebar {
+            width: 245px;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            background: var(--azul-escuro);
+            color: white;
+            overflow-y: auto;
+            z-index: 100;
+        }
+
+        .marca {
+            padding: 28px 20px;
+            border-bottom: 1px solid #ffffff20;
+        }
+
+        .marca h1 {
+            font-size: 22px;
+            margin-bottom: 7px;
+        }
+
+        .marca p {
+            color: #b8cce0;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .menu-titulo {
+            color: #8eabc6;
+            font-size: 10px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            padding: 22px 20px 10px;
+        }
+
+        .menu-item {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 20px;
+            background: transparent;
+            border: 0;
+            color: #e2e8f0;
+            text-align: left;
+            font-size: 13px;
+        }
+
+        .menu-item.ativo {
+            background: var(--azul-claro);
+            border-left: 4px solid #79c2ff;
+        }
+
+        .menu-item:disabled {
+            opacity: 0.60;
+            cursor: default;
+        }
+
+        .principal {
+            margin-left: 245px;
+            min-height: 100vh;
+        }
+
+        .topo {
+            min-height: 75px;
+            background: white;
+            border-bottom: 1px solid var(--borda);
+            padding: 15px 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .topo h2 {
+            color: var(--azul);
+            font-size: 19px;
+        }
+
+        .topo p {
+            font-size: 12px;
+            color: var(--cinza);
+            margin-top: 5px;
+        }
+
+        .usuario {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: var(--azul);
+            color: white;
+            display: grid;
+            place-items: center;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .usuario-nome {
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .usuario-perfil {
+            font-size: 11px;
+            color: var(--cinza);
+            margin-top: 5px;
+        }
+
+        .btn-sair {
+            border: 1px solid var(--borda);
+            background: white;
+            color: #b42318;
+            padding: 9px 14px;
+            border-radius: 7px;
+        }
+
+        .btn-menu {
+            display: none;
+            background: var(--azul);
+            color: white;
+            border: 0;
+            border-radius: 6px;
+            padding: 10px;
+        }
+
+        .conteudo {
+            padding: 28px;
+        }
+
+        .boas-vindas {
+            background: linear-gradient(
+                120deg,
+                #163b60,
+                #2876b9
+            );
+            color: white;
+            border-radius: 14px;
+            padding: 28px;
+            margin-bottom: 24px;
+        }
+
+        .boas-vindas h2 {
+            font-size: 25px;
+            margin-bottom: 10px;
+        }
+
+        .boas-vindas p {
+            color: #e2e8f0;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .titulo-secao {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin: 24px 0 16px;
+            flex-wrap: wrap;
+        }
+
+        .titulo-secao h3 {
+            color: var(--azul);
+            font-size: 18px;
+        }
+
+        .btn-atualizar {
+            background: var(--azul);
+            border: none;
+            border-radius: 7px;
+            color: white;
+            padding: 10px 15px;
+            font-size: 12px;
+        }
+
+        .btn-atualizar:disabled {
+            opacity: 0.6;
+            cursor: wait;
+        }
+
+        .indicadores {
+            display: grid;
+            grid-template-columns:
+                repeat(4, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid var(--borda);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 3px 10px #00000006;
+        }
+
+        .card-icone {
+            font-size: 24px;
+            margin-bottom: 14px;
+        }
+
+        .card-label {
+            font-size: 12px;
+            color: var(--cinza);
+            margin-bottom: 10px;
+        }
+
+        .card-valor {
+            font-size: 32px;
+            font-weight: bold;
+            color: var(--azul);
+        }
+
+        .card-info {
+            margin-top: 9px;
+            font-size: 11px;
+            color: var(--cinza);
+            line-height: 1.5;
+        }
+
+        .painel-duplo {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            margin-top: 24px;
+        }
+
+        .painel h3 {
+            color: var(--azul);
+            font-size: 16px;
+            margin-bottom: 18px;
+        }
+
+        .linha-info {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #edf2f7;
+            padding: 14px 0;
+            font-size: 13px;
+            gap: 12px;
+        }
+
+        .linha-info:last-child {
+            border-bottom: none;
+        }
+
+        .linha-info strong {
+            color: var(--azul);
+            font-size: 17px;
+        }
+
+        .status {
+            padding: 13px 16px;
+            margin-top: 18px;
+            font-size: 12px;
+            border-radius: 8px;
+            line-height: 1.6;
+            background: #e8f4ff;
+            color: var(--azul);
+        }
+
+        .status.erro {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .status.sucesso {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .carregamento {
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            color: var(--azul);
+            font-size: 16px;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .rodape {
+            text-align: center;
+            margin-top: 35px;
+            padding: 20px;
+            color: var(--cinza);
+            font-size: 11px;
+            line-height: 1.7;
+        }
+
+        @media (max-width: 1100px) {
+
+            .indicadores {
+                grid-template-columns:
+                    repeat(2, minmax(0, 1fr));
+            }
+
+        }
+
+        @media (max-width: 760px) {
+
+            .sidebar {
+                transform: translateX(-100%);
+                transition: transform 0.25s;
+                width: 245px;
+            }
+
+            .sidebar.aberta {
+                transform: translateX(0);
+            }
+
+            .principal {
+                margin-left: 0;
+            }
+
+            .btn-menu {
+                display: inline-block;
+            }
+
+            .topo {
+                padding: 14px;
+            }
+
+            .conteudo {
+                padding: 14px;
+            }
+
+            .boas-vindas {
+                padding: 20px;
+            }
+
+            .boas-vindas h2 {
+                font-size: 21px;
+            }
+
+            .painel-duplo {
+                grid-template-columns: 1fr;
+            }
+
+            .card {
+                padding: 15px;
+            }
+
+            .card-valor {
+                font-size: 27px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div id="carregamento" class="carregamento">
+        Validando acesso ao DVTI Digital...
+    </div>
+
+    <div id="sistema" hidden>
+
+        <aside class="sidebar" id="sidebar">
+
+            <div class="marca">
+
+                <h1>DVTI DIGITAL</h1>
+
+                <p>
+                    VERSÃO 2.0
+                    <br>
+                    Gestão Municipal de Transportes
+                </p>
+
+            </div>
+
+            <div class="menu-titulo">
+                VISÃO GERAL
+            </div>
+
+            <button class="menu-item ativo"
+                    id="menu-dashboard">
+                ▦ Dashboard
+            </button>
+
+            <div class="menu-titulo">
+                OPERAÇÃO
+            </div>
+
+            <button class="menu-item" disabled>
+                ▤ Solicitações
+            </button>
+
+            <button class="menu-item" disabled>
+                ▣ Programação
+            </button>
+
+            <button class="menu-item" disabled>
+                ▤ Parte Diária
+            </button>
+
+            <div class="menu-titulo">
+                GESTÃO DE FROTA
+            </div>
+
+            <button class="menu-item" disabled>
+                ◇ Veículos
+            </button>
+
+            <button class="menu-item" disabled>
+                ◉ Motoristas
+            </button>
+
+            <button class="menu-item" disabled>
+                ◴ Quilometragem
+            </button>
+
+            <button class="menu-item" disabled>
+                ◈ Abastecimento
+            </button>
+
+            <button class="menu-item" disabled>
+                ⚙ Manutenção
+            </button>
+
+            <div class="menu-titulo">
+                ADMINISTRAÇÃO
+            </div>
+
+            <button class="menu-item" disabled>
+                ▥ Relatórios
+            </button>
+
+            <button class="menu-item"
+                    data-admin disabled>
+                ◉ Usuários e pontos focais
+            </button>
+
+            <button class="menu-item"
+                    data-admin disabled>
+                ▤ Auditoria
+            </button>
+
+            <button class="menu-item"
+                    data-admin disabled>
+                ⚙ Configurações
+            </button>
+
+        </aside>
+
+        <main class="principal">
+
+            <header class="topo">
+
+                <button class="btn-menu"
+                        id="btn-menu"
+                        aria-label="Abrir menu"
+                        aria-expanded="false">
+                    ☰
+                </button>
+
+                <div>
+
+                    <h2>Painel de Gestão</h2>
+
+                    <p>
+                        Prefeitura Municipal de Nova Lima
+                    </p>
+
+                </div>
+
+                <div class="usuario">
+
+                    <div class="avatar" id="avatar">
+                        DV
+                    </div>
+
+                    <div>
+
+                        <div class="usuario-nome"
+                             id="usuario-nome">
+                            —
+                        </div>
+
+                        <div class="usuario-perfil"
+                             id="usuario-perfil">
+                            —
+                        </div>
+
+                    </div>
+
+                    <button class="btn-sair"
+                            id="btn-sair">
+                        Sair
+                    </button>
+
+                </div>
+
+            </header>
+
+            <section class="conteudo">
+
+                <div class="boas-vindas">
+
+                    <h2 id="saudacao">
+                        Bem-vindo ao DVTI Digital
+                    </h2>
+
+                    <p>
+                        Sistema Integrado de Gestão de
+                        Transportes.
+                        <br>
+                        Acompanhe os indicadores da operação
+                        e da frota municipal.
+                    </p>
+
+                    <p id="data-atual"></p>
+
+                </div>
+
+                <div class="titulo-secao">
+
+                    <h3>Indicadores operacionais</h3>
+
+                    <button class="btn-atualizar"
+                            id="btn-atualizar">
+                        Atualizar indicadores
+                    </button>
+
+                </div>
+
+                <div class="indicadores">
+
+                    <article class="card">
+
+                        <div class="card-icone">📋</div>
+
+                        <div class="card-label">
+                            Solicitações
+                        </div>
+
+                        <div class="card-valor"
+                             id="total-solicitacoes">
+                            —
+                        </div>
+
+                        <div class="card-info">
+                            Total de registros acessíveis
+                        </div>
+
+                    </article>
+
+                    <article class="card">
+
+                        <div class="card-icone">⏳</div>
+
+                        <div class="card-label">
+                            Aguardando análise
+                        </div>
+
+                        <div class="card-valor"
+                             id="total-pendentes">
+                            —
+                        </div>
+
+                        <div class="card-info">
+                            Solicitações pendentes
+                        </div>
+
+                    </article>
+
+                    <article class="card">
+
+                        <div class="card-icone">🚗</div>
+
+                        <div class="card-label">
+                            Veículos disponíveis
+                        </div>
+
+                        <div class="card-valor"
+                             id="total-disponiveis">
+                            —
+                        </div>
+
+                        <div class="card-info">
+                            Veículos ativos e disponíveis
+                        </div>
+
+                    </article>
+
+                    <article class="card">
+
+                        <div class="card-icone">👥</div>
+
+                        <div class="card-label">
+                            Motoristas cadastrados
+                        </div>
+
+                        <div class="card-valor"
+                             id="total-motoristas">
+                            —
+                        </div>
+
+                        <div class="card-info">
+                            Total de registros acessíveis
+                        </div>
+
+                    </article>
+
+                </div>
+
+                <div class="painel-duplo">
+
+                    <section class="card painel">
+
+                        <h3>Controle de solicitações</h3>
+
+                        <div class="linha-info">
+
+                            <span>Aguardando análise</span>
+
+                            <strong id="resumo-pendentes">
+                                —
+                            </strong>
+
+                        </div>
+
+                        <div class="linha-info">
+
+                            <span>Programadas</span>
+
+                            <strong id="resumo-programadas">
+                                —
+                            </strong>
+
+                        </div>
+
+                        <div class="linha-info">
+
+                            <span>Concluídas</span>
+
+                            <strong id="resumo-concluidas">
+                                —
+                            </strong>
+
+                        </div>
+
+                        <div class="linha-info">
+
+                            <span>
+                                Programações confirmadas
+                            </span>
+
+                            <strong id="resumo-confirmadas">
+                                —
+                            </strong>
+
+                        </div>
+
+                    </section>
+
+                    <section class="card painel">
+
+                        <h3>Controle da frota</h3>
+
+                        <div class="linha-info">
+
+                            <span>Veículos cadastrados</span>
+
+                            <strong id="resumo-frota">
+                                —
+                            </strong>
+
+                        </div>
+
+                        <div class="linha-info">
+
+                            <span>Veículos ativos</span>
+
+                            <strong id="resumo-ativos">
+                                —
+                            </strong>
+
+                        </div>
+
+                        <div class="linha-info">
+
+                            <span>Veículos disponíveis</span>
+
+                            <strong id="resumo-disponiveis">
+                                —
+                            </strong>
+
+                        </div>
+
+                        <div class="linha-info">
+
+                            <span>
+                                Secretarias ativas
+                            </span>
+
+                            <strong id="resumo-secretarias">
+                                —
+                            </strong>
+
+                        </div>
+
+                    </section>
+
+                </div>
+
+                <div class="status"
+                     id="status"
+                     role="status"
+                     aria-live="polite">
+
+                    Carregando indicadores...
+
+                </div>
+
+                <footer class="rodape">
+
+                    Prefeitura Municipal de Nova Lima
+                    <br>
+                    SEMAD | Divisão Municipal de Transportes
+                    <br>
+                    DVTI Digital 2.0 © 2026
+                    <br>
+                    Ambiente em desenvolvimento e testes
+
+                </footer>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script src="js/supabase-config.js"></script>
+
+    <script src="js/auth.js"></script>
+
+    <script>
+
+        "use strict";
+
+        let usuarioAtual = null;
+
+        function elemento(id) {
+
+            return document.getElementById(id);
+
+        }
+
+        function preencher(id, valor) {
+
+            elemento(id).textContent = valor;
+
+        }
+
+        function exibirStatus(texto, tipo = "") {
+
+            elemento("status").className =
+                "status " + tipo;
+
+            preencher("status", texto);
+
+        }
+
+        // 01. CONTAR REGISTROS NO SUPABASE
+
+        async function contar(tabela, filtros = {}) {
+
+            let consulta = window.supabaseClient
+
+                .from(tabela)
+
+                .select("id", {
+
+                    count: "exact",
+
+                    head: true
+
+                });
+
+            for (const [campo, valor]
+                of Object.entries(filtros)) {
+
+                consulta = consulta.eq(campo, valor);
+
+            }
+
+            const { count, error } = await consulta;
+
+            if (error) {
+
+                throw error;
+
+            }
+
+            if (typeof count !== "number") {
+
+                throw new Error(
+                    "Contagem indisponível."
+                );
+
+            }
+
+            return count;
+
+        }
+
+        // 02. CARREGAR INDICADORES
+
+        async function carregarIndicadores() {
+
+            if (!usuarioAtual) {
+                return;
+            }
+
+            const botao = elemento("btn-atualizar");
+
+            botao.disabled = true;
+
+            exibirStatus(
+                "Consultando o banco de dados..."
+            );
+
+            const indicadores = [
+
+                {
+                    tabela: "solicitacoes",
+                    filtros: {},
+                    ids: ["total-solicitacoes"]
+                },
+
+                {
+                    tabela: "solicitacoes",
+                    filtros: {
+                        status: "aguardando_analise"
+                    },
+                    ids: [
+                        "total-pendentes",
+                        "resumo-pendentes"
+                    ]
+                },
+
+                {
+                    tabela: "veiculos",
+                    filtros: {
+                        ativo: true,
+                        status: "disponivel"
+                    },
+                    ids: [
+                        "total-disponiveis",
+                        "resumo-disponiveis"
+                    ]
+                },
+
+                {
+                    tabela: "motoristas",
+                    filtros: {},
+                    ids: ["total-motoristas"]
+                },
+
+                {
+                    tabela: "solicitacoes",
+                    filtros: {
+                        status: "programada"
+                    },
+                    ids: ["resumo-programadas"]
+                },
+
+                {
+                    tabela: "solicitacoes",
+                    filtros: {
+                        status: "concluida"
+                    },
+                    ids: ["resumo-concluidas"]
+                },
+
+                {
+                    tabela: "programacoes",
+                    filtros: {
+                        status: "confirmado"
+                    },
+                    ids: ["resumo-confirmadas"]
+                },
+
+                {
+                    tabela: "veiculos",
+                    filtros: {},
+                    ids: ["resumo-frota"]
+                },
+
+                {
+                    tabela: "veiculos",
+                    filtros: {
+                        ativo: true
+                    },
+                    ids: ["resumo-ativos"]
+                },
+
+                {
+                    tabela: "secretarias",
+                    filtros: {
+                        ativo: true
+                    },
+                    ids: ["resumo-secretarias"]
+                }
+
+            ];
+
+            try {
+
+                usuarioAtual =
+                    await window.DVTIAuth.exigirAcesso([
+                        "administrador",
+                        "programador"
+                    ]);
+
+                if (!usuarioAtual) {
+
+                    elemento("sistema").hidden = true;
+
+                    return;
+
+                }
+
+                let falhas = 0;
+
+                await Promise.all(
+
+                    indicadores.map(async item => {
+
+                        try {
+
+                            const total = await contar(
+                                item.tabela,
+                                item.filtros
+                            );
+
+                            item.ids.forEach(id => {
+
+                                preencher(
+                                    id,
+                                    total.toLocaleString(
+                                        "pt-BR"
+                                    )
+                                );
+
+                            });
+
+                        } catch (erro) {
+
+                            falhas++;
+
+                            item.ids.forEach(id => {
+
+                                preencher(id, "—");
+
+                            });
+
+                            console.error(
+                                "Falha no indicador:",
+                                item.tabela,
+                                erro.message
+                            );
+
+                        }
+
+                    })
+
+                );
+
+                const horario =
+                    new Date().toLocaleString(
+                        "pt-BR",
+                        {
+                            timeZone:
+                                "America/Sao_Paulo"
+                        }
+                    );
+
+                if (falhas === 0) {
+
+                    exibirStatus(
+                        "Indicadores atualizados com " +
+                        "sucesso em " + horario +
+                        ". Dados de teste podem estar " +
+                        "incluídos nos totais.",
+                        "sucesso"
+                    );
+
+                } else {
+
+                    exibirStatus(
+                        falhas +
+                        " indicador(es) não puderam " +
+                        "ser carregados. Verifique " +
+                        "a conexão e as permissões.",
+                        "erro"
+                    );
+
+                }
+
+            } catch (erro) {
+
+                exibirStatus(
+                    "Não foi possível atualizar " +
+                    "os indicadores.",
+                    "erro"
+                );
+
+            } finally {
+
+                botao.disabled = false;
+
+            }
+
+        }
+
+        // 03. INICIALIZAR PAINEL
+
+        async function inicializar() {
+
+            try {
+
+                if (!window.DVTIAuth ||
+                    !window.supabaseClient) {
+
+                    throw new Error(
+                        "Conexão com Supabase indisponível."
+                    );
+
+                }
+
+                usuarioAtual =
+                    await window.DVTIAuth.exigirAcesso([
+
+                        "administrador",
+
+                        "programador"
+
+                    ]);
+
+                if (!usuarioAtual) {
+
+                    return;
+
+                }
+
+                preencher(
+                    "usuario-nome",
+                    usuarioAtual.nome
+                );
+
+                preencher(
+                    "usuario-perfil",
+                    usuarioAtual.perfil === "administrador"
+                        ? "Administrador"
+                        : "Programador DVTI"
+                );
+
+                preencher(
+                    "saudacao",
+                    "Bem-vindo(a), " +
+                    usuarioAtual.nome + "!"
+                );
+
+                const iniciais =
+                    usuarioAtual.nome
+                        .trim()
+                        .split(/\s+/)
+                        .slice(0, 2)
+                        .map(n => n.charAt(0))
+                        .join("")
+                        .toUpperCase();
+
+                preencher("avatar", iniciais);
+
+                preencher(
+                    "data-atual",
+                    new Date().toLocaleDateString(
+                        "pt-BR",
+                        {
+                            timeZone:
+                                "America/Sao_Paulo",
+                            weekday: "long",
+                            day: "numeric",
+                            month: "long",
+                            year: "numeric"
+                        }
+                    )
+                );
+
+                if (
+                    usuarioAtual.perfil !==
+                    "administrador"
+                ) {
+
+                    document.querySelectorAll(
+                        "[data-admin]"
+                    ).forEach(item => {
+
+                        item.hidden = true;
+
+                    });
+
+                }
+
+                elemento("carregamento").hidden = true;
+
+                elemento("sistema").hidden = false;
+
+                await carregarIndicadores();
+
+            } catch (erro) {
+
+                elemento("sistema").hidden = true;
+
+                elemento("carregamento").hidden = false;
+
+                preencher(
+                    "carregamento",
+                    "Não foi possível carregar o sistema. " +
+                    "Atualize a página e tente novamente."
+                );
+
+            }
+
+        }
+
+        // 04. ATUALIZAR INDICADORES
+
+        elemento("btn-atualizar")
+            .addEventListener(
+                "click",
+                carregarIndicadores
+            );
+
+        // 05. MENU RESPONSIVO
+
+        elemento("btn-menu")
+            .addEventListener("click", function () {
+
+                const aberto = elemento("sidebar")
+                    .classList.toggle("aberta");
+
+                this.setAttribute(
+                    "aria-expanded",
+                    String(aberto)
+                );
+
+            });
+
+        elemento("menu-dashboard")
+            .addEventListener("click", function () {
+
+                elemento("sidebar")
+                    .classList.remove("aberta");
+
+                elemento("btn-menu").setAttribute(
+                    "aria-expanded",
+                    "false"
+                );
+
+            });
+
+        // 06. ENCERRAR SESSAO
+
+        elemento("btn-sair")
+            .addEventListener("click", async function () {
+
+                this.disabled = true;
+
+                try {
+
+                    await window.DVTIAuth.sair();
+
+                } catch (erro) {
+
+                    exibirStatus(
+                        "Não foi possível encerrar " +
+                        "a sessão. Tente novamente.",
+                        "erro"
+                    );
+
+                    this.disabled = false;
+
+                }
+
+            });
+
+        inicializar();
+
+    </script>
+
+</body>
+</html>
