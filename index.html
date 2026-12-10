@@ -1,0 +1,459 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#163b60">
+
+    <meta name="description"
+          content="Sistema Integrado de Gestão de Transportes">
+
+    <title>DVTI Digital 2.0 | Nova Lima</title>
+
+    <style>
+
+        :root {
+            --azul-escuro: #163b60;
+            --azul-claro: #2876b9;
+            --fundo: #edf2f7;
+            --branco: #ffffff;
+            --texto: #263547;
+            --cinza: #64748b;
+            --borda: #dce3eb;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: linear-gradient(
+                135deg,
+                #102c49,
+                #2876b9
+            );
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            color: var(--texto);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 440px;
+        }
+
+        .login-card {
+            background: var(--branco);
+            border-radius: 22px;
+            padding: 36px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.22);
+        }
+
+        .cabecalho {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .logo {
+            width: 82px;
+            height: 82px;
+            border-radius: 20px;
+            background: var(--azul-escuro);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 18px;
+        }
+
+        .logo svg {
+            width: 50px;
+            height: 50px;
+        }
+
+        .cabecalho h1 {
+            font-size: 29px;
+            color: var(--azul-escuro);
+            letter-spacing: -1px;
+        }
+
+        .versao {
+            display: inline-block;
+            background: #e7eff8;
+            color: var(--azul-escuro);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+            margin-top: 8px;
+        }
+
+        .subtitulo {
+            font-size: 13px;
+            color: var(--cinza);
+            line-height: 1.6;
+            margin-top: 12px;
+        }
+
+        .divisor {
+            height: 1px;
+            background: var(--borda);
+            margin: 24px 0;
+        }
+
+        .titulo-login {
+            font-size: 21px;
+            color: var(--azul-escuro);
+            margin-bottom: 8px;
+        }
+
+        .descricao-login {
+            color: var(--cinza);
+            font-size: 13px;
+            margin-bottom: 24px;
+            line-height: 1.5;
+        }
+
+        .campo {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        input {
+            width: 100%;
+            height: 49px;
+            border: 1px solid var(--borda);
+            border-radius: 9px;
+            padding: 12px 14px;
+            font-size: 16px;
+            background: #f8fafc;
+            color: var(--texto);
+            outline: none;
+            transition: 0.2s;
+        }
+
+        input:focus {
+            border-color: var(--azul-claro);
+            box-shadow: 0 0 0 3px #2876b920;
+        }
+
+        .campo-senha {
+            position: relative;
+        }
+
+        .campo-senha input {
+            padding-right: 80px;
+        }
+
+        .mostrar-senha {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: transparent;
+            color: var(--azul-claro);
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: bold;
+            padding: 8px;
+        }
+
+        .botao-entrar {
+            width: 100%;
+            height: 50px;
+            background: var(--azul-escuro);
+            color: var(--branco);
+            border: none;
+            border-radius: 9px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: 0.2s;
+        }
+
+        .botao-entrar:hover {
+            background: var(--azul-claro);
+        }
+
+        button:focus-visible {
+            outline: 3px solid var(--azul-claro);
+            outline-offset: 3px;
+        }
+
+        .mensagem {
+            display: none;
+            margin-top: 16px;
+            padding: 13px;
+            border-radius: 8px;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .mensagem.aviso {
+            display: block;
+            background: #fff7df;
+            color: #805900;
+            border: 1px solid #f4df9d;
+        }
+
+        .seguranca {
+            text-align: center;
+            color: var(--cinza);
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .seguranca strong {
+            color: var(--azul-escuro);
+        }
+
+        .rodape {
+            text-align: center;
+            color: #e2e8f0;
+            margin-top: 22px;
+            font-size: 11px;
+            line-height: 1.8;
+        }
+
+        @media (max-width: 480px) {
+
+            body {
+                padding: 16px;
+            }
+
+            .login-card {
+                padding: 26px;
+                border-radius: 18px;
+            }
+
+            .cabecalho h1 {
+                font-size: 27px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <main class="container">
+
+        <section class="login-card">
+
+            <header class="cabecalho">
+
+                <div class="logo">
+
+                    <svg viewBox="0 0 64 64"
+                         fill="none"
+                         stroke="white"
+                         stroke-width="3"
+                         stroke-linecap="round"
+                         stroke-linejoin="round"
+                         aria-hidden="true">
+
+                        <path d="M12 28 L18 15
+                                 Q20 12 24 12
+                                 H40 Q44 12 46 15
+                                 L52 28"/>
+
+                        <rect x="8" y="28"
+                              width="48" height="20"
+                              rx="6"/>
+
+                        <path d="M13 48 V54 H20 V48"/>
+                        <path d="M44 48 V54 H51 V48"/>
+
+                        <path d="M17 36 H22"/>
+                        <path d="M42 36 H47"/>
+                        <path d="M27 42 H37"/>
+
+                    </svg>
+
+                </div>
+
+                <h1>DVTI DIGITAL</h1>
+
+                <span class="versao">
+                    VERSÃO 2.0
+                </span>
+
+                <p class="subtitulo">
+                    Sistema Integrado de Gestão de Transportes
+                    <br>
+                    Prefeitura Municipal de Nova Lima
+                </p>
+
+            </header>
+
+            <div class="divisor"></div>
+
+            <h2 class="titulo-login">
+                Acesso ao sistema
+            </h2>
+
+            <p class="descricao-login">
+                Informe suas credenciais para acessar
+                o ambiente de transportes.
+            </p>
+
+            <form id="form-login">
+
+                <div class="campo">
+
+                    <label for="email">
+                        E-mail cadastrado
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Digite seu e-mail"
+                        autocomplete="username"
+                        required>
+
+                </div>
+
+                <div class="campo">
+
+                    <label for="senha">
+                        Senha
+                    </label>
+
+                    <div class="campo-senha">
+
+                        <input
+                            type="password"
+                            id="senha"
+                            placeholder="Digite sua senha"
+                            autocomplete="current-password"
+                            required>
+
+                        <button
+                            type="button"
+                            class="mostrar-senha"
+                            id="mostrar-senha"
+                            aria-pressed="false">
+                            Mostrar
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <button
+                    type="submit"
+                    class="botao-entrar"
+                    id="botao-entrar">
+
+                    ENTRAR NO SISTEMA
+
+                </button>
+
+                <div
+                    id="mensagem"
+                    class="mensagem"
+                    role="status"
+                    aria-live="polite">
+                </div>
+
+            </form>
+
+            <div class="divisor"></div>
+
+            <div class="seguranca">
+
+                <strong>
+                    Ambiente de acesso restrito
+                </strong>
+
+                <br>
+
+                Acesso destinado a usuários autorizados.
+
+            </div>
+
+        </section>
+
+        <footer class="rodape">
+
+            Prefeitura Municipal de Nova Lima
+
+            <br>
+
+            SEMAD | Divisão Municipal de Transportes
+
+            <br>
+
+            DVTI Digital 2.0 © 2026
+
+        </footer>
+
+    </main>
+
+    <script>
+
+        const senha = document.getElementById("senha");
+
+        const mostrarSenha =
+            document.getElementById("mostrar-senha");
+
+        const formulario =
+            document.getElementById("form-login");
+
+        const mensagem =
+            document.getElementById("mensagem");
+
+        mostrarSenha.addEventListener("click", function () {
+
+            const visivel = senha.type === "password";
+
+            senha.type = visivel ? "text" : "password";
+
+            mostrarSenha.textContent =
+                visivel ? "Ocultar" : "Mostrar";
+
+            mostrarSenha.setAttribute(
+                "aria-pressed", String(visivel)
+            );
+
+        });
+
+        formulario.addEventListener("submit", function (evento) {
+
+            evento.preventDefault();
+
+            mensagem.className = "mensagem aviso";
+
+            mensagem.textContent =
+                "Ambiente em configuração. " +
+                "A autenticação será habilitada " +
+                "após a integração com o Supabase.";
+
+        });
+
+    </script>
+
+</body>
+</html>
