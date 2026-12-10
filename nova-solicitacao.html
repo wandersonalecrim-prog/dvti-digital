@@ -1,0 +1,1067 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<meta name="theme-color" content="#163b60">
+
+<title>DVTI Digital 2.0 | Nova Solicitação</title>
+
+<style>
+
+:root {
+    --azul: #163b60;
+    --azul-claro: #2876b9;
+    --fundo: #edf2f7;
+    --texto: #263547;
+    --cinza: #64748b;
+    --borda: #dce3eb;
+    --branco: #ffffff;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--fundo);
+    color: var(--texto);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+header {
+    background: var(--azul);
+    color: white;
+    padding: 20px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 23px;
+}
+
+header p {
+    font-size: 12px;
+    margin: 7px 0 0;
+}
+
+main {
+    max-width: 850px;
+    margin: auto;
+    padding: 20px;
+}
+
+.painel {
+    background: white;
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 18px;
+}
+
+h2, h3 {
+    color: var(--azul);
+    margin-top: 0;
+}
+
+h2 {
+    font-size: 23px;
+}
+
+h3 {
+    font-size: 17px;
+}
+
+p {
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    margin: 17px 0 7px;
+}
+
+input,
+select,
+textarea,
+button {
+    font: inherit;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 13px;
+    min-height: 46px;
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    background: #f8fafc;
+    color: var(--texto);
+    font-size: 16px;
+}
+
+input[readonly] {
+    background: #edf2f7;
+    color: var(--cinza);
+}
+
+textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+.grade {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+button,
+.botao {
+    display: block;
+    width: 100%;
+    min-height: 48px;
+    padding: 15px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    background: var(--azul);
+    color: white;
+}
+
+button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.secundario {
+    background: #e2e8f0;
+    color: var(--azul);
+}
+
+.aviso {
+    background: #fff7df;
+    color: #854d0e;
+    border-radius: 8px;
+    padding: 14px;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-top: 15px;
+}
+
+.mensagem {
+    background: #dbeafe;
+    color: var(--azul);
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 16px;
+    font-size: 14px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.mensagem.erro {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.mensagem.sucesso {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.obrigatorio {
+    color: #b42318;
+}
+
+.protocolo {
+    font-size: 32px;
+    font-weight: bold;
+    color: var(--azul);
+    text-align: center;
+    padding: 20px;
+}
+
+.rodape {
+    text-align: center;
+    color: var(--cinza);
+    font-size: 11px;
+    line-height: 1.8;
+    padding: 20px;
+}
+
+#carregamento {
+    padding: 40px;
+    text-align: center;
+    color: var(--azul);
+}
+
+@media (max-width: 600px) {
+
+    main {
+        padding: 12px;
+    }
+
+    .painel {
+        padding: 17px;
+    }
+
+    .grade {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    h2 {
+        font-size: 20px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="carregamento">
+    Validando acesso ao DVTI Digital...
+</div>
+
+<div id="sistema" hidden>
+
+<header>
+
+    <h1>DVTI DIGITAL 2.0</h1>
+
+    <p>
+        Prefeitura Municipal de Nova Lima |
+        SEMAD | DVTI
+    </p>
+
+</header>
+
+<main>
+
+    <div id="mensagem"
+         class="mensagem"
+         role="status"
+         aria-live="polite"
+         hidden>
+    </div>
+
+    <section id="painel-confirmacao"
+             class="painel"
+             hidden>
+
+        <h2>Solicitação registrada</h2>
+
+        <p>
+            Sua solicitação foi encaminhada
+            para análise do DVTI.
+        </p>
+
+        <div class="protocolo"
+             id="protocolo">
+        </div>
+
+        <p>
+            Acompanhe a situação do atendimento
+            no Portal do Solicitante.
+        </p>
+
+        <p>
+            O registro não representa confirmação
+            automática do transporte.
+        </p>
+
+        <a href="solicitante.html"
+           class="botao">
+            MINHAS SOLICITAÇÕES
+        </a>
+
+        <a href="nova-solicitacao.html"
+           class="botao secundario">
+            REGISTRAR OUTRA SOLICITAÇÃO
+        </a>
+
+    </section>
+
+    <form id="form-solicitacao">
+
+        <section class="painel">
+
+            <h2>Nova solicitação de transporte</h2>
+
+            <p>
+                Preencha corretamente os dados
+                necessários para análise e programação.
+            </p>
+
+            <h3>1. Identificação</h3>
+
+            <label for="solicitante">
+                Solicitante
+            </label>
+
+            <input id="solicitante"
+                   type="text"
+                   readonly>
+
+            <label for="secretaria">
+                Secretaria
+            </label>
+
+            <input id="secretaria"
+                   type="text"
+                   readonly>
+
+        </section>
+
+        <section class="painel">
+
+            <h3>2. Dados do transporte</h3>
+
+            <label for="tipo-veiculo">
+                Tipo de veículo
+                <span class="obrigatorio">*</span>
+            </label>
+
+            <select id="tipo-veiculo" required>
+
+                <option value="">
+                    Selecione o veículo
+                </option>
+
+                <option value="carro">
+                    Carro
+                </option>
+
+                <option value="moto">
+                    Motocicleta
+                </option>
+
+                <option value="van">
+                    Van
+                </option>
+
+                <option value="micro_onibus">
+                    Micro-ônibus
+                </option>
+
+                <option value="onibus">
+                    Ônibus
+                </option>
+
+            </select>
+
+            <div id="aviso-prazo"
+                 class="aviso"
+                 hidden>
+            </div>
+
+            <label for="passageiros">
+                Quantidade de passageiros
+                <span class="obrigatorio">*</span>
+            </label>
+
+            <input type="number"
+                   id="passageiros"
+                   min="1"
+                   max="2147483647"
+                   step="1"
+                   inputmode="numeric"
+                   required>
+
+            <label for="finalidade">
+                Finalidade do deslocamento
+                <span class="obrigatorio">*</span>
+            </label>
+
+            <textarea id="finalidade"
+                      placeholder="Descreva o motivo da solicitação"
+                      required></textarea>
+
+        </section>
+
+        <section class="painel">
+
+            <h3>3. Embarque e destino</h3>
+
+            <label for="origem">
+                Local de embarque
+                <span class="obrigatorio">*</span>
+            </label>
+
+            <textarea id="origem"
+                      placeholder="Informe o endereço completo"
+                      required></textarea>
+
+            <label for="destino">
+                Local de destino
+                <span class="obrigatorio">*</span>
+            </label>
+
+            <textarea id="destino"
+                      placeholder="Informe o endereço completo"
+                      required></textarea>
+
+            <div class="grade">
+
+                <div>
+
+                    <label for="data-embarque">
+                        Data de embarque
+                        <span class="obrigatorio">*</span>
+                    </label>
+
+                    <input type="date"
+                           id="data-embarque"
+                           required>
+
+                </div>
+
+                <div>
+
+                    <label for="hora-embarque">
+                        Horário de embarque
+                        <span class="obrigatorio">*</span>
+                    </label>
+
+                    <input type="time"
+                           id="hora-embarque"
+                           required>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="painel">
+
+            <h3>4. Informações de retorno</h3>
+
+            <label for="necessita-retorno">
+                Necessita de retorno?
+                <span class="obrigatorio">*</span>
+            </label>
+
+            <select id="necessita-retorno" required>
+
+                <option value="">
+                    Selecione
+                </option>
+
+                <option value="sim">
+                    Sim
+                </option>
+
+                <option value="nao">
+                    Não
+                </option>
+
+            </select>
+
+            <div id="campos-retorno" hidden>
+
+                <div class="grade">
+
+                    <div>
+
+                        <label for="data-retorno">
+                            Data de retorno
+                        </label>
+
+                        <input type="date"
+                               id="data-retorno">
+
+                    </div>
+
+                    <div>
+
+                        <label for="hora-retorno">
+                            Horário de retorno
+                        </label>
+
+                        <input type="time"
+                               id="hora-retorno">
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <label for="observacoes">
+                Observações complementares
+            </label>
+
+            <textarea id="observacoes"
+                      placeholder="Informações adicionais necessárias ao atendimento"></textarea>
+
+            <div class="aviso">
+
+                <strong>ATENÇÃO</strong>
+
+                <p>
+                    O envio da solicitação não garante
+                    a disponibilidade do veículo.
+                </p>
+
+                <p>
+                    As solicitações serão analisadas
+                    conforme as regras operacionais
+                    do DVTI.
+                </p>
+
+                <p>
+                    Evite inserir documentos pessoais
+                    ou informações sensíveis nas observações.
+                </p>
+
+            </div>
+
+        </section>
+
+        <section class="painel">
+
+            <h3>5. Confirmação</h3>
+
+            <p>
+                Confira todos os dados antes
+                de encaminhar sua solicitação.
+            </p>
+
+            <button type="submit"
+                    id="btn-enviar"
+                    disabled>
+                ENVIAR SOLICITAÇÃO
+            </button>
+
+            <a href="solicitante.html"
+               class="botao secundario">
+                VOLTAR AO PORTAL
+            </a>
+
+        </section>
+
+    </form>
+
+    <footer class="rodape">
+
+        Prefeitura Municipal de Nova Lima
+        <br>
+        SEMAD | Divisão Municipal de Transportes
+        <br>
+        DVTI Digital 2.0 © 2026
+        <br>
+        Ambiente em desenvolvimento e testes
+
+    </footer>
+
+</main>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script src="js/supabase-config.js"></script>
+
+<script src="js/auth.js"></script>
+
+<script>
+
+"use strict";
+
+let usuarioAtual = null;
+
+let enviando = false;
+
+let registrado = false;
+
+const $ = id => document.getElementById(id);
+
+const prazos = {
+
+    carro: "Antecedência mínima de 2 horas úteis.",
+
+    moto: "Antecedência mínima de 2 horas úteis.",
+
+    van: "Antecedência mínima de 3 dias úteis.",
+
+    micro_onibus:
+        "Antecedência mínima de 5 dias úteis.",
+
+    onibus:
+        "Antecedência mínima de 5 dias úteis."
+
+};
+
+// 01. DATA LOCAL DO MUNICIPIO
+
+function hoje() {
+
+    const partes = new Intl.DateTimeFormat(
+        "pt-BR",
+        {
+            timeZone: "America/Sao_Paulo",
+            year: "numeric",
+            month: "2-digit",
+            day: "2-digit"
+        }
+    ).formatToParts(new Date());
+
+    const obter = tipo =>
+        partes.find(p => p.type === tipo).value;
+
+    return obter("year") + "-" +
+           obter("month") + "-" +
+           obter("day");
+
+}
+
+// 02. MENSAGENS DA INTERFACE
+
+function mensagem(texto, tipo = "") {
+
+    const painel = $("mensagem");
+
+    painel.hidden = false;
+
+    painel.className = "mensagem " + tipo;
+
+    painel.textContent = texto;
+
+    painel.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+
+}
+
+// 03. EXIBIR PRAZOS
+
+$("tipo-veiculo").addEventListener(
+    "change",
+    function () {
+
+        const prazo = prazos[this.value];
+
+        $("aviso-prazo").hidden = !prazo;
+
+        $("aviso-prazo").textContent =
+            prazo || "";
+
+    }
+);
+
+// 04. CAMPOS DE RETORNO
+
+function atualizarRetorno() {
+
+    const necessita =
+        $("necessita-retorno").value === "sim";
+
+    $("campos-retorno").hidden = !necessita;
+
+    $("data-retorno").required = necessita;
+
+    $("hora-retorno").required = necessita;
+
+    if (necessita) {
+
+        $("data-retorno").min =
+            $("data-embarque").value || hoje();
+
+        if (
+            !$("data-retorno").value ||
+            $("data-retorno").value <
+            $("data-embarque").value
+        ) {
+
+            $("data-retorno").value =
+                $("data-embarque").value;
+
+        }
+
+    } else {
+
+        $("data-retorno").value = "";
+
+        $("hora-retorno").value = "";
+
+    }
+
+}
+
+$("necessita-retorno").addEventListener(
+    "change",
+    atualizarRetorno
+);
+
+$("data-embarque").addEventListener(
+    "change",
+    atualizarRetorno
+);
+
+// 05. VALIDACAO DO FORMULARIO
+
+function validarFormulario() {
+
+    const tipo = $("tipo-veiculo").value;
+
+    const passageiros =
+        Number($("passageiros").value);
+
+    const origem = $("origem").value.trim();
+
+    const destino = $("destino").value.trim();
+
+    const finalidade =
+        $("finalidade").value.trim();
+
+    if (!Object.hasOwn(prazos, tipo)) {
+
+        throw new Error(
+            "Selecione um tipo de veículo válido."
+        );
+
+    }
+
+    if (
+        !Number.isInteger(passageiros) ||
+        passageiros < 1 ||
+        passageiros > 2147483647
+    ) {
+
+        throw new Error(
+            "Informe uma quantidade válida de passageiros."
+        );
+
+    }
+
+    if (!origem || !destino || !finalidade) {
+
+        throw new Error(
+            "Preencha origem, destino e finalidade."
+        );
+
+    }
+
+    const data = $("data-embarque").value;
+
+    const hora = $("hora-embarque").value;
+
+    if (!data || !hora || data < hoje()) {
+
+        throw new Error(
+            "Informe uma data e horário válidos."
+        );
+
+    }
+
+    const retorno = $("necessita-retorno").value;
+
+    if (!["sim", "nao"].includes(retorno)) {
+
+        throw new Error(
+            "Informe se necessita de retorno."
+        );
+
+    }
+
+    if (retorno === "sim") {
+
+        const dataRetorno =
+            $("data-retorno").value;
+
+        const horaRetorno =
+            $("hora-retorno").value;
+
+        if (!dataRetorno || !horaRetorno) {
+
+            throw new Error(
+                "Informe a data e o horário de retorno."
+            );
+
+        }
+
+        const embarque =
+            data + "T" + hora;
+
+        const volta =
+            dataRetorno + "T" + horaRetorno;
+
+        if (volta <= embarque) {
+
+            throw new Error(
+                "O retorno deve ocorrer após o embarque."
+            );
+
+        }
+
+    }
+
+}
+
+// 06. IDENTIFICAR SECRETARIA
+
+async function carregarSecretaria() {
+
+    const { data, error } =
+        await window.supabaseClient
+
+        .from("secretarias")
+
+        .select("id,sigla")
+
+        .eq(
+            "id",
+            usuarioAtual.secretaria_id
+        )
+
+        .single();
+
+    if (error || !data) {
+
+        throw new Error(
+            "Não foi possível identificar a secretaria."
+        );
+
+    }
+
+    $("secretaria").value = data.sigla;
+
+}
+
+// 07. ENCAMINHAR SOLICITACAO
+
+$("form-solicitacao").addEventListener(
+    "submit",
+    async function (evento) {
+
+        evento.preventDefault();
+
+        if (enviando || registrado) return;
+
+        enviando = true;
+
+        $("btn-enviar").disabled = true;
+
+        $("btn-enviar").textContent =
+            "ENVIANDO...";
+
+        try {
+
+            validarFormulario();
+
+            usuarioAtual =
+                await window.DVTIAuth.exigirAcesso(
+                    ["solicitante"]
+                );
+
+            if (
+                !usuarioAtual ||
+                !usuarioAtual.secretaria_id
+            ) {
+
+                throw new Error(
+                    "Usuário sem autorização ou secretaria vinculada."
+                );
+
+            }
+
+            const necessita =
+                $("necessita-retorno").value === "sim";
+
+            // SOMENTE AS 13 COLUNAS AUTORIZADAS
+
+            const solicitacao = {
+
+                solicitante_id:
+                    usuarioAtual.id,
+
+                secretaria_id:
+                    usuarioAtual.secretaria_id,
+
+                tipo_veiculo:
+                    $("tipo-veiculo").value,
+
+                data_embarque:
+                    $("data-embarque").value,
+
+                hora_embarque:
+                    $("hora-embarque").value,
+
+                origem:
+                    $("origem").value.trim(),
+
+                destino:
+                    $("destino").value.trim(),
+
+                finalidade:
+                    $("finalidade").value.trim(),
+
+                quantidade_passageiros:
+                    Number($("passageiros").value),
+
+                necessita_retorno:
+                    necessita,
+
+                data_retorno:
+                    necessita
+                        ? $("data-retorno").value
+                        : null,
+
+                hora_retorno:
+                    necessita
+                        ? $("hora-retorno").value
+                        : null,
+
+                observacoes:
+                    $("observacoes").value.trim() ||
+                    null
+
+            };
+
+            const { data, error } =
+                await window.supabaseClient
+
+                .from("solicitacoes")
+
+                .insert(solicitacao)
+
+                .select("id,protocolo,status")
+
+                .single();
+
+            if (error) {
+
+                throw error;
+
+            }
+
+            registrado = true;
+
+            $("form-solicitacao").hidden = true;
+
+            $("painel-confirmacao").hidden = false;
+
+            $("protocolo").textContent =
+                "Protocolo nº " + data.protocolo;
+
+            mensagem(
+                data.status === "aguardando_analise"
+                    ? "Solicitação registrada. Aguardando análise DVTI."
+                    : "Solicitação registrada. Consulte a situação no portal.",
+                "sucesso"
+            );
+
+        } catch (erro) {
+
+            mensagem(
+
+                "Não foi possível confirmar o registro. " +
+                (erro.message ||
+                 "Verifique a conexão.") +
+                " Consulte suas solicitações antes de tentar novamente.",
+
+                "erro"
+
+            );
+
+        } finally {
+
+            enviando = false;
+
+            $("btn-enviar").disabled = registrado;
+
+            $("btn-enviar").textContent =
+                "ENVIAR SOLICITAÇÃO";
+
+        }
+
+    }
+);
+
+// 08. INICIALIZACAO
+
+async function inicializar() {
+
+    try {
+
+        if (
+            !window.supabaseClient ||
+            !window.DVTIAuth
+        ) {
+
+            throw new Error(
+                "Conexão com o sistema indisponível."
+            );
+
+        }
+
+        usuarioAtual =
+            await window.DVTIAuth.exigirAcesso(
+                ["solicitante"]
+            );
+
+        if (!usuarioAtual) return;
+
+        if (!usuarioAtual.secretaria_id) {
+
+            throw new Error(
+                "Usuário sem secretaria vinculada."
+            );
+
+        }
+
+        $("solicitante").value =
+            usuarioAtual.nome;
+
+        await carregarSecretaria();
+
+        $("data-embarque").min = hoje();
+
+        $("data-retorno").min = hoje();
+
+        $("carregamento").hidden = true;
+
+        $("sistema").hidden = false;
+
+        $("btn-enviar").disabled = false;
+
+    } catch (erro) {
+
+        $("carregamento").textContent =
+
+            "Não foi possível abrir o formulário. " +
+            erro.message;
+
+    }
+
+}
+
+inicializar();
+
+</script>
+
+</body>
+</html>
