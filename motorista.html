@@ -1,0 +1,1503 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#163b60">
+
+<title>DVTI Digital 2.0 | Motorista</title>
+
+<style>
+
+:root {
+    --azul: #163b60;
+    --azul-claro: #2876b9;
+    --fundo: #edf2f7;
+    --texto: #263547;
+    --cinza: #64748b;
+    --borda: #dce3eb;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--fundo);
+    color: var(--texto);
+}
+
+[hidden] {
+    display: none !important;
+}
+
+header {
+    background: var(--azul);
+    color: white;
+    padding: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 22px;
+}
+
+header p {
+    font-size: 12px;
+    margin: 6px 0 0;
+}
+
+main {
+    max-width: 850px;
+    margin: auto;
+    padding: 16px;
+}
+
+section {
+    background: white;
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 16px;
+}
+
+h2, h3 {
+    color: var(--azul);
+    margin-top: 0;
+}
+
+h2 {
+    font-size: 21px;
+}
+
+h3 {
+    font-size: 17px;
+}
+
+.boas-vindas {
+    background: linear-gradient(
+        120deg, #163b60, #2876b9
+    );
+    color: white;
+}
+
+.boas-vindas h2 {
+    color: white;
+}
+
+.boas-vindas p {
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+button, input, select, textarea {
+    font: inherit;
+}
+
+button {
+    border: none;
+    border-radius: 8px;
+    padding: 14px;
+    background: var(--azul);
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+    min-height: 46px;
+}
+
+button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+button.principal {
+    width: 100%;
+    margin-top: 12px;
+}
+
+button.verde {
+    background: #16834b;
+}
+
+button.vermelho {
+    background: #b42318;
+}
+
+button.secundario {
+    background: #e2e8f0;
+    color: var(--azul);
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    margin: 15px 0 8px;
+}
+
+input:not([type="checkbox"]),
+select,
+textarea {
+    width: 100%;
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    background: #f8fafc;
+    padding: 13px;
+    min-height: 46px;
+    font-size: 16px;
+    color: var(--texto);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 85px;
+}
+
+.checklist label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    background: #f8fafc;
+    border-radius: 8px;
+    margin: 8px 0;
+}
+
+input[type="checkbox"] {
+    width: 22px;
+    height: 22px;
+    accent-color: #16834b;
+}
+
+.indicadores {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.indicador {
+    background: white;
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+    padding: 15px;
+}
+
+.indicador span {
+    color: var(--cinza);
+    font-size: 12px;
+}
+
+.indicador strong {
+    display: block;
+    margin-top: 8px;
+    color: var(--azul);
+    font-size: 25px;
+}
+
+.corrida {
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+    padding: 16px;
+    margin: 12px 0;
+}
+
+.corrida p {
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.status {
+    display: inline-block;
+    background: #e2e8f0;
+    color: var(--azul);
+    padding: 6px 10px;
+    border-radius: 15px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.mensagem {
+    padding: 15px;
+    background: #dbeafe;
+    color: var(--azul);
+    border-radius: 8px;
+    margin-bottom: 15px;
+    font-size: 13px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.mensagem.erro {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.mensagem.sucesso {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.aviso {
+    background: #fff7df;
+    color: #854d0e;
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.rodape {
+    text-align: center;
+    padding: 20px;
+    color: var(--cinza);
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+#carregamento {
+    padding: 40px;
+    text-align: center;
+}
+
+@media (max-width: 500px) {
+    section {
+        padding: 16px;
+    }
+
+    header h1 {
+        font-size: 19px;
+    }
+
+    .indicador strong {
+        font-size: 22px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="carregamento">
+    Validando acesso ao DVTI Digital...
+</div>
+
+<div id="sistema" hidden>
+
+<header>
+
+    <div>
+        <h1>DVTI DIGITAL</h1>
+        <p>VERSÃO 2.0 | Portal do Motorista</p>
+    </div>
+
+    <button id="btn-sair">Sair</button>
+
+</header>
+
+<main>
+
+    <section class="boas-vindas">
+
+        <h2 id="saudacao">Bem-vindo(a)!</h2>
+
+        <p id="data-atual"></p>
+
+        <p>
+            Consulte sua programação e registre
+            a quilometragem de todos os atendimentos.
+        </p>
+
+    </section>
+
+    <div id="mensagem"
+         class="mensagem"
+         role="status"
+         aria-live="polite">
+        Carregando informações...
+    </div>
+
+    <div class="indicadores">
+
+        <div class="indicador">
+            <span>Jornada</span>
+            <strong id="status-jornada">—</strong>
+        </div>
+
+        <div class="indicador">
+            <span>Corridas concluídas na jornada</span>
+            <strong id="total-corridas">—</strong>
+        </div>
+
+        <div class="indicador">
+            <span>KM inicial diário</span>
+            <strong id="km-jornada">—</strong>
+        </div>
+
+        <div class="indicador">
+            <span>KM das corridas</span>
+            <strong id="km-corridas">—</strong>
+        </div>
+
+    </div>
+
+    <!-- ABERTURA DA JORNADA -->
+
+    <section id="painel-abertura" hidden>
+
+        <h3>1. Abrir jornada diária</h3>
+
+        <form id="form-abertura">
+
+            <label for="veiculo">
+                Veículo programado
+            </label>
+
+            <select id="veiculo" required>
+                <option value="">
+                    Selecione o veículo
+                </option>
+            </select>
+
+            <label for="km-inicial">
+                Quilometragem inicial
+            </label>
+
+            <input type="number"
+                   id="km-inicial"
+                   min="0"
+                   max="2147483647"
+                   step="1"
+                   inputmode="numeric"
+                   required>
+
+            <h3 style="margin-top:22px">
+                Checklist obrigatório
+            </h3>
+
+            <div class="checklist">
+
+                <label>
+                    <input type="checkbox"
+                           id="pneus" required>
+                    Pneus em boas condições
+                </label>
+
+                <label>
+                    <input type="checkbox"
+                           id="iluminacao" required>
+                    Iluminação funcionando
+                </label>
+
+                <label>
+                    <input type="checkbox"
+                           id="freios" required>
+                    Freios em boas condições
+                </label>
+
+                <label>
+                    <input type="checkbox"
+                           id="documentacao" required>
+                    Documentação regular
+                </label>
+
+                <label>
+                    <input type="checkbox"
+                           id="condicoes_gerais" required>
+                    Condições gerais adequadas
+                </label>
+
+            </div>
+
+            <p class="aviso">
+                Se houver alguma irregularidade,
+                não abra a jornada.
+                Comunique imediatamente ao DVTI.
+            </p>
+
+            <button type="submit"
+                    class="principal verde"
+                    id="btn-abrir">
+                ABRIR JORNADA
+            </button>
+
+        </form>
+
+    </section>
+
+    <!-- PROGRAMACAO -->
+
+    <section>
+
+        <h3>2. Minha programação</h3>
+
+        <button id="btn-atualizar"
+                class="principal secundario">
+            Atualizar programação
+        </button>
+
+        <div id="lista-corridas"></div>
+
+    </section>
+
+    <!-- FECHAMENTO DA JORNADA -->
+
+    <section id="painel-fechamento" hidden>
+
+        <h3>3. Fechar jornada diária</h3>
+
+        <form id="form-fechamento">
+
+            <label for="km-final">
+                Quilometragem final do expediente
+            </label>
+
+            <input type="number"
+                   id="km-final"
+                   min="0"
+                   max="2147483647"
+                   step="1"
+                   inputmode="numeric"
+                   required>
+
+            <p id="previa-fechamento"
+               class="aviso"></p>
+
+            <label for="justificativa">
+                Justificativa de KM fora das corridas
+            </label>
+
+            <textarea id="justificativa"
+                placeholder="Ex.: deslocamento para abastecimento, garagem ou apoio operacional.">
+            </textarea>
+
+            <label for="observacoes">
+                Observações da jornada
+            </label>
+
+            <textarea id="observacoes"
+                placeholder="Observações adicionais">
+            </textarea>
+
+            <button type="submit"
+                    id="btn-fechar"
+                    class="principal vermelho">
+                FECHAR JORNADA
+            </button>
+
+        </form>
+
+    </section>
+
+    <footer class="rodape">
+
+        Prefeitura Municipal de Nova Lima
+        <br>
+        SEMAD | Divisão Municipal de Transportes
+        <br>
+        DVTI Digital 2.0 © 2026
+        <br>
+        Ambiente em desenvolvimento e testes
+
+    </footer>
+
+</main>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script src="js/supabase-config.js"></script>
+<script src="js/auth.js"></script>
+
+<script>
+
+"use strict";
+
+let usuarioAtual = null;
+let motoristaId = null;
+let jornada = null;
+let programacoes = [];
+let veiculos = new Map();
+let ocupado = false;
+let dadosValidos = false;
+let partes = [];
+
+const $ = id => document.getElementById(id);
+
+const checklistCampos = [
+    "pneus",
+    "iluminacao",
+    "freios",
+    "documentacao",
+    "condicoes_gerais"
+];
+
+function mensagem(texto, tipo = "") {
+    $("mensagem").className = "mensagem " + tipo;
+    $("mensagem").textContent = texto;
+}
+
+function hoje() {
+
+    return new Intl.DateTimeFormat("en-CA", {
+        timeZone: "America/Sao_Paulo",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit"
+    }).format(new Date());
+
+}
+
+function dataLocal(valor) {
+
+    if (!valor) return "";
+
+    return new Intl.DateTimeFormat("en-CA", {
+        timeZone: "America/Sao_Paulo",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit"
+    }).format(new Date(valor));
+
+}
+
+function horario(valor) {
+
+    if (!valor) return "Não informado";
+
+    return new Date(valor).toLocaleString(
+        "pt-BR",
+        {
+            timeZone: "America/Sao_Paulo",
+            dateStyle: "short",
+            timeStyle: "short"
+        }
+    );
+
+}
+
+function kmValido(valor) {
+
+    if (String(valor).trim() === "") {
+        throw new Error("Informe a quilometragem.");
+    }
+
+    const km = Number(valor);
+
+    if (!Number.isInteger(km) ||
+        km < 0 ||
+        km > 2147483647) {
+
+        throw new Error("Quilometragem inválida.");
+
+    }
+
+    return km;
+
+}
+
+function pertenceAoDia(p) {
+
+    return p.inicio_previsto &&
+           p.fim_previsto &&
+           dataLocal(p.inicio_previsto) <= hoje() &&
+           dataLocal(p.fim_previsto) >= hoje();
+
+}
+
+function criar(tag, texto, classe) {
+
+    const item = document.createElement(tag);
+
+    if (texto !== undefined) {
+        item.textContent = texto;
+    }
+
+    if (classe) {
+        item.className = classe;
+    }
+
+    return item;
+
+}
+
+async function executarRPC(funcao, parametros) {
+
+    const { data, error } =
+        await window.supabaseClient.rpc(
+            funcao,
+            parametros
+        );
+
+    if (error) {
+        throw new Error(error.message);
+    }
+
+    return data;
+
+}
+
+async function consultar(consulta) {
+
+    const { data, error } = await consulta;
+
+    if (error) {
+        throw new Error(error.message);
+    }
+
+    return data;
+
+}
+
+async function consultarTodos(montarConsulta) {
+
+    const registros = [];
+    const limite = 200;
+
+    for (let inicio = 0; ; inicio += limite) {
+
+        const data = await consultar(
+            montarConsulta().range(
+                inicio,
+                inicio + limite - 1
+            )
+        );
+
+        registros.push(...data);
+
+        if (data.length < limite) {
+            break;
+        }
+
+    }
+
+    return registros;
+
+}
+
+async function identificarMotorista() {
+
+    const data = await consultar(
+        window.supabaseClient
+            .from("motoristas")
+            .select("id")
+            .eq("usuario_id", usuarioAtual.id)
+            .single()
+    );
+
+    motoristaId = data.id;
+
+}
+
+// CONSULTAR JORNADA E PROGRAMACOES
+
+async function carregarDados() {
+
+    dadosValidos = false;
+
+    const cliente = window.supabaseClient;
+
+    const jornadas = await consultar(
+        cliente.from("jornadas_diarias")
+            .select(
+                "id,veiculo_id,data_jornada," +
+                "km_inicial,total_corridas," +
+                "km_corridas,status"
+            )
+            .eq("motorista_id", motoristaId)
+            .eq("status", "aberta")
+    );
+
+    if (jornadas.length > 1) {
+        throw new Error(
+            "Mais de uma jornada aberta. Procure o DVTI."
+        );
+    }
+
+    jornada = jornadas[0] || null;
+
+    partes = jornada
+        ? await consultarTodos(() =>
+            cliente.from("parte_diaria")
+                .select(
+                    "id,programacao_id,km_inicial," +
+                    "km_final,finalizado"
+                )
+                .eq("jornada_id", jornada.id)
+                .order("id")
+          )
+        : [];
+
+    programacoes = await consultarTodos(() =>
+        cliente.from("programacoes")
+            .select(
+                "id,solicitacao_id,motorista_id," +
+                "veiculo_id,inicio_previsto," +
+                "fim_previsto,status"
+            )
+            .eq("motorista_id", motoristaId)
+            .in("status", [
+                "programado",
+                "confirmado",
+                "em_atendimento",
+                "concluido"
+            ])
+            .order("inicio_previsto")
+            .order("id")
+    );
+
+    const ids = [...new Set([
+        ...programacoes.map(p => p.veiculo_id),
+        ...(jornada ? [jornada.veiculo_id] : [])
+    ].filter(Boolean))];
+
+    veiculos = new Map();
+
+    for (let i = 0; i < ids.length; i += 100) {
+
+        const registros = await consultarTodos(() =>
+            cliente.from("veiculos")
+                .select(
+                    "id,placa,modelo,km_atual,status,ativo"
+                )
+                .in("id", ids.slice(i, i + 100))
+                .order("id")
+        );
+
+        registros.forEach(v => veiculos.set(v.id, v));
+
+    }
+
+    dadosValidos = true;
+
+    renderizar();
+
+}
+
+// CONTROLE DOS BOTOES
+
+function bloquearInterface(bloquear) {
+
+    ocupado = bloquear;
+
+    document.querySelectorAll(
+        "#sistema button, #sistema input, " +
+        "#sistema select, #sistema textarea"
+    ).forEach(item => {
+
+        if (bloquear) {
+
+            item.dataset.anterior =
+                String(item.disabled);
+
+            item.disabled = true;
+
+        } else {
+
+            if (item.dataset.anterior !== undefined) {
+
+                item.disabled =
+                    item.dataset.anterior === "true";
+
+                delete item.dataset.anterior;
+
+            }
+
+        }
+
+    });
+
+}
+
+async function operar(acao, textoSucesso) {
+
+    if (ocupado) return;
+
+    bloquearInterface(true);
+
+    let executado = false;
+
+    try {
+
+        if (!dadosValidos) {
+
+            throw new Error(
+                "Atualize os dados antes de continuar."
+            );
+
+        }
+
+        await acao();
+
+        executado = true;
+
+        await carregarDados();
+
+        mensagem(textoSucesso, "sucesso");
+
+    } catch (erro) {
+
+        if (executado) {
+
+            dadosValidos = false;
+
+            mensagem(
+                "Operação registrada, mas não foi possível " +
+                "atualizar a tela. Atualize a programação " +
+                "antes de realizar outra operação.",
+                "erro"
+            );
+
+        } else {
+
+            mensagem(erro.message, "erro");
+
+        }
+
+    } finally {
+
+        bloquearInterface(false);
+
+    }
+
+}
+
+// PREENCHER VEICULOS PROGRAMADOS
+
+function preencherVeiculos() {
+
+    const select = $("veiculo");
+
+    select.replaceChildren(
+        new Option("Selecione o veículo", "")
+    );
+
+    const ids = [...new Set(
+        programacoes.filter(p =>
+
+            pertenceAoDia(p) &&
+            ["programado", "confirmado"]
+                .includes(p.status)
+
+        ).map(p => p.veiculo_id)
+    )];
+
+    ids.forEach(id => {
+
+        const v = veiculos.get(id);
+
+        if (!v ||
+            v.ativo !== true ||
+            v.status !== "disponivel") {
+            return;
+        }
+
+        select.add(
+            new Option(
+                v.placa + " - " + v.modelo,
+                v.id
+            )
+        );
+
+    });
+
+    $("btn-abrir").disabled =
+        select.options.length <= 1;
+
+}
+
+// APRESENTAR PROGRAMACOES
+
+function renderizarCorridas() {
+
+    const lista = $("lista-corridas");
+
+    lista.replaceChildren();
+
+    const visiveis = programacoes.filter(p =>
+
+        pertenceAoDia(p) ||
+        p.status === "em_atendimento" ||
+        dataLocal(p.inicio_previsto) > hoje()
+
+    );
+
+    if (!visiveis.length) {
+
+        lista.append(
+            criar("p", "Nenhuma programação disponível.")
+        );
+
+        return;
+
+    }
+
+    const nomesStatus = {
+
+        programado: "Programado",
+        confirmado: "Confirmado",
+        em_atendimento: "Em atendimento",
+        concluido: "Concluído"
+
+    };
+
+    visiveis.forEach(p => {
+
+        const card = criar("article", "", "corrida");
+
+        const veiculo = veiculos.get(p.veiculo_id);
+
+        card.append(
+
+            criar(
+                "h3",
+                veiculo
+                    ? veiculo.placa + " - " + veiculo.modelo
+                    : "Veículo programado"
+            ),
+
+            criar(
+                "span",
+                nomesStatus[p.status] || p.status,
+                "status"
+            ),
+
+            criar(
+                "p",
+                "Início previsto: " +
+                horario(p.inicio_previsto)
+            ),
+
+            criar(
+                "p",
+                "Retorno previsto: " +
+                horario(p.fim_previsto)
+            )
+
+        );
+
+        const parte = partes.find(
+            x => x.programacao_id === p.id
+        );
+
+        if (parte) {
+
+            card.append(
+                criar(
+                    "p",
+                    "KM inicial da corrida: " +
+                    parte.km_inicial
+                )
+            );
+
+            if (parte.finalizado) {
+
+                card.append(
+                    criar(
+                        "p",
+                        "KM final: " + parte.km_final +
+                        " | Percorrido: " +
+                        (parte.km_final - parte.km_inicial) +
+                        " km"
+                    )
+                );
+
+            }
+
+        }
+
+        const podeIniciar =
+
+            jornada &&
+            jornada.data_jornada === hoje() &&
+            jornada.veiculo_id === p.veiculo_id &&
+            pertenceAoDia(p) &&
+            ["programado", "confirmado"].includes(p.status) &&
+            !programacoes.some(
+                x => x.status === "em_atendimento"
+            ) &&
+            !partes.some(x => x.finalizado === false) &&
+            veiculo &&
+            veiculo.ativo === true &&
+            veiculo.status === "disponivel";
+
+        const podeFinalizar =
+
+            jornada &&
+            jornada.veiculo_id === p.veiculo_id &&
+            p.status === "em_atendimento" &&
+            parte &&
+            parte.finalizado === false;
+
+        if (podeIniciar || podeFinalizar) {
+
+            const form = criar("form");
+
+            const campo = document.createElement("input");
+
+            campo.type = "number";
+            campo.min = "0";
+            campo.max = "2147483647";
+            campo.step = "1";
+            campo.required = true;
+            campo.inputMode = "numeric";
+            campo.id = "km-" + p.id;
+
+            const label = criar(
+                "label",
+                podeIniciar
+                    ? "KM inicial da corrida"
+                    : "KM final da corrida"
+            );
+
+            label.htmlFor = campo.id;
+
+            form.append(label, campo);
+
+            const ocorrencias =
+                document.createElement("textarea");
+
+            const observacoes =
+                document.createElement("textarea");
+
+            if (podeFinalizar) {
+
+                ocorrencias.placeholder =
+                    "Informe eventuais ocorrências";
+
+                observacoes.placeholder =
+                    "Observações da corrida";
+
+                ocorrencias.setAttribute(
+                    "aria-label", "Ocorrências"
+                );
+
+                observacoes.setAttribute(
+                    "aria-label", "Observações"
+                );
+
+                form.append(
+                    criar("label", "Ocorrências"),
+                    ocorrencias,
+                    criar("label", "Observações"),
+                    observacoes
+                );
+
+            }
+
+            const botao = criar(
+
+                "button",
+
+                podeIniciar
+                    ? "INICIAR CORRIDA"
+                    : "FINALIZAR CORRIDA",
+
+                "principal verde"
+
+            );
+
+            botao.type = "submit";
+
+            form.append(botao);
+
+            form.addEventListener(
+                "submit",
+                async evento => {
+
+                    evento.preventDefault();
+
+                    await operar(async () => {
+
+                        const km = kmValido(campo.value);
+
+                        if (podeIniciar) {
+
+                            await executarRPC(
+                                "iniciar_corrida",
+                                {
+                                    p_programacao_id: p.id,
+                                    p_km_inicial: km
+                                }
+                            );
+
+                        } else {
+
+                            await executarRPC(
+                                "finalizar_corrida",
+                                {
+                                    p_programacao_id: p.id,
+                                    p_km_final: km,
+                                    p_ocorrencias:
+                                        ocorrencias.value.trim() || null,
+                                    p_observacoes:
+                                        observacoes.value.trim() || null
+                                }
+                            );
+
+                        }
+
+                    },
+
+                    podeIniciar
+                        ? "Corrida iniciada com sucesso."
+                        : "Corrida finalizada com sucesso."
+
+                    );
+
+                }
+            );
+
+            card.append(form);
+
+        }
+
+        lista.append(card);
+
+    });
+
+}
+
+// PREVIA DO FECHAMENTO
+
+function atualizarPrevia() {
+
+    if (!jornada) return;
+
+    const campo = $("km-final");
+
+    if (campo.value.trim() === "") {
+
+        $("previa-fechamento").textContent =
+            "Informe o KM final do expediente.";
+
+        $("justificativa").required = false;
+
+        return;
+
+    }
+
+    const total =
+        Number(campo.value) - jornada.km_inicial;
+
+    const fora =
+        total - Number(jornada.km_corridas || 0);
+
+    if (total < 0 || fora < 0) {
+
+        $("previa-fechamento").textContent =
+            "Quilometragem inconsistente.";
+
+        return;
+
+    }
+
+    $("previa-fechamento").textContent =
+
+        "Total diário: " + total + " km | " +
+        "Corridas: " + jornada.km_corridas + " km | " +
+        "Fora das corridas: " + fora + " km";
+
+    $("justificativa").required = fora > 0;
+
+}
+
+// ATUALIZAR INTERFACE
+
+function renderizar() {
+
+    $("status-jornada").textContent =
+        jornada ? "Aberta" : "Sem jornada aberta";
+
+    $("total-corridas").textContent =
+        jornada ? jornada.total_corridas : "—";
+
+    $("km-jornada").textContent =
+        jornada ? jornada.km_inicial : "—";
+
+    $("km-corridas").textContent =
+        jornada ? jornada.km_corridas : "—";
+
+    $("painel-abertura").hidden = Boolean(jornada);
+
+    $("painel-fechamento").hidden = !jornada;
+
+    $("btn-fechar").disabled =
+        programacoes.some(
+            p => p.status === "em_atendimento"
+        ) ||
+        partes.some(
+            p => p.finalizado === false
+        );
+
+    preencherVeiculos();
+
+    renderizarCorridas();
+
+    atualizarPrevia();
+
+}
+
+// ABRIR JORNADA
+
+$("form-abertura").addEventListener(
+    "submit",
+    async evento => {
+
+        evento.preventDefault();
+
+        await operar(async () => {
+
+            const checklist = {};
+
+            checklistCampos.forEach(campo => {
+
+                checklist[campo] = $(campo).checked;
+
+            });
+
+            if (!Object.values(checklist).every(Boolean)) {
+
+                throw new Error("Checklist incompleto.");
+
+            }
+
+            await executarRPC("abrir_jornada", {
+
+                p_veiculo_id: $("veiculo").value,
+
+                p_km_inicial:
+                    kmValido($("km-inicial").value),
+
+                p_checklist: checklist
+
+            });
+
+            $("form-abertura").reset();
+
+        }, "Jornada aberta com sucesso.");
+
+    }
+);
+
+// FECHAR JORNADA
+
+$("form-fechamento").addEventListener(
+    "submit",
+    async evento => {
+
+        evento.preventDefault();
+
+        if (!confirm(
+            "Confirma o fechamento da jornada diária?"
+        )) return;
+
+        await operar(async () => {
+
+            const resultado = await executarRPC(
+                "fechar_jornada",
+                {
+
+                    p_km_final:
+                        kmValido($("km-final").value),
+
+                    p_justificativa:
+                        $("justificativa").value.trim() ||
+                        null,
+
+                    p_observacoes:
+                        $("observacoes").value.trim() ||
+                        null
+
+                }
+            );
+
+            alert(
+
+                "Jornada encerrada!\n" +
+
+                "Total de corridas: " +
+                resultado.total_corridas + "\n" +
+
+                "KM total: " +
+                resultado.km_total + "\n" +
+
+                "KM das corridas: " +
+                resultado.km_corridas + "\n" +
+
+                "KM fora das corridas: " +
+                resultado.km_fora_corridas
+
+            );
+
+            $("form-fechamento").reset();
+
+        }, "Jornada fechada com sucesso.");
+
+    }
+);
+
+$("km-final").addEventListener(
+    "input",
+    atualizarPrevia
+);
+
+$("veiculo").addEventListener(
+    "change",
+    function () {
+
+        const v = veiculos.get(this.value);
+
+        $("km-inicial").value = "";
+
+        $("km-inicial").min =
+            v ? Number(v.km_atual || 0) : 0;
+
+    }
+);
+
+$("btn-atualizar").addEventListener(
+    "click",
+    async function () {
+
+        if (ocupado) return;
+
+        bloquearInterface(true);
+
+        try {
+
+            usuarioAtual =
+                await window.DVTIAuth.exigirAcesso(
+                    ["motorista"]
+                );
+
+            if (!usuarioAtual) {
+
+                $("sistema").hidden = true;
+
+                return;
+
+            }
+
+            await identificarMotorista();
+
+            await carregarDados();
+
+            mensagem(
+                "Programação atualizada.",
+                "sucesso"
+            );
+
+        } catch (erro) {
+
+            mensagem(erro.message, "erro");
+
+        } finally {
+
+            bloquearInterface(false);
+
+        }
+
+    }
+);
+
+$("btn-sair").addEventListener(
+    "click",
+    async function () {
+
+        this.disabled = true;
+
+        try {
+
+            await window.DVTIAuth.sair();
+
+        } catch (erro) {
+
+            mensagem(
+                "Não foi possível encerrar a sessão.",
+                "erro"
+            );
+
+            this.disabled = false;
+
+        }
+
+    }
+);
+
+// INICIALIZACAO
+
+async function inicializar() {
+
+    try {
+
+        if (!window.supabaseClient ||
+            !window.DVTIAuth) {
+
+            throw new Error(
+                "Conexão com Supabase indisponível."
+            );
+
+        }
+
+        usuarioAtual =
+            await window.DVTIAuth.exigirAcesso(
+                ["motorista"]
+            );
+
+        if (!usuarioAtual) return;
+
+        await identificarMotorista();
+
+        $("saudacao").textContent =
+            "Bem-vindo(a), " + usuarioAtual.nome + "!";
+
+        $("data-atual").textContent =
+            new Date().toLocaleDateString(
+                "pt-BR",
+                {
+                    timeZone: "America/Sao_Paulo",
+                    weekday: "long",
+                    day: "numeric",
+                    month: "long",
+                    year: "numeric"
+                }
+            );
+
+        await carregarDados();
+
+        $("carregamento").hidden = true;
+
+        $("sistema").hidden = false;
+
+        mensagem(
+            "Dados operacionais carregados.",
+            "sucesso"
+        );
+
+    } catch (erro) {
+
+        $("carregamento").textContent =
+
+            "Não foi possível carregar o aplicativo: " +
+            erro.message;
+
+    }
+
+}
+
+inicializar();
+
+</script>
+
+</body>
+</html>
