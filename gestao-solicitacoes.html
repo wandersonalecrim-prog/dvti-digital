@@ -1,0 +1,2366 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#163b60">
+
+<title>DVTI Digital 2.0 | Gestão de Solicitações</title>
+
+<style>
+:root {
+    --azul: #163b60;
+    --azul-claro: #2876b9;
+    --fundo: #edf2f7;
+    --texto: #263547;
+    --cinza: #64748b;
+    --borda: #dce3eb;
+    --verde: #16834b;
+    --vermelho: #b42318;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--fundo);
+    color: var(--texto);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+[hidden] { display: none !important; }
+
+header {
+    background: var(--azul);
+    color: white;
+    padding: 20px;
+}
+
+.topo {
+    max-width: 1400px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 23px;
+}
+
+header p {
+    margin: 7px 0;
+    font-size: 12px;
+}
+
+main {
+    max-width: 1400px;
+    margin: auto;
+    padding: 22px;
+}
+
+h2, h3 {
+    color: var(--azul);
+    margin-top: 0;
+}
+
+.painel {
+    background: white;
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+    padding: 22px;
+    margin-bottom: 20px;
+}
+
+.indicadores {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.indicador {
+    background: white;
+    border: 1px solid var(--borda);
+    padding: 18px;
+    border-radius: 12px;
+}
+
+.indicador span {
+    font-size: 12px;
+    color: var(--cinza);
+}
+
+.indicador strong {
+    display: block;
+    font-size: 30px;
+    margin-top: 12px;
+    color: var(--azul);
+}
+
+.filtros {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 7px;
+}
+
+input, select, textarea {
+    width: 100%;
+    min-height: 43px;
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    background: #f8fafc;
+    padding: 10px;
+    font-size: 14px;
+    color: var(--texto);
+}
+
+textarea {
+    min-height: 80px;
+    resize: vertical;
+}
+
+button, .botao {
+    border: none;
+    border-radius: 8px;
+    background: var(--azul);
+    color: white;
+    padding: 12px 16px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+}
+
+button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+button:hover:not(:disabled) {
+    filter: brightness(.92);
+}
+
+.verde { background: var(--verde); }
+.vermelho { background: var(--vermelho); }
+.laranja { background: #a16207; }
+
+.secundario {
+    background: #e2e8f0;
+    color: var(--azul);
+}
+
+.acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 18px;
+}
+
+.mensagem {
+    padding: 15px;
+    border-radius: 8px;
+    background: #dbeafe;
+    color: var(--azul);
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 15px 0;
+    overflow-wrap: anywhere;
+}
+
+.mensagem.erro {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.mensagem.sucesso {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.cartao {
+    background: white;
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+    padding: 18px;
+    margin-bottom: 14px;
+}
+
+.cartao-topo {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.protocolo {
+    font-size: 17px;
+    color: var(--azul);
+    font-weight: bold;
+}
+
+.status {
+    padding: 7px 11px;
+    background: #e2e8f0;
+    color: #475569;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.status.aguardando_analise {
+    background: #fef3c7;
+    color: #854d0e;
+}
+
+.status.deferida,
+.status.programada {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.status.concluida,
+.status.confirmado {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.status.cancelada,
+.status.indeferida,
+.status.fora_do_prazo,
+.status.cancelado {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.detalhes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.detalhe span {
+    display: block;
+    color: var(--cinza);
+    font-size: 12px;
+    margin-bottom: 6px;
+}
+
+.detalhe strong {
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.programacao {
+    background: #f1f5f9;
+    border-radius: 8px;
+    margin-top: 16px;
+    padding: 15px;
+}
+
+.programacao h4 {
+    margin: 0 0 14px;
+    color: var(--azul);
+}
+
+dialog {
+    border: 1px solid var(--borda);
+    border-radius: 14px;
+    width: min(650px, 94vw);
+    max-height: 90vh;
+    overflow: auto;
+    padding: 24px;
+    color: var(--texto);
+}
+
+dialog::backdrop {
+    background: #0f172a99;
+}
+
+.campo {
+    margin-bottom: 16px;
+}
+
+.grade {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.aviso {
+    background: #fff7df;
+    color: #854d0e;
+    border-radius: 8px;
+    padding: 13px;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.rodape {
+    text-align: center;
+    color: var(--cinza);
+    font-size: 11px;
+    padding: 24px;
+    line-height: 1.8;
+}
+
+#carregamento {
+    padding: 50px;
+    text-align: center;
+    color: var(--azul);
+}
+
+@media (max-width: 900px) {
+    .indicadores {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .filtros {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .detalhes {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+    main { padding: 12px; }
+    .painel { padding: 15px; }
+
+    .indicadores {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .filtros, .grade {
+        grid-template-columns: 1fr;
+    }
+
+    .detalhes {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    input, select, textarea {
+        font-size: 16px;
+    }
+
+    .acoes button {
+        flex: 1 1 auto;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="carregamento">
+    Validando acesso à gestão DVTI...
+</div>
+
+<div id="sistema" hidden>
+
+<header>
+    <div class="topo">
+
+        <div>
+            <h1>DVTI DIGITAL 2.0</h1>
+            <p>Central de Gestão de Transportes</p>
+            <p id="usuario"></p>
+        </div>
+
+        <div class="acoes">
+            <a href="gestao.html"
+               class="botao secundario">
+                Painel principal
+            </a>
+
+            <button id="btn-sair">
+                Sair
+            </button>
+        </div>
+
+    </div>
+</header>
+
+<main>
+
+    <h2>Gestão de solicitações e programação</h2>
+
+    <section class="indicadores">
+
+        <article class="indicador">
+            <span>Total de solicitações</span>
+            <strong id="total">—</strong>
+        </article>
+
+        <article class="indicador">
+            <span>Aguardando análise</span>
+            <strong id="pendentes">—</strong>
+        </article>
+
+        <article class="indicador">
+            <span>Deferidas</span>
+            <strong id="deferidas">—</strong>
+        </article>
+
+        <article class="indicador">
+            <span>Programadas</span>
+            <strong id="programadas">—</strong>
+        </article>
+
+        <article class="indicador">
+            <span>Concluídas</span>
+            <strong id="concluidas">—</strong>
+        </article>
+
+    </section>
+
+    <section class="painel">
+
+        <h3>Filtros de atendimento</h3>
+
+        <div class="filtros">
+
+            <div>
+                <label for="filtro-protocolo">
+                    Protocolo
+                </label>
+
+                <input id="filtro-protocolo"
+                       type="search"
+                       placeholder="Buscar">
+            </div>
+
+            <div>
+                <label for="filtro-secretaria">
+                    Secretaria
+                </label>
+
+                <select id="filtro-secretaria">
+                    <option value="">Todas</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="filtro-status">
+                    Situação
+                </label>
+
+                <select id="filtro-status">
+                    <option value="">Todas</option>
+                    <option value="aguardando_analise">
+                        Aguardando análise
+                    </option>
+                    <option value="deferida">
+                        Deferida
+                    </option>
+                    <option value="programada">
+                        Programada
+                    </option>
+                    <option value="em_atendimento">
+                        Em atendimento
+                    </option>
+                    <option value="concluida">
+                        Concluída
+                    </option>
+                    <option value="indeferida">
+                        Indeferida
+                    </option>
+                    <option value="cancelada">
+                        Cancelada
+                    </option>
+                    <option value="fora_do_prazo">
+                        Fora do prazo
+                    </option>
+                </select>
+            </div>
+
+            <div>
+                <label for="filtro-tipo">
+                    Tipo de veículo
+                </label>
+
+                <select id="filtro-tipo">
+                    <option value="">Todos</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="filtro-data">
+                    Data de embarque
+                </label>
+
+                <input id="filtro-data"
+                       type="date">
+            </div>
+
+        </div>
+
+        <div class="acoes">
+
+            <button id="btn-atualizar">
+                Atualizar
+            </button>
+
+            <button id="btn-hoje"
+                    class="secundario">
+                Programação de hoje
+            </button>
+
+            <button id="btn-limpar"
+                    class="secundario">
+                Limpar filtros
+            </button>
+
+        </div>
+
+    </section>
+
+    <div id="mensagem"
+         class="mensagem"
+         role="status"
+         aria-live="polite">
+    </div>
+
+    <section id="lista"></section>
+
+    <footer class="rodape">
+        Prefeitura Municipal de Nova Lima
+        <br>
+        SEMAD | Divisão Municipal de Transportes
+        <br>
+        DVTI Digital 2.0 © 2026
+        <br>
+        Ambiente em desenvolvimento e testes
+    </footer>
+
+</main>
+
+</div>
+
+<!-- JANELA DE PROGRAMACAO -->
+
+<dialog id="modal-programacao">
+
+    <h3 id="titulo-programacao">
+        Programar atendimento
+    </h3>
+
+    <div id="resumo-programacao"
+         class="aviso">
+    </div>
+
+    <form id="form-programacao">
+
+        <div class="campo">
+
+            <label for="veiculo">
+                Veículo
+            </label>
+
+            <select id="veiculo" required>
+            </select>
+
+        </div>
+
+        <div class="campo">
+
+            <label for="motorista">
+                Motorista
+            </label>
+
+            <select id="motorista" required>
+            </select>
+
+        </div>
+
+        <div class="grade">
+
+            <div class="campo">
+
+                <label for="inicio">
+                    Início previsto
+                </label>
+
+                <input id="inicio"
+                       type="datetime-local"
+                       required>
+
+            </div>
+
+            <div class="campo">
+
+                <label for="fim">
+                    Término previsto
+                </label>
+
+                <input id="fim"
+                       type="datetime-local"
+                       required>
+
+            </div>
+
+        </div>
+
+        <div class="campo"
+             id="campo-motivo"
+             hidden>
+
+            <label for="motivo">
+                Motivo da reprogramação
+            </label>
+
+            <textarea id="motivo"></textarea>
+
+        </div>
+
+        <div class="campo">
+
+            <label for="observacoes">
+                Observações da programação
+            </label>
+
+            <textarea id="observacoes"></textarea>
+
+        </div>
+
+        <div class="aviso">
+            Horários no fuso de Brasília.
+            A disponibilidade definitiva do veículo
+            e do motorista será validada pelo banco
+            de dados no momento da programação.
+        </div>
+
+        <div id="erro-programacao"
+             class="mensagem erro"
+             role="alert"
+             hidden>
+        </div>
+
+        <div class="acoes">
+
+            <button id="btn-programar"
+                    type="submit">
+                Confirmar programação
+            </button>
+
+            <button id="btn-fechar-programacao"
+                    type="button"
+                    class="secundario">
+                Voltar
+            </button>
+
+        </div>
+
+    </form>
+
+</dialog>
+
+<!-- JANELA DE JUSTIFICATIVA -->
+
+<dialog id="modal-justificativa">
+
+    <h3 id="titulo-justificativa"></h3>
+
+    <form id="form-justificativa">
+
+        <div class="campo">
+
+            <label for="justificativa">
+                Informe a justificativa
+            </label>
+
+            <textarea id="justificativa"
+                      required>
+            </textarea>
+
+        </div>
+
+        <div id="erro-justificativa"
+             class="mensagem erro"
+             role="alert"
+             hidden>
+        </div>
+
+        <div class="acoes">
+
+            <button type="submit"
+                    id="btn-confirmar-justificativa"
+                    class="vermelho">
+                Confirmar
+            </button>
+
+            <button type="button"
+                    id="btn-fechar-justificativa"
+                    class="secundario">
+                Voltar
+            </button>
+
+        </div>
+
+    </form>
+
+</dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script src="js/supabase-config.js"></script>
+
+<script src="js/auth.js"></script>
+
+<script>
+
+"use strict";
+
+// =============================================
+// DVTI DIGITAL 2.0
+// 009 - GESTAO DE SOLICITACOES E PROGRAMACAO
+// =============================================
+
+const $ = id => document.getElementById(id);
+
+let usuarioAtual = null;
+
+let solicitacoes = [];
+let programacoes = [];
+let motoristas = [];
+let veiculos = [];
+let secretarias = [];
+let usuarios = [];
+
+let carregando = false;
+let executando = false;
+let dadosValidos = false;
+
+let contextoProgramacao = null;
+let contextoJustificativa = null;
+
+const nomesStatus = {
+    aguardando_analise: "Aguardando análise",
+    deferida: "Deferida",
+    programada: "Programada",
+    programado: "Aguardando motorista",
+    confirmado: "Confirmado pelo motorista",
+    em_atendimento: "Em atendimento",
+    concluida: "Concluída",
+    concluido: "Concluído",
+    indeferida: "Indeferida",
+    cancelada: "Cancelada",
+    cancelado: "Cancelado",
+    fora_do_prazo: "Fora do prazo"
+};
+
+const nomesVeiculos = {
+    carro: "Carro",
+    moto: "Motocicleta",
+    motocicleta: "Motocicleta",
+    van: "Van",
+    micro_onibus: "Micro-ônibus",
+    onibus: "Ônibus"
+};
+
+// 01. FUNCOES AUXILIARES
+
+function criar(tag, classe, texto) {
+
+    const item = document.createElement(tag);
+
+    if (classe) {
+        item.className = classe;
+    }
+
+    if (texto !== undefined) {
+        item.textContent = texto;
+    }
+
+    return item;
+}
+
+function mensagem(texto, tipo = "") {
+
+    $("mensagem").className =
+        "mensagem " + tipo;
+
+    $("mensagem").textContent = texto;
+}
+
+function erroModal(id, texto) {
+
+    $(id).hidden = !texto;
+
+    $(id).textContent = texto || "";
+}
+
+function dataBR(data) {
+
+    if (!data) return "Não informada";
+
+    return String(data)
+        .substring(0, 10)
+        .split("-")
+        .reverse()
+        .join("/");
+}
+
+function horaBR(hora) {
+
+    return hora
+        ? String(hora).substring(0, 5)
+        : "Não informada";
+}
+
+function dataHoraBR(data) {
+
+    if (!data) return "Não informado";
+
+    return new Date(data).toLocaleString(
+        "pt-BR",
+        {
+            timeZone: "America/Sao_Paulo",
+            dateStyle: "short",
+            timeStyle: "short"
+        }
+    );
+}
+
+function hoje() {
+
+    const partes = new Intl.DateTimeFormat(
+        "pt-BR",
+        {
+            timeZone: "America/Sao_Paulo",
+            year: "numeric",
+            month: "2-digit",
+            day: "2-digit"
+        }
+    ).formatToParts(new Date());
+
+    const obter = t =>
+        partes.find(p => p.type === t).value;
+
+    return obter("year") + "-" +
+           obter("month") + "-" +
+           obter("day");
+}
+
+function dataHoraLocal(data) {
+
+    if (!data) return "";
+
+    const partes = new Intl.DateTimeFormat(
+        "pt-BR",
+        {
+            timeZone: "America/Sao_Paulo",
+            year: "numeric",
+            month: "2-digit",
+            day: "2-digit",
+            hour: "2-digit",
+            minute: "2-digit",
+            hourCycle: "h23"
+        }
+    ).formatToParts(new Date(data));
+
+    const obter = t =>
+        partes.find(p => p.type === t).value;
+
+    return obter("year") + "-" +
+           obter("month") + "-" +
+           obter("day") + "T" +
+           obter("hour") + ":" +
+           obter("minute");
+}
+
+function dataHoraBanco(valor) {
+
+    if (!valor) {
+        throw new Error(
+            "Informe a data e o horário."
+        );
+    }
+
+    // Horario oficial de Brasilia: UTC-03:00.
+
+    const data = new Date(
+        valor.length === 16
+            ? valor + ":00-03:00"
+            : valor + "-03:00"
+    );
+
+    if (Number.isNaN(data.getTime())) {
+        throw new Error("Data inválida.");
+    }
+
+    return data.toISOString();
+}
+
+function secretariaNome(id) {
+
+    const item = secretarias.find(
+        s => s.id === id
+    );
+
+    return item
+        ? item.sigla + " - " + item.nome
+        : "Secretaria não identificada";
+}
+
+function usuarioNome(id) {
+
+    return usuarios.find(
+        u => u.id === id
+    )?.nome || "Não identificado";
+}
+
+function motoristaNome(id) {
+
+    return motoristas.find(
+        m => m.id === id
+    )?.nome || "Não identificado";
+}
+
+function veiculoNome(id) {
+
+    const v = veiculos.find(
+        item => item.id === id
+    );
+
+    return v
+        ? v.placa + " | " + v.modelo
+        : "Não identificado";
+}
+
+function detalhe(titulo, valor) {
+
+    const item = criar("div", "detalhe");
+
+    item.append(
+        criar("span", "", titulo),
+        criar(
+            "strong",
+            "",
+            valor ?? "Não informado"
+        )
+    );
+
+    return item;
+}
+
+function botao(texto, classe, acao) {
+
+    const item = criar(
+        "button",
+        classe,
+        texto
+    );
+
+    item.type = "button";
+
+    item.disabled =
+        executando || carregando || !dadosValidos;
+
+    item.addEventListener("click", acao);
+
+    return item;
+}
+
+function statusVisual(status) {
+
+    const item = criar(
+        "span",
+        "status",
+        nomesStatus[status] || status
+    );
+
+    if (Object.hasOwn(nomesStatus, status)) {
+        item.classList.add(status);
+    }
+
+    return item;
+}
+
+// 02. VALIDACAO DE ACESSO
+
+async function verificarAcesso() {
+
+    const usuario =
+        await window.DVTIAuth.exigirAcesso([
+            "administrador",
+            "programador"
+        ]);
+
+    if (!usuario) {
+        throw new Error("Acesso não autorizado.");
+    }
+
+    usuarioAtual = usuario;
+
+    return usuario;
+}
+
+// 03. CONSULTAS PAGINADAS
+
+async function consultar(tabela, campos) {
+
+    const registros = [];
+
+    const tamanho = 500;
+
+    let inicio = 0;
+
+    while (true) {
+
+        const { data, error } =
+            await window.supabaseClient
+                .from(tabela)
+                .select(campos)
+                .order("id")
+                .range(
+                    inicio,
+                    inicio + tamanho - 1
+                );
+
+        if (error) throw error;
+
+        registros.push(...(data || []));
+
+        if (!data || data.length < tamanho) {
+            break;
+        }
+
+        inicio += tamanho;
+    }
+
+    return registros;
+}
+
+// 04. CARREGAR DADOS
+
+async function carregarDados() {
+
+    if (carregando) return false;
+
+    carregando = true;
+    dadosValidos = false;
+
+    $("btn-atualizar").disabled = true;
+
+    $("lista").replaceChildren();
+
+    mensagem("Consultando dados do DVTI...");
+
+    try {
+
+        await verificarAcesso();
+
+        const dados = await Promise.all([
+
+            consultar(
+                "solicitacoes",
+                "id,protocolo,solicitante_id," +
+                "secretaria_id,tipo_veiculo," +
+                "data_embarque,hora_embarque," +
+                "origem,destino,finalidade," +
+                "quantidade_passageiros," +
+                "necessita_retorno,data_retorno," +
+                "hora_retorno,status,observacoes," +
+                "justificativa_indeferimento," +
+                "motivo_cancelamento"
+            ),
+
+            consultar(
+                "programacoes",
+                "id,solicitacao_id,motorista_id," +
+                "veiculo_id,inicio_previsto," +
+                "fim_previsto,motorista_confirmou," +
+                "status,observacoes," +
+                "programacao_anterior_id," +
+                "motivo_cancelamento"
+            ),
+
+            consultar(
+                "motoristas",
+                "id,nome,ativo,categoria_cnh," +
+                "validade_cnh"
+            ),
+
+            consultar(
+                "veiculos",
+                "id,placa,modelo,tipo," +
+                "capacidade,status,ativo"
+            ),
+
+            consultar(
+                "secretarias",
+                "id,nome,sigla,ativo"
+            ),
+
+            consultar(
+                "usuarios",
+                "id,nome"
+            )
+
+        ]);
+
+        [
+            solicitacoes,
+            programacoes,
+            motoristas,
+            veiculos,
+            secretarias,
+            usuarios
+        ] = dados;
+
+        atualizarFiltros();
+
+        atualizarIndicadores();
+
+        dadosValidos = true;
+
+        mensagem(
+            solicitacoes.length +
+            " solicitações encontradas.",
+            "sucesso"
+        );
+
+        return true;
+
+    } catch (erro) {
+
+        solicitacoes = [];
+        programacoes = [];
+        motoristas = [];
+        veiculos = [];
+        secretarias = [];
+        usuarios = [];
+
+        [
+            "total",
+            "pendentes",
+            "deferidas",
+            "programadas",
+            "concluidas"
+        ].forEach(id => {
+            $(id).textContent = "—";
+        });
+
+        mensagem(
+            "Não foi possível carregar os dados. " +
+            erro.message,
+            "erro"
+        );
+
+        return false;
+
+    } finally {
+
+        carregando = false;
+
+        $("btn-atualizar").disabled =
+            executando;
+
+        renderizar();
+    }
+}
+
+// 05. INDICADORES
+
+function atualizarIndicadores() {
+
+    $("total").textContent =
+        solicitacoes.length;
+
+    $("pendentes").textContent =
+        solicitacoes.filter(
+            s => s.status === "aguardando_analise"
+        ).length;
+
+    $("deferidas").textContent =
+        solicitacoes.filter(
+            s => s.status === "deferida"
+        ).length;
+
+    $("programadas").textContent =
+        solicitacoes.filter(
+            s => s.status === "programada"
+        ).length;
+
+    $("concluidas").textContent =
+        solicitacoes.filter(
+            s => s.status === "concluida"
+        ).length;
+}
+
+// 06. FILTROS
+
+function atualizarFiltros() {
+
+    const filtro = $("filtro-secretaria");
+
+    const anterior = filtro.value;
+
+    filtro.replaceChildren(
+        new Option("Todas", "")
+    );
+
+    secretarias
+        .slice()
+        .sort((a, b) =>
+            a.sigla.localeCompare(b.sigla)
+        )
+        .forEach(s => {
+            filtro.add(
+                new Option(s.sigla, s.id)
+            );
+        });
+
+    filtro.value = anterior;
+
+    if (filtro.selectedIndex < 0) {
+        filtro.value = "";
+    }
+
+    const tipos = $("filtro-tipo");
+
+    const tipoAnterior = tipos.value;
+
+    tipos.replaceChildren(
+        new Option("Todos", "")
+    );
+
+    const valores = new Set([
+        ...veiculos.map(v => v.tipo),
+        ...solicitacoes.map(s => s.tipo_veiculo)
+    ]);
+
+    [...valores].filter(Boolean).sort()
+        .forEach(tipo => {
+            tipos.add(
+                new Option(
+                    nomesVeiculos[tipo] || tipo,
+                    tipo
+                )
+            );
+        });
+
+    tipos.value = tipoAnterior;
+
+    if (tipos.selectedIndex < 0) {
+        tipos.value = "";
+    }
+}
+
+function filtrar() {
+
+    const protocolo =
+        $("filtro-protocolo").value.trim();
+
+    const secretaria =
+        $("filtro-secretaria").value;
+
+    const status =
+        $("filtro-status").value;
+
+    const tipo =
+        $("filtro-tipo").value;
+
+    const data =
+        $("filtro-data").value;
+
+    return solicitacoes.filter(s => {
+
+        return (
+            (!protocolo ||
+                String(s.protocolo)
+                    .includes(protocolo)) &&
+
+            (!secretaria ||
+                s.secretaria_id === secretaria) &&
+
+            (!status ||
+                s.status === status) &&
+
+            (!tipo ||
+                s.tipo_veiculo === tipo) &&
+
+            (!data ||
+                s.data_embarque === data)
+        );
+
+    }).sort((a, b) => {
+
+        const dataA =
+            a.data_embarque + a.hora_embarque;
+
+        const dataB =
+            b.data_embarque + b.hora_embarque;
+
+        return dataA.localeCompare(dataB);
+    });
+}
+
+// 07. EXIBIR PROGRAMACOES
+
+function criarProgramacao(p, s) {
+
+    const painel = criar(
+        "div",
+        "programacao"
+    );
+
+    const titulo = criar(
+        "div",
+        "cartao-topo"
+    );
+
+    titulo.append(
+        criar("h4", "", "Atendimento programado"),
+        statusVisual(p.status)
+    );
+
+    const dados = criar("div", "detalhes");
+
+    dados.append(
+
+        detalhe(
+            "Veículo",
+            veiculoNome(p.veiculo_id)
+        ),
+
+        detalhe(
+            "Motorista",
+            motoristaNome(p.motorista_id)
+        ),
+
+        detalhe(
+            "Início previsto",
+            dataHoraBR(p.inicio_previsto)
+        ),
+
+        detalhe(
+            "Término previsto",
+            dataHoraBR(p.fim_previsto)
+        ),
+
+        detalhe(
+            "Confirmação do motorista",
+            p.motorista_confirmou
+                ? "Sim"
+                : "Não"
+        ),
+
+        detalhe(
+            "Observações",
+            p.observacoes || "Sem observações"
+        )
+    );
+
+    painel.append(titulo, dados);
+
+    if (p.motivo_cancelamento) {
+
+        painel.append(
+            detalhe(
+                "Motivo do cancelamento",
+                p.motivo_cancelamento
+            )
+        );
+    }
+
+    if (
+
+        s.status === "programada" &&
+
+        ["programado", "confirmado"]
+            .includes(p.status)
+
+    ) {
+
+        const acoes = criar("div", "acoes");
+
+        acoes.append(
+
+            botao(
+                "Reprogramar",
+                "laranja",
+                () => abrirProgramacao(s, p)
+            ),
+
+            botao(
+                "Cancelar programação",
+                "vermelho",
+                () => abrirJustificativa(
+                    "cancelar_programacao",
+                    p.id,
+                    "Cancelar programação"
+                )
+            )
+
+        );
+
+        painel.append(acoes);
+    }
+
+    return painel;
+}
+
+// 08. CARTAO DA SOLICITACAO
+
+function criarSolicitacao(s) {
+
+    const cartao = criar("article", "cartao");
+
+    const topo = criar("div", "cartao-topo");
+
+    topo.append(
+
+        criar(
+            "span",
+            "protocolo",
+            "Protocolo nº " + s.protocolo
+        ),
+
+        statusVisual(s.status)
+    );
+
+    const dados = criar("div", "detalhes");
+
+    dados.append(
+
+        detalhe(
+            "Secretaria",
+            secretariaNome(s.secretaria_id)
+        ),
+
+        detalhe(
+            "Solicitante",
+            usuarioNome(s.solicitante_id)
+        ),
+
+        detalhe(
+            "Tipo de veículo",
+            nomesVeiculos[s.tipo_veiculo] ||
+            s.tipo_veiculo
+        ),
+
+        detalhe(
+            "Passageiros",
+            s.quantidade_passageiros
+        ),
+
+        detalhe(
+            "Embarque",
+            dataBR(s.data_embarque) +
+            " às " +
+            horaBR(s.hora_embarque)
+        ),
+
+        detalhe(
+            "Retorno",
+            s.necessita_retorno
+                ? dataBR(s.data_retorno) +
+                  " às " +
+                  horaBR(s.hora_retorno)
+                : "Não necessita"
+        ),
+
+        detalhe("Origem", s.origem),
+
+        detalhe("Destino", s.destino),
+
+        detalhe("Finalidade", s.finalidade),
+
+        detalhe(
+            "Observações",
+            s.observacoes || "Sem observações"
+        )
+
+    );
+
+    if (s.justificativa_indeferimento) {
+
+        dados.append(
+
+            detalhe(
+                "Justificativa do indeferimento",
+                s.justificativa_indeferimento
+            )
+        );
+    }
+
+    if (s.motivo_cancelamento) {
+
+        dados.append(
+            detalhe(
+                "Motivo do cancelamento",
+                s.motivo_cancelamento
+            )
+        );
+    }
+
+    cartao.append(topo, dados);
+
+    const acoes = criar("div", "acoes");
+
+    if (s.status === "aguardando_analise") {
+
+        acoes.append(
+
+            botao(
+                "Deferir",
+                "verde",
+                () => deferir(s)
+            )
+
+        );
+    }
+
+    if ([
+        "aguardando_analise",
+        "deferida"
+    ].includes(s.status)) {
+
+        acoes.append(
+
+            botao(
+                "Indeferir",
+                "vermelho",
+                () => abrirJustificativa(
+                    "indeferir_solicitacao",
+                    s.id,
+                    "Indeferir solicitação"
+                )
+            )
+
+        );
+    }
+
+    if (s.status === "deferida") {
+
+        acoes.append(
+
+            botao(
+                "Programar atendimento",
+                "",
+                () => abrirProgramacao(s)
+            )
+
+        );
+    }
+
+    if ([
+        "aguardando_analise",
+        "deferida",
+        "programada"
+    ].includes(s.status)) {
+
+        acoes.append(
+
+            botao(
+                "Cancelar solicitação",
+                "secundario",
+                () => abrirJustificativa(
+                    "cancelar_solicitacao",
+                    s.id,
+                    "Cancelar solicitação"
+                )
+            )
+
+        );
+    }
+
+    cartao.append(acoes);
+
+    const vinculadas = programacoes.filter(
+        p => p.solicitacao_id === s.id
+    );
+
+    vinculadas
+        .sort((a, b) =>
+            String(b.inicio_previsto)
+                .localeCompare(
+                    String(a.inicio_previsto)
+                )
+        )
+        .forEach(p => {
+
+            cartao.append(
+                criarProgramacao(p, s)
+            );
+        });
+
+    return cartao;
+}
+
+// 09. RENDERIZAR LISTAGEM
+
+function renderizar() {
+
+    $("lista").replaceChildren();
+
+    if (!dadosValidos) return;
+
+    const registros = filtrar();
+
+    if (!registros.length) {
+
+        $("lista").append(
+
+            criar(
+                "div",
+                "painel",
+                "Nenhuma solicitação encontrada."
+            )
+        );
+
+        return;
+    }
+
+    $("lista").append(
+        criar(
+            "p",
+            "",
+            registros.length +
+            " registros nos filtros selecionados."
+        )
+    );
+
+    registros.forEach(s => {
+
+        $("lista").append(
+            criarSolicitacao(s)
+        );
+    });
+}
+
+// 10. EXECUCAO SEGURA DAS FUNCOES RPC
+
+async function executarRPC(nome, parametros) {
+
+    await verificarAcesso();
+
+    const { data, error } =
+        await window.supabaseClient.rpc(
+            nome,
+            parametros
+        );
+
+    if (error) throw error;
+
+    if (!data) {
+        throw new Error(
+            "Operação sem confirmação do servidor. " +
+            "Atualize os dados antes de repetir."
+        );
+    }
+
+    return data;
+}
+
+function bloquear(valor) {
+
+    executando = valor;
+
+    $("btn-atualizar").disabled = valor;
+
+    $("btn-programar").disabled = valor;
+
+    $("btn-confirmar-justificativa")
+        .disabled = valor;
+
+    $("btn-fechar-programacao")
+        .disabled = valor;
+
+    $("btn-fechar-justificativa")
+        .disabled = valor;
+
+    renderizar();
+}
+
+// 11. DEFERIMENTO
+
+async function deferir(s) {
+
+    if (
+        executando ||
+        carregando ||
+        !dadosValidos
+    ) return;
+
+    const confirmado = window.confirm(
+        "Deferir a solicitação nº " +
+        s.protocolo + "?"
+    );
+
+    if (!confirmado) return;
+
+    bloquear(true);
+
+    try {
+
+        await executarRPC(
+            "deferir_solicitacao",
+            {
+                p_solicitacao_id: s.id
+            }
+        );
+
+        const atualizado = await carregarDados();
+
+        mensagem(
+            atualizado
+                ? "Solicitação deferida com sucesso."
+                : "Solicitação deferida. Atualize a listagem.",
+            atualizado ? "sucesso" : ""
+        );
+
+    } catch (erro) {
+
+        mensagem(
+            "Não foi possível confirmar o deferimento. " +
+            erro.message +
+            " Atualize os dados antes de repetir.",
+            "erro"
+        );
+
+    } finally {
+
+        bloquear(false);
+    }
+}
+
+// 12. ABRIR PROGRAMACAO
+
+function abrirProgramacao(s, p = null) {
+
+    if (
+        executando ||
+        carregando ||
+        !dadosValidos
+    ) return;
+
+    contextoProgramacao = {
+        solicitacao: s,
+        anterior: p
+    };
+
+    $("form-programacao").reset();
+
+    erroModal("erro-programacao", "");
+
+    $("titulo-programacao").textContent =
+        p
+            ? "Reprogramar atendimento"
+            : "Programar atendimento";
+
+    $("resumo-programacao").textContent =
+
+        "Protocolo nº " + s.protocolo +
+        " | " +
+        secretariaNome(s.secretaria_id) +
+        " | " +
+        s.quantidade_passageiros +
+        " passageiros | " +
+        dataBR(s.data_embarque) +
+        " às " +
+        horaBR(s.hora_embarque);
+
+    $("campo-motivo").hidden = !p;
+
+    $("motivo").required = Boolean(p);
+
+    $("veiculo").replaceChildren(
+        new Option("Selecione o veículo", "")
+    );
+
+    veiculos.filter(v =>
+
+        v.ativo &&
+
+        v.tipo === s.tipo_veiculo &&
+
+        v.capacidade !== null &&
+
+        v.capacidade >=
+            s.quantidade_passageiros &&
+
+        ![
+            "manutencao",
+            "indisponivel"
+        ].includes(v.status)
+
+    ).sort((a, b) =>
+        a.placa.localeCompare(b.placa)
+    ).forEach(v => {
+
+        $("veiculo").add(
+
+            new Option(
+                v.placa +
+                " | " + v.modelo +
+                " | " + v.capacidade +
+                " passageiros",
+                v.id
+            )
+        );
+    });
+
+    $("motorista").replaceChildren(
+        new Option("Selecione o motorista", "")
+    );
+
+    motoristas.filter(m =>
+
+        m.ativo &&
+
+        m.validade_cnh &&
+
+        m.validade_cnh >= s.data_embarque
+
+    ).sort((a, b) =>
+        a.nome.localeCompare(b.nome)
+    ).forEach(m => {
+
+        $("motorista").add(
+
+            new Option(
+                m.nome +
+                " | CNH " +
+                (m.categoria_cnh || "Não informada") +
+                " | Validade " +
+                dataBR(m.validade_cnh),
+                m.id
+            )
+        );
+    });
+
+    $("inicio").value =
+
+        p
+            ? dataHoraLocal(p.inicio_previsto)
+            : s.data_embarque + "T" +
+              horaBR(s.hora_embarque);
+
+    $("fim").value =
+
+        p
+            ? dataHoraLocal(p.fim_previsto)
+            : s.necessita_retorno
+                ? s.data_retorno + "T" +
+                  horaBR(s.hora_retorno)
+                : "";
+
+    if (p) {
+
+        $("veiculo").value = p.veiculo_id;
+
+        $("motorista").value = p.motorista_id;
+
+        $("observacoes").value =
+            p.observacoes || "";
+    }
+
+    $("modal-programacao").showModal();
+}
+
+// 13. SALVAR PROGRAMACAO
+
+$("form-programacao").addEventListener(
+
+    "submit",
+
+    async function (evento) {
+
+        evento.preventDefault();
+
+        if (
+            executando ||
+            !contextoProgramacao ||
+            !dadosValidos
+        ) return;
+
+        erroModal("erro-programacao", "");
+
+        bloquear(true);
+
+        try {
+
+            const s =
+                contextoProgramacao.solicitacao;
+
+            const p =
+                contextoProgramacao.anterior;
+
+            const motoristaId =
+                $("motorista").value;
+
+            const veiculoId =
+                $("veiculo").value;
+
+            const inicio =
+                dataHoraBanco($("inicio").value);
+
+            const fim =
+                dataHoraBanco($("fim").value);
+
+            const observacoes =
+                $("observacoes").value.trim() ||
+                null;
+
+            if (!motoristaId || !veiculoId) {
+
+                throw new Error(
+                    "Selecione motorista e veículo."
+                );
+            }
+
+            if (
+                new Date(fim) <= new Date(inicio)
+            ) {
+
+                throw new Error(
+                    "O término deve ser posterior ao início."
+                );
+            }
+
+            if (new Date(inicio) < new Date()) {
+
+                throw new Error(
+                    "Não é permitido programar no passado."
+                );
+            }
+
+            if (p) {
+
+                const motivo =
+                    $("motivo").value.trim();
+
+                if (!motivo) {
+
+                    throw new Error(
+                        "Informe o motivo da reprogramação."
+                    );
+                }
+
+                await executarRPC(
+
+                    "reprogramar_atendimento",
+
+                    {
+                        p_programacao_id: p.id,
+
+                        p_novo_motorista_id:
+                            motoristaId,
+
+                        p_novo_veiculo_id:
+                            veiculoId,
+
+                        p_novo_inicio: inicio,
+
+                        p_novo_fim: fim,
+
+                        p_motivo: motivo,
+
+                        p_observacoes: observacoes
+                    }
+                );
+
+            } else {
+
+                await executarRPC(
+
+                    "programar_atendimento",
+
+                    {
+                        p_solicitacao_id: s.id,
+
+                        p_motorista_id:
+                            motoristaId,
+
+                        p_veiculo_id:
+                            veiculoId,
+
+                        p_inicio: inicio,
+
+                        p_fim: fim,
+
+                        p_observacoes: observacoes
+                    }
+                );
+            }
+
+            $("modal-programacao").close();
+
+            contextoProgramacao = null;
+
+            const atualizado =
+                await carregarDados();
+
+            mensagem(
+
+                (p
+                    ? "Atendimento reprogramado."
+                    : "Atendimento programado.") +
+
+                " Aguardando confirmação do motorista." +
+
+                (atualizado
+                    ? ""
+                    : " Atualize a listagem."),
+
+                atualizado ? "sucesso" : ""
+            );
+
+        } catch (erro) {
+
+            erroModal(
+
+                "erro-programacao",
+
+                erro.message +
+                " Em caso de falha de conexão, " +
+                "atualize a listagem antes de repetir."
+            );
+
+        } finally {
+
+            bloquear(false);
+        }
+    }
+);
+
+// 14. JUSTIFICATIVAS
+
+function abrirJustificativa(
+    funcao,
+    id,
+    titulo
+) {
+
+    if (
+        executando ||
+        carregando ||
+        !dadosValidos
+    ) return;
+
+    contextoJustificativa = {
+        funcao,
+        id
+    };
+
+    $("titulo-justificativa")
+        .textContent = titulo;
+
+    $("justificativa").value = "";
+
+    erroModal(
+        "erro-justificativa",
+        ""
+    );
+
+    $("modal-justificativa").showModal();
+}
+
+$("form-justificativa").addEventListener(
+
+    "submit",
+
+    async function (evento) {
+
+        evento.preventDefault();
+
+        if (
+            executando ||
+            !contextoJustificativa ||
+            !dadosValidos
+        ) return;
+
+        const justificativa =
+            $("justificativa").value.trim();
+
+        if (!justificativa) {
+
+            erroModal(
+                "erro-justificativa",
+                "Informe a justificativa."
+            );
+
+            return;
+        }
+
+        const { funcao, id } =
+            contextoJustificativa;
+
+        bloquear(true);
+
+        try {
+
+            let parametros;
+
+            if (
+                funcao === "indeferir_solicitacao"
+            ) {
+
+                parametros = {
+                    p_solicitacao_id: id,
+                    p_justificativa: justificativa
+                };
+
+            } else if (
+                funcao === "cancelar_solicitacao"
+            ) {
+
+                parametros = {
+                    p_solicitacao_id: id,
+                    p_motivo: justificativa
+                };
+
+            } else if (
+                funcao === "cancelar_programacao"
+            ) {
+
+                parametros = {
+                    p_programacao_id: id,
+                    p_motivo: justificativa
+                };
+
+            } else {
+
+                throw new Error(
+                    "Operação inválida."
+                );
+            }
+
+            await executarRPC(
+                funcao,
+                parametros
+            );
+
+            $("modal-justificativa").close();
+
+            contextoJustificativa = null;
+
+            const atualizado =
+                await carregarDados();
+
+            mensagem(
+
+                atualizado
+                    ? "Operação realizada com sucesso."
+                    : "Operação realizada. Atualize a listagem.",
+
+                atualizado ? "sucesso" : ""
+            );
+
+        } catch (erro) {
+
+            erroModal(
+
+                "erro-justificativa",
+
+                erro.message +
+                " Atualize a listagem em caso de " +
+                "falha de conexão antes de repetir."
+            );
+
+        } finally {
+
+            bloquear(false);
+        }
+    }
+);
+
+// 15. EVENTOS
+
+[
+    "filtro-protocolo",
+    "filtro-secretaria",
+    "filtro-status",
+    "filtro-tipo",
+    "filtro-data"
+
+].forEach(id => {
+
+    $(id).addEventListener(
+        "input",
+        renderizar
+    );
+});
+
+$("btn-atualizar").addEventListener(
+
+    "click",
+
+    () => {
+
+        if (!executando) {
+            carregarDados();
+        }
+    }
+);
+
+function limparFiltros() {
+
+    [
+        "filtro-protocolo",
+        "filtro-secretaria",
+        "filtro-status",
+        "filtro-tipo",
+        "filtro-data"
+
+    ].forEach(id => {
+        $(id).value = "";
+    });
+}
+
+$("btn-limpar").addEventListener(
+
+    "click",
+
+    () => {
+
+        limparFiltros();
+
+        renderizar();
+    }
+);
+
+$("btn-hoje").addEventListener(
+
+    "click",
+
+    () => {
+
+        limparFiltros();
+
+        $("filtro-data").value = hoje();
+
+        renderizar();
+    }
+);
+
+$("btn-fechar-programacao")
+    .addEventListener("click", () => {
+
+        if (!executando) {
+            $("modal-programacao").close();
+            contextoProgramacao = null;
+        }
+    });
+
+$("btn-fechar-justificativa")
+    .addEventListener("click", () => {
+
+        if (!executando) {
+            $("modal-justificativa").close();
+            contextoJustificativa = null;
+        }
+    });
+
+[
+    "modal-programacao",
+    "modal-justificativa"
+
+].forEach(id => {
+
+    $(id).addEventListener(
+
+        "cancel",
+
+        evento => {
+
+            if (executando) {
+                evento.preventDefault();
+            }
+        }
+    );
+});
+
+$("btn-sair").addEventListener(
+
+    "click",
+
+    async () => {
+
+        if (executando) return;
+
+        try {
+
+            await window.DVTIAuth.sair();
+
+        } catch (erro) {
+
+            mensagem(
+                "Não foi possível encerrar a sessão.",
+                "erro"
+            );
+        }
+    }
+);
+
+// 16. INICIALIZACAO
+
+async function inicializar() {
+
+    try {
+
+        if (
+            !window.supabaseClient ||
+            !window.DVTIAuth
+        ) {
+
+            throw new Error(
+                "Conexão com o sistema indisponível."
+            );
+        }
+
+        await verificarAcesso();
+
+        $("usuario").textContent =
+
+            usuarioAtual.nome +
+
+            " | " +
+
+            usuarioAtual.perfil;
+
+        $("carregamento").hidden = true;
+
+        $("sistema").hidden = false;
+
+        await carregarDados();
+
+    } catch (erro) {
+
+        $("sistema").hidden = true;
+
+        $("carregamento").hidden = false;
+
+        $("carregamento").textContent =
+
+            "Não foi possível acessar a gestão DVTI. " +
+
+            erro.message;
+    }
+}
+
+inicializar();
+
+</script>
+
+</body>
+</html>
