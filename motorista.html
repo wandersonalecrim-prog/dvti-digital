@@ -1015,13 +1015,46 @@ function renderizarCorridas() {
 
         }
 
-        const podeIniciar =
+      
+if (p.status === "programado") {
+
+    const btnConfirmar = criar(
+        "button",
+        "CONFIRMAR PROGRAMAÇÃO",
+        "principal verde"
+    );
+
+    btnConfirmar.type = "button";
+
+    btnConfirmar.addEventListener(
+        "click",
+        async () => {
+
+            await operar(async () => {
+
+                await executarRPC(
+                    "confirmar_programacao",
+                    {
+                        p_programacao_id: p.id
+                    }
+                );
+
+            }, "Programação confirmada com sucesso.");
+
+        }
+    );
+
+    card.append(btnConfirmar);
+
+}
+
+  const podeIniciar =
 
             jornada &&
             jornada.data_jornada === hoje() &&
             jornada.veiculo_id === p.veiculo_id &&
             pertenceAoDia(p) &&
-            ["programado", "confirmado"].includes(p.status) &&
+            p.status === "confirmado" &&
             !programacoes.some(
                 x => x.status === "em_atendimento"
             ) &&
