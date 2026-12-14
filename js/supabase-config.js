@@ -10,7 +10,7 @@ const SUPABASE_URL =
     "https://exisvjzbjaeeftpicgov.supabase.co";
 
 const SUPABASE_PUBLISHABLE_KEY =
-    "sb_publishable_0HgbaB_wzfwRL1gULe5W4A_4KOA--13";
+    "sb_publishable_OHgbaB_wzfwRLlgULe5W4A_4KOA--13";
 
 // =====================================================
 // INICIALIZACAO DO CLIENTE SUPABASE
