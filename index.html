@@ -204,6 +204,19 @@
             outline-offset: 3px;
         }
 
+        .recuperar-senha {
+            display: block;
+            margin: 16px auto 0;
+            border: 0;
+            background: transparent;
+            color: var(--azul-escuro);
+            text-decoration: underline;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .recuperar-senha:disabled { opacity: .65; cursor: not-allowed; }
+
         .mensagem {
             display: none;
             margin-top: 16px;
@@ -393,6 +406,8 @@
 
                 </button>
 
+                <button type="button" class="recuperar-senha" id="esqueci-senha" disabled>Esqueci minha senha</button>
+
                 <div
                     id="mensagem"
                     class="mensagem"
@@ -470,6 +485,7 @@
         const botaoEntrar =
             document.getElementById("botao-entrar");
 
+        const esqueciSenha = document.getElementById("esqueci-senha");
         let processando = false;
 
         // 01. EXIBIR MENSAGENS
@@ -496,6 +512,7 @@
             senha.disabled = carregando;
 
             mostrarSenha.disabled = carregando;
+            esqueciSenha.disabled = carregando;
 
             botaoEntrar.textContent = carregando
                 ? "AUTENTICANDO..."
@@ -602,6 +619,37 @@
 
             }
         );
+
+        // RECUPERACAO DE SENHA
+        esqueciSenha.addEventListener("click", async function () {
+            if (processando) return;
+            if (!email.value.trim() || !email.checkValidity()) {
+                exibirMensagem("Informe um e-mail válido para recuperar sua senha.", "aviso");
+                email.focus();
+                return;
+            }
+            if (!window.supabaseClient) {
+                exibirMensagem("Conexão indisponível.", "erro");
+                return;
+            }
+            if (!['http:', 'https:'].includes(location.protocol)) {
+                exibirMensagem("Abra o sistema pelo endereço HTTP ou HTTPS para solicitar a recuperação de senha.", "aviso");
+                return;
+            }
+            const endereco = email.value.trim();
+            alterarCarregamento(true);
+            botaoEntrar.textContent = "AGUARDE...";
+            try {
+                const redirectTo = new URL("recuperar-senha.html", location.href).href;
+                const { error } = await window.supabaseClient.auth.resetPasswordForEmail(endereco, { redirectTo });
+                if (error) throw error;
+                exibirMensagem("Se o e-mail estiver cadastrado, você receberá um link para redefinir sua senha.", "sucesso");
+            } catch (erro) {
+                exibirMensagem("Não foi possível solicitar a recuperação. Tente novamente mais tarde.", "erro");
+            } finally {
+                alterarCarregamento(false);
+            }
+        });
 
         // 05. VERIFICAR CONEXAO INICIAL
 

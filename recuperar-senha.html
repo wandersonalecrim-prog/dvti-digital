@@ -1,0 +1,335 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Recuperar Senha | DVTI Digital 2.0</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #15344f, #246ba1);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            width: 100%;
+            max-width: 440px;
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px #0003;
+        }
+
+        h1 {
+            color: #15344f;
+            text-align: center;
+            font-size: 27px;
+        }
+
+        .subtitulo {
+            text-align: center;
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        h2 {
+            color: #15344f;
+            margin-top: 30px;
+            font-size: 21px;
+        }
+
+        label {
+            display: block;
+            margin-top: 18px;
+            color: #15344f;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            margin-top: 8px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            margin-top: 25px;
+            background: #15344f;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        #mensagem {
+            margin-top: 20px;
+            padding: 12px;
+            border-radius: 8px;
+            background: #f1f5f9;
+            color: #334155;
+            font-size: 14px;
+        }
+
+        .rodape {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 12px;
+            color: #64748b;
+        }
+
+        a {
+            color: #15344f;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <h1>DVTI DIGITAL</h1>
+
+    <p class="subtitulo">
+        VERSÃO 2.0<br><br>
+        Sistema Integrado de Gestão de Transportes<br>
+        Prefeitura Municipal de Nova Lima
+    </p>
+
+    <hr>
+
+    <h2>Redefinir senha</h2>
+
+    <form id="formSenha">
+
+        <label for="senha">Nova senha</label>
+
+        <input
+            type="password"
+            id="senha"
+            minlength="12"
+            autocomplete="new-password"
+            required
+            disabled
+        >
+
+        <label for="confirmacao">
+            Confirme a nova senha
+        </label>
+
+        <input
+            type="password"
+            id="confirmacao"
+            minlength="12"
+            autocomplete="new-password"
+            required
+            disabled
+        >
+
+        <button id="botaoSalvar" disabled>
+            SALVAR NOVA SENHA
+        </button>
+
+    </form>
+
+    <div id="mensagem" role="status">
+        Aguardando validação do link de recuperação.
+    </div>
+
+    <p class="rodape">
+        <a href="index.html">Voltar ao login</a>
+        <br><br>
+        SEMAD | Divisão Municipal de Transportes<br>
+        DVTI Digital 2.0 © 2026
+    </p>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script src="js/supabase-config.js"></script>
+
+<script>
+
+    const cliente = window.supabaseClient;
+
+    const formulario =
+        document.getElementById("formSenha");
+
+    const senha =
+        document.getElementById("senha");
+
+    const confirmacao =
+        document.getElementById("confirmacao");
+
+    const botao =
+        document.getElementById("botaoSalvar");
+
+    const mensagem =
+        document.getElementById("mensagem");
+
+    let recuperacaoValidada = false;
+
+    function habilitarFormulario(ativo) {
+        senha.disabled = !ativo;
+        confirmacao.disabled = !ativo;
+        botao.disabled = !ativo;
+    }
+
+    if (!cliente) {
+
+        mensagem.textContent =
+            "Não foi possível iniciar a conexão.";
+
+    } else {
+
+        cliente.auth.onAuthStateChange(
+            (evento, sessao) => {
+
+                if (
+                    evento === "PASSWORD_RECOVERY"
+                    && sessao
+                ) {
+
+                    recuperacaoValidada = true;
+
+                    habilitarFormulario(true);
+
+                    mensagem.textContent =
+                        "Link validado. Cadastre sua nova senha.";
+
+                }
+
+                if (evento === "SIGNED_OUT") {
+
+                    recuperacaoValidada = false;
+
+                    habilitarFormulario(false);
+
+                }
+
+            }
+        );
+
+        setTimeout(() => {
+
+            if (!recuperacaoValidada) {
+
+                mensagem.textContent =
+                    "Link inválido, expirado ou não reconhecido. Solicite uma nova recuperação.";
+
+            }
+
+        }, 8000);
+
+        formulario.addEventListener(
+            "submit",
+            async function (e) {
+
+                e.preventDefault();
+
+                if (!recuperacaoValidada) {
+                    return;
+                }
+
+                if (senha.value.length < 12) {
+
+                    mensagem.textContent =
+                        "Utilize pelo menos 12 caracteres.";
+
+                    return;
+
+                }
+
+                if (
+                    senha.value !== confirmacao.value
+                ) {
+
+                    mensagem.textContent =
+                        "As senhas não coincidem.";
+
+                    return;
+
+                }
+
+                botao.disabled = true;
+
+                mensagem.textContent =
+                    "Atualizando senha...";
+
+                try {
+
+                    const { error } =
+                        await cliente.auth.updateUser({
+
+                            password: senha.value
+
+                        });
+
+                    if (error) {
+
+                        mensagem.textContent =
+                            "Não foi possível alterar a senha. "
+                            + error.message;
+
+                        return;
+
+                    }
+
+                    recuperacaoValidada = false;
+
+                    senha.value = "";
+                    confirmacao.value = "";
+
+                    habilitarFormulario(false);
+
+                    await cliente.auth.signOut();
+
+                    mensagem.textContent =
+                        "Senha atualizada com sucesso! Volte ao login.";
+
+                } catch {
+
+                    mensagem.textContent =
+                        "Falha de comunicação. Tente novamente.";
+
+                } finally {
+
+                    botao.disabled =
+                        !recuperacaoValidada;
+
+                }
+
+            }
+        );
+
+    }
+
+</script>
+
+</body>
+</html>
+    
