@@ -35,7 +35,7 @@ implantação definitiva.
 | ID | Funcionalidade | Status |
 |---|---|---|
 | TST-001 | Login com credenciais válidas | APROVADO |
-| TST-002 | Login com senha incorreta | PENDENTE |
+| TST-002 | Login com senha incorreta | APROVADO |
 | TST-003 | Recuperação de senha | APROVADO |
 | TST-004 | Alteração de senha | PENDENTE |
 | TST-005 | Encerramento de sessão | PENDENTE |
@@ -184,8 +184,8 @@ Modelo de registro:
 ## 12. RESUMO INICIAL DOS TESTES
 
 - Total de testes cadastrados: 69
-- Testes registrados como aprovados: 7
-- Testes pendentes: 62
+- Testes registrados como aprovados: 8
+- Testes pendentes: 61
 - Testes reprovados registrados: 0
 
 Os testes anteriormente aprovados deverão ser
