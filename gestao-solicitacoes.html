@@ -1131,13 +1131,7 @@ async function carregarDados() {
 
         dadosValidos = true;
 
-        mensagem(
-            solicitacoes.length +
-            " solicitações encontradas.",
-            "sucesso"
-        );
-
-        return true;
+               return true;
 
     } catch (erro) {
 
@@ -1615,6 +1609,48 @@ function renderizar() {
     if (!dadosValidos) return;
 
     const registros = filtrar();
+    const faixa = $("mensagem");
+const lista = $("lista");
+const total = registros.length;
+
+lista.style.display = total > 0 ? "none" : "";
+
+const botao = document.createElement("button");
+
+botao.type = "button";
+botao.style.cssText = "width:100%;background:transparent;border:0;color:inherit;text-align:left;cursor:pointer;";
+botao.setAttribute("aria-controls", "lista");
+
+function atualizarFaixa() {
+    const aberto = lista.style.display !== "none";
+
+    botao.textContent =
+        (total === 1
+            ? "1 solicitação encontrada"
+            : total + " solicitações encontradas") +
+        (aberto
+            ? " — Clique para recolher ▲"
+            : " — Clique para visualizar ▼");
+
+    botao.setAttribute("aria-expanded", String(aberto));
+}
+
+if (total > 0) {
+    faixa.className = "mensagem sucesso";
+    faixa.replaceChildren(botao);
+    atualizarFaixa();
+
+    botao.onclick = function () {
+        lista.style.display =
+            lista.style.display === "none" ? "" : "none";
+
+        atualizarFaixa();
+    };
+} else {
+    faixa.className = "mensagem sucesso";
+    faixa.textContent = "Nenhuma solicitação encontrada.";
+}
+
 
     if (!registros.length) {
 

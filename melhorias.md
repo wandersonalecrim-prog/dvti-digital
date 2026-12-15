@@ -178,3 +178,37 @@ Redirect URLs do Supabase.
 DVTI DIGITAL 2.0
 SEMAD | Divisão Municipal de Transportes
 Prefeitura Municipal de Nova Lima
+---
+
+## Melhorias registradas em 15/12/2026
+
+### Faixa interativa de resultados das solicitações
+
+- Origem: sugestão da Coordenadoria de Transportes.
+- Prioridade: média.
+- Módulo: gestão de solicitações e programação.
+- Arquivo: gestao-solicitacoes.html.
+- Situação: implementada, em validação final.
+
+### Funcionalidades implementadas
+
+- Faixa verde clicável.
+- Lista de solicitações inicialmente recolhida.
+- Expansão e recolhimento mediante clique.
+- Contagem baseada nos resultados filtrados.
+- Tratamento de singular e plural na faixa verde.
+- Preservação dos dados das solicitações e programações.
+
+### Benefícios operacionais
+
+- Interface mais organizada.
+- Redução da poluição visual.
+- Maior facilidade de navegação.
+- Melhor experiência para gestores e programadores.
+
+### Validações e ajustes pendentes
+
+- Conferência final da contagem com filtros ativos.
+- Correção do singular na mensagem abaixo da faixa.
+- Validação em dispositivos móveis.
+- Salvamento definitivo no GitHub.
