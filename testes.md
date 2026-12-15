@@ -40,7 +40,7 @@ implantação definitiva.
 | TST-004 | Alteração de senha | PENDENTE |
 | TST-005 | Encerramento de sessão | APROVADO |
 | TST-006 | Controle de acesso por perfil | PENDENTE |
-| TST-007 | Bloqueio de acesso não autorizado | PENDENTE |
+| TST-007 | Bloqueio de acesso não autorizado | APROVADO |
 | TST-008 | Segurança das tabelas no Supabase | PENDENTE |
 | TST-009 | Expiração de sessão | PENDENTE |
 | TST-010 | Proteção de dados pessoais | PENDENTE |
@@ -184,8 +184,8 @@ Modelo de registro:
 ## 12. RESUMO INICIAL DOS TESTES
 
 - Total de testes cadastrados: 69
-- Testes registrados como aprovados: 9
-- Testes pendentes: 60
+- Testes registrados como aprovados: 10
+- Testes pendentes: 59
 - Testes reprovados registrados: 0
 
 Os testes anteriormente aprovados deverão ser
