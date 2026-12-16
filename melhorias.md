@@ -5,7 +5,8 @@ Prefeitura Municipal de Nova Lima
 SEMAD | Divisão Municipal de Transportes
 
 Data de criação: 14/12/2026
-Última atualização: 14/12/2026
+Última atualização: 16/12/2026
+Versão: 2.0
 Documento de referência: PRD MASTER
 
 ---
@@ -40,13 +41,28 @@ preservando o histórico de evolução do sistema.
 
 | Código | Módulo | Descrição | Prioridade | Situação |
 |---|---|---|---|---|
-| MEL-001 | Solicitações | Corrigir a contagem de solicitações após aplicação dos filtros. | Média | Pendente |
-| MEL-002 | Interface | Ocultar mensagens temporárias de sucesso após 5 segundos. | Baixa | Pendente |
-| MEL-003 | Solicitações | Corrigir a concordância entre singular e plural. | Baixa | Pendente |
-| MEL-004 | Interface | Padronizar as mensagens de sucesso, aviso e erro. | Baixa | Pendente |
-| MEL-005 | Autenticação | Personalizar o e-mail de recuperação de senha em português. | Média | Pendente |
-| MEL-006 | Autenticação | Padronizar a identidade visual da página de redefinição de senha. | Baixa | Pendente |
-| MEL-007 | Infraestrutura | Configurar o endereço definitivo do sistema antes da implantação. | Alta | Pendente |
+| MEL-001 | Solicitações | Contagem após filtros | Média | Em testes |
+| MEL-002 | Interface | Ocultar mensagens temporárias | Baixa | Pendente |
+| MEL-003 | Solicitações | Concordância singular e plural | Baixa | Em testes |
+| MEL-004 | Interface | Padronização de notificações | Baixa | Pendente |
+| MEL-005 | Autenticação | E-mail de recuperação em português | Média | Adiada |
+| MEL-006 | Autenticação | Identidade visual da redefinição | Baixa | Pendente |
+| MEL-007 | Infraestrutura | Endereço permanente do piloto | Alta | Concluída |
+| MEL-008 | Solicitações | Faixa interativa de resultados | Média | Em testes |
+| MEL-009 | Operação | KM inicial e final obrigatórios | Alta | Pendente |
+| MEL-010 | Solicitante | Avaliação obrigatória | Alta | Pendente |
+| MEL-011 | Solicitações | Prazos e horários da Cartilha | Alta | Pendente |
+| MEL-012 | Segurança | LGPD e privacidade | Crítica | Em desenvolvimento |
+| MEL-013 | Frota | Capacidade e finalidade | Alta | Pendente |
+| MEL-014 | Dashboard | Indicadores clicáveis | Alta | Pendente |
+| MEL-015 | PWA | Botão de instalação | Média | Pendente |
+| MEL-016 | PWA | Desempenho em celulares | Média | Pendente |
+| MEL-017 | Segurança | Proteção off-line e após logout | Crítica | Pendente |
+| MEL-018 | Autenticação | SMTP institucional | Alta | Adiada |
+| MEL-019 | Interface | Login responsivo e logotipo | Média | Pendente |
+| MEL-020 | Infraestrutura | Homologação e endereço institucional | Alta | Pendente |
+| MEL-021 | Gestão | Cadastros administrativos | Alta | Pendente |
+| MEL-022 | PWA | Validação móvel Android e iPhone | Alta | Em testes |
 
 ---
 
@@ -64,6 +80,8 @@ de solicitações, mesmo após a aplicação dos filtros.
 Resultado esperado:
 Apresentar a quantidade efetivamente encontrada
 de acordo com os filtros selecionados.
+
+Situação em 16/12: em testes; contagem filtrada implementada na faixa interativa, pendente de validação final.
 
 ### MEL-002 - Mensagens temporárias
 
@@ -90,6 +108,8 @@ Resultado esperado:
 - 1 registro encontrado.
 - 2 ou mais registros encontrados.
 
+Situação em 16/12: em testes; faixa corrigida, mensagem inferior ainda pendente.
+
 ### MEL-004 - Padronização das notificações
 
 Data de identificação: 14/12/2026
@@ -115,6 +135,8 @@ Personalizar o modelo de e-mail do Supabase
 em português brasileiro, com identificação do
 DVTI Digital e orientações de segurança.
 
+Atualização de 16/12/2026: a edição do modelo exige SMTP personalizado no Supabase. Configurar SMTP institucional e testar envio e recuperação antes da produção (MEL-018).
+
 ### MEL-006 - Identidade visual
 
 Data de identificação: 14/12/2026
@@ -129,60 +151,13 @@ incluindo logotipo, cores, fontes e notificações.
 Data de identificação: 14/12/2026
 
 Situação atual:
-O sistema utiliza um endereço temporário
+Em 14/12/2026, o sistema utilizava um endereço temporário
 do GitHub Codespaces.
 
 Resultado esperado:
-Definir hospedagem e endereço institucional,
-configurar HTTPS e atualizar o Site URL e
-Redirect URLs do Supabase.
+Hospedagem permanente do piloto configurada no GitHub Pages, com HTTPS e Site URL e Redirect URLs atualizados no Supabase. Acesso dos quatro perfis e recuperação de senha validados. Endereço institucional e autorização definitiva permanecem pendentes (MEL-020).
 
----
-
-## 6. Controle quantitativo
-
-- Total de melhorias registradas: 7
-- Pendentes: 7
-- Em desenvolvimento: 0
-- Em testes: 0
-- Concluídas: 0
-- Adiadas: 0
-
----
-
-## 7. Regras de atualização
-
-1. Toda nova melhoria deverá receber código sequencial.
-2. Registrar a data de identificação.
-3. Identificar o módulo e o arquivo, quando aplicável.
-4. Descrever o problema e o resultado esperado.
-5. Classificar a prioridade.
-6. Atualizar a situação conforme o desenvolvimento.
-7. Registrar a data de conclusão e o commit correspondente.
-8. Não excluir melhorias concluídas.
-9. Validar as correções antes de considerá-las concluídas.
-10. Versionar as atualizações no GitHub.
-
----
-
-## 8. Histórico de atualizações
-
-### 14/12/2026 - Versão 1.0
-
-- Criação do documento de melhorias.
-- Registro inicial de sete melhorias.
-- Definição da metodologia de acompanhamento.
-
----
-
-DVTI DIGITAL 2.0
-SEMAD | Divisão Municipal de Transportes
-Prefeitura Municipal de Nova Lima
----
-
-## Melhorias registradas em 15/12/2026
-
-### Faixa interativa de resultados das solicitações
+### MEL-008 - Faixa interativa de resultados das solicitações
 
 - Origem: sugestão da Coordenadoria de Transportes.
 - Prioridade: média.
@@ -190,7 +165,7 @@ Prefeitura Municipal de Nova Lima
 - Arquivo: gestao-solicitacoes.html.
 - Situação: implementada, em validação final.
 
-### Funcionalidades implementadas
+#### Funcionalidades implementadas
 
 - Faixa verde clicável.
 - Lista de solicitações inicialmente recolhida.
@@ -199,24 +174,21 @@ Prefeitura Municipal de Nova Lima
 - Tratamento de singular e plural na faixa verde.
 - Preservação dos dados das solicitações e programações.
 
-### Benefícios operacionais
+#### Benefícios operacionais
 
 - Interface mais organizada.
 - Redução da poluição visual.
 - Maior facilidade de navegação.
 - Melhor experiência para gestores e programadores.
 
-### Validações e ajustes pendentes
+#### Validações e ajustes pendentes
 
 - Conferência final da contagem com filtros ativos.
 - Correção do singular na mensagem abaixo da faixa.
 - Validação em dispositivos móveis.
 - Salvamento definitivo no GitHub.
----
 
-## Melhorias registradas em 16/12/2026
-
-### 1. Controle obrigatório de quilometragem
+### MEL-009 - Controle obrigatório de quilometragem
 
 Prioridade: Alta
 Situação: Pendente de implementação
@@ -234,7 +206,7 @@ Requisito: Obrigatório
 - Gerar relatórios por motorista e secretaria.
 - Registrar data e hora dos lançamentos.
 
-### 2. Avaliação obrigatória do atendimento
+### MEL-010 - Avaliação obrigatória do atendimento
 
 Prioridade: Alta
 Situação: Pendente de implementação
@@ -254,7 +226,7 @@ Requisito: Obrigatório
 - Gerar relatórios por motorista, secretaria
   e período.
 
-### 3. Validação automática dos prazos da Cartilha DVTI
+### MEL-011 - Validação automática dos prazos da Cartilha DVTI
 
 Prioridade: Alta
 Situação: Pendente de implementação
@@ -307,7 +279,7 @@ Requisito: Obrigatório
 - Registrar data e horário da autorização.
 - Manter histórico para fins de auditoria.
 
-### 4. Requisitos técnicos gerais
+#### Requisitos técnicos gerais (aplicáveis também a MEL-009 e MEL-010)
 
 - Aplicar as regras na versão web e no PWA.
 - Validar as regras também no banco de dados.
@@ -318,24 +290,22 @@ Requisito: Obrigatório
 - Realizar testes antes da implantação.
 - Registrar os resultados no arquivo testes.md.
 
-------
+---
 
-## Melhorias registradas em 16/12/2026 - LGPD
+### MEL-012 - Proteção de dados pessoais e privacidade
 
-### Protecao de Dados Pessoais e Privacidade
-
-Prioridade: OBRIGATORIA
+Prioridade: Crítica (requisito obrigatório)
 Classificacao: SEGURANCA INSTITUCIONAL
-Situacao: EM IMPLEMENTACAO
+Situação: Em desenvolvimento
 Abrangencia: TODOS OS MODULOS
 
-### 1. Objetivo
+#### 1. Objetivo
 
 Adequar o DVTI Digital 2.0 as diretrizes da
 Lei Geral de Protecao de Dados Pessoais
 (Lei Federal nº 13.709/2018).
 
-### 2. Requisitos obrigatorios
+#### 2. Requisitos obrigatorios
 
 - Adotar a privacidade desde a concepcao do sistema.
 - Coletar somente os dados pessoais necessarios.
@@ -356,7 +326,7 @@ Lei Geral de Protecao de Dados Pessoais
 - Avaliar eventual transferencia internacional de dados.
 - Revisar as permissoes periodicamente.
 
-### 3. Diretrizes para o projeto-piloto
+#### 3. Diretrizes para o projeto-piloto
 
 - Utilizar dados ficticios nos testes preliminares.
 - Restringir os testes aos participantes autorizados.
@@ -367,7 +337,7 @@ Lei Geral de Protecao de Dados Pessoais
 - Registrar os resultados dos testes em testes.md.
 - Utilizar dados reais somente apos autorizacao institucional.
 
-### 4. Homologacao institucional
+#### 4. Homologacao institucional
 
 A implantacao definitiva devera ser submetida a:
 
@@ -376,7 +346,7 @@ A implantacao definitiva devera ser submetida a:
 - Gestao da Divisao Municipal de Transportes.
 - Demais areas institucionais competentes.
 
-### 5. Entrega do projeto
+#### 5. Entrega do projeto
 
 A entrega do DVTI Digital 2.0 para a Prefeitura
 devera contemplar:
@@ -390,10 +360,223 @@ devera contemplar:
 - Documentacao das medidas de privacidade.
 - Relacao de pendencias para homologacao.
 
-### 6. Criterio de conclusao
+#### 6. Criterio de conclusao
 
 A conformidade com a LGPD devera ser validada
 tecnica e institucionalmente antes da liberacao
 definitiva para uso operacional.
 
+### MEL-013 - Capacidade e finalidade dos veículos
+
+Data: 16/12/2026
+Prioridade: Alta
+Situacao: Pendente de implementacao
+Classificacao: Requisito obrigatorio do piloto
+
+#### Capacidade padrao de passageiros
+
+- Motocicleta: 0 passageiros.
+- Carro: 4 passageiros.
+- Doblo: 6 passageiros.
+- Caminhonete: 4 passageiros.
+- Van: 15 passageiros.
+- Micro-onibus: 22 passageiros.
+- Onibus: 43 passageiros.
+
+A capacidade informada nao inclui o motorista.
+
+#### Regras obrigatorias
+
+- Motocicletas exclusivamente para transporte
+  de documentos.
+- Desabilitar o campo de passageiros quando
+  selecionada a opcao motocicleta.
+- Excluir o furgao das opcoes de solicitacao
+  e dos novos cadastros.
+- Limitar automaticamente a quantidade de
+  passageiros conforme o tipo de veiculo.
+- Sugerir tipos de veiculos compativeis com
+  a quantidade de passageiros informada.
+- Bloquear solicitacoes acima da capacidade.
+- Bloquear programacoes incompativeis.
+- Permitir o cadastro da capacidade individual
+  de cada veiculo, respeitando sua lotacao legal.
+- Em caso de lotacao individual inferior ao padrao,
+  prevalece o limite individual.
+- Preservar historico de registros antigos de furgao,
+  sem permitir novas solicitacoes ou novos cadastros.
+- Considerar a capacidade individual na
+  programacao dos atendimentos.
+- Validar as regras na interface e no banco.
+- Registrar alteracoes na auditoria.
+- Permitir configuracao pelo administrador.
+
+#### Modulos envolvidos
+
+- Cadastro de veiculos.
+- Configuracoes.
+- Portal do solicitante.
+- Gestao de solicitacoes.
+- Programacao de atendimentos.
+- Portal do motorista.
+- Relatorios e auditoria.
+
+#### Previsao de implementacao
+
+Fase 2 - Cadastros Administrativos.
+Fase 3 - Operacao dos Transportes.
+
+### MEL-014 - Indicadores interativos do Dashboard
+
+Data: 16/12/2026
+Prioridade: Alta
+Situacao: Pendente de implementacao
+
+Transformar os indicadores operacionais em atalhos
+interativos para os respectivos modulos do sistema.
+
+#### Funcionalidades obrigatorias
+
+- Solicitacoes: abrir a listagem geral de solicitacoes.
+- Aguardando analise: abrir as solicitacoes pendentes,
+  com filtro aplicado automaticamente.
+- Veiculos disponiveis: abrir o modulo de veiculos,
+  exibindo somente os ativos e disponiveis.
+- Motoristas cadastrados: abrir o modulo de motoristas.
+
+#### Requisitos adicionais
+
+- Tornar toda a area do cartao clicavel.
+- Indicar visualmente que o cartao e interativo.
+- Manter compatibilidade com computadores e celulares.
+- Permitir navegacao por teclado.
+- Respeitar as permissoes de cada perfil de acesso.
+- Aplicar automaticamente os filtros correspondentes.
+- Estender a funcionalidade aos futuros indicadores.
+
+#### Beneficios
+
+- Reducao da quantidade de cliques.
+- Agilidade na operacao.
+- Facilidade de navegacao.
+- Integracao entre o Dashboard e os modulos.
+
+Implementar durante o desenvolvimento das interfaces
+administrativas, sem comprometer a conclusao da Fase 1.
+
+### MEL-015 - Botão de instalação do PWA
+Data: 16/12/2026 | Prioridade: Média | Situação: Pendente
+
+- Incluir ação de instalação na tela de login quando suportada pelo navegador.
+- No iPhone e em navegadores sem instalação programática, exibir instruções apropriadas.
+- Não mostrar confirmação de instalação sem evidência; ocultar ou adaptar o botão quando instalado.
+
+### MEL-016 - Desempenho em celulares
+Data: 16/12/2026 | Prioridade: Média | Situação: Pendente
+
+- Usuário relatou demora na instalação Android; causa ainda não determinada.
+- Medir instalação, primeira abertura e reabertura em diferentes dispositivos e redes.
+- Otimizar arquivos estáticos e carregamento sem armazenar dados pessoais ou enfraquecer a segurança.
+
+### MEL-017 - Segurança off-line e após encerramento de sessão
+Data: 16/12/2026 | Prioridade: Crítica | Situação: Pendente
+
+- Durante teste Android foi observada exibição off-line de painel anteriormente carregado. Origem ainda não comprovada.
+- Investigar cache HTTP, service worker, restauração de páginas e estado da sessão.
+- Não armazenar dados pessoais, respostas autenticadas ou credenciais indevidamente em cache.
+- Validar comportamento sem rede, após logout, retorno pelo histórico e reabertura do aplicativo; limpar estado sensível e exigir autenticação válida para acesso protegido.
+- Registrar evidências em testes.md. Tratar como bloqueador da conclusão da segurança do piloto até validação.
+
+### MEL-018 - SMTP institucional
+Data: 16/12/2026 | Prioridade: Alta | Situação: Adiada para implantação definitiva
+
+- Configurar provedor de e-mail autorizado pela Prefeitura no Supabase.
+- Validar remetente, entrega, recuperação de senha e modelo em português (MEL-005).
+- Proteger credenciais e não publicar segredos no repositório.
+- Recuperação de senha padrão foi validada no piloto; SMTP personalizado permanece pendente.
+
+### MEL-019 - Login responsivo e logotipo
+Data: 16/12/2026 | Prioridade: Média | Situação: Pendente
+
+- Verificar possível recorte do logotipo na tela de login; distinguir efeito de rolagem de falha de layout.
+- Validar diferentes tamanhos de tela e orientação, sem prejudicar campos e botões.
+
+### MEL-020 - Homologação e endereço institucional
+Data: 16/12/2026 | Prioridade: Alta | Situação: Pendente
+
+- Endereço permanente atual do piloto: https://wandersonalecrim-prog.github.io/dvti-digital/.
+- Submeter hospedagem, domínio definitivo, segurança e publicação do código à autorização institucional.
+- Manter dados fictícios no piloto até autorização; não publicar dados pessoais ou segredos no GitHub.
+- Validar novamente HTTPS, redirecionamentos e recuperação de senha se houver mudança de endereço.
+
+### MEL-021 - Cadastros administrativos
+Data: 16/12/2026 | Prioridade: Alta | Situação: Pendente
+
+- Fase 2: priorizar usuários e pontos focais, configurações, veículos e motoristas.
+- Integrar permissões, validações no banco e auditoria; aplicar regras de capacidade (MEL-013).
+- Desenvolver demais módulos operacionais nas fases correspondentes: Parte Diária, quilometragem, abastecimento, manutenção, relatórios e auditoria.
+- Ativar atalhos do Dashboard conforme os módulos forem disponibilizados (MEL-014).
+
+### MEL-022 - Validação móvel Android e iPhone
+Data: 16/12/2026 | Prioridade: Alta | Situação: Em testes
+
+- Android: usuário confirmou criação do ícone e acesso; verificar abertura independente sem barra do navegador, desempenho e navegação.
+- iPhone: instalação pelo Safari e testes de login, navegação e reabertura ainda pendentes.
+- Registrar evidências por dispositivo e perfil em testes.md; não considerar teste não executado como aprovado.
+- Salvar documentação final no GitHub após revisão.
+
 ---
+
+## 6. Controle quantitativo
+
+- Total de melhorias registradas: 22
+- Pendente: 14
+- Em desenvolvimento: 1
+- Em testes: 4
+- Concluída: 1
+- Adiada: 2
+
+A conclusão de MEL-007 refere-se apenas à hospedagem do piloto; a homologação institucional permanece em MEL-020. Commit de conclusão não conferido nesta revisão.
+
+---
+
+## 7. Regras de atualização
+
+1. Toda nova melhoria deverá receber código sequencial.
+2. Registrar a data de identificação.
+3. Identificar o módulo e o arquivo, quando aplicável.
+4. Descrever o problema e o resultado esperado.
+5. Classificar a prioridade.
+6. Atualizar a situação conforme o desenvolvimento.
+7. Registrar a data de conclusão e o commit correspondente.
+8. Não excluir melhorias concluídas.
+9. Validar as correções antes de considerá-las concluídas.
+10. Versionar as atualizações no GitHub.
+
+---
+
+## 8. Histórico de atualizações
+
+### 14/12/2026 - Versão 1.0
+
+- Criação do documento de melhorias.
+- Registro inicial de sete melhorias.
+- Definição da metodologia de acompanhamento.
+
+### 15/12/2026
+
+- Faixa interativa implementada e em validação final.
+
+### 16/12/2026 - Versão 2.0
+
+- Consolidação das melhorias existentes e novas necessidades dos testes móveis.
+- Atualização do estado da hospedagem do piloto e dependência do SMTP institucional.
+- Inclusão dos atalhos do Dashboard, capacidades da frota e demais requisitos operacionais.
+- Numeração sequencial e atualização do controle quantitativo.
+- Situações atribuídas com base nos registros e confirmações disponíveis; commits pendentes de conferência.
+
+---
+
+DVTI DIGITAL 2.0
+SEMAD | Divisão Municipal de Transportes
+Prefeitura Municipal de Nova Lima
