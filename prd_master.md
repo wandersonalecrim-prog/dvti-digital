@@ -864,3 +864,184 @@ Sistema Integrado de Gestão de Transportes
 
 SEMAD | Divisão Municipal de Transportes
 Prefeitura Municipal de Nova Lima
+---
+
+## Requisitos obrigatórios adicionais - 16/12/2026
+
+### 1. Controle de execução das viagens
+
+O DVTI Digital 2.0 deverá exigir o registro
+da quilometragem em todos os atendimentos
+programados pelo sistema.
+
+#### Regras de negócio
+
+- KM inicial obrigatório antes de iniciar a viagem.
+- KM final obrigatório para concluir a viagem.
+- KM final não poderá ser inferior ao KM inicial.
+- Cálculo automático da quilometragem percorrida.
+- Registro de data e hora de início e término.
+- Vinculação ao veículo, motorista e solicitação.
+- Integração automática com a Parte Diária.
+- Histórico de quilometragem por veículo.
+- Relatórios por motorista, secretaria e período.
+- Impedir a conclusão de viagens com dados pendentes.
+
+### 2. Avaliação obrigatória dos atendimentos
+
+Todo atendimento concluído deverá ser avaliado
+pelo respectivo solicitante.
+
+#### Regras de negócio
+
+- Avaliação obrigatória de 1 a 5 estrelas.
+- Campo opcional para comentários e sugestões.
+- Uma avaliação por atendimento concluído.
+- Bloqueio de novas solicitações enquanto houver
+  avaliações pendentes.
+- Identificação dos atendimentos não avaliados.
+- Liberação automática após a regularização
+  de todas as avaliações pendentes.
+- Indicadores de satisfação dos usuários.
+- Relatórios por motorista, secretaria e período.
+- Histórico de avaliações para análise gerencial.
+
+#### Mensagem de bloqueio
+
+Você possui atendimentos pendentes de avaliação.
+Realize as avaliações para solicitar um novo
+transporte.
+
+### 3. Cumprimento obrigatório da Cartilha DVTI
+
+O sistema deverá validar automaticamente os
+prazos e horários antes de permitir o registro
+de uma nova solicitação.
+
+#### 3.1. Prazos mínimos por tipo de veículo
+
+- Carros: 2 horas úteis.
+- Motocicletas: 2 horas úteis.
+- Vans: 3 dias úteis.
+- Micro-ônibus: 5 dias úteis.
+- Ônibus: 5 dias úteis.
+- Deslocamentos fora da região central:
+  orientar maior antecedência possível.
+
+#### 3.2. Atendimentos fora do horário regular
+
+- Embarques antes das 08h:
+  solicitar até as 16h do dia útil anterior.
+
+- Atendimentos após as 17h:
+  antecedência mínima de 12 horas.
+
+- Quando houver mais de uma regra aplicável,
+  prevalecerá sempre o maior prazo.
+
+#### 3.3. Horário de recebimento de solicitações
+
+- Segunda a sexta-feira.
+- Das 08h às 17h.
+- Bloqueio das 17h01 às 07h59.
+- Bloqueio aos sábados e domingos.
+- Bloqueio nos feriados cadastrados.
+- Utilizar o horário oficial de Brasília.
+
+#### 3.4. Calendário operacional
+
+- Cadastro de feriados nacionais.
+- Cadastro de feriados estaduais.
+- Cadastro de feriados municipais.
+- Possibilidade de cadastrar pontos facultativos.
+- Possibilidade de cadastrar suspensões de expediente.
+- Cálculo automático dos dias e horas úteis.
+
+#### 3.5. Bloqueios automáticos
+
+O sistema deverá impedir o envio quando:
+
+- A antecedência mínima não for respeitada.
+- A solicitação estiver fora do horário permitido.
+- A data de embarque for inválida ou anterior
+  ao momento da solicitação.
+- Existirem avaliações pendentes.
+- Os campos obrigatórios não forem preenchidos.
+- O horário de retorno for incompatível
+  com o horário de embarque.
+
+#### 3.6. Mensagens ao solicitante
+
+Informar claramente:
+
+- Motivo do bloqueio.
+- Prazo mínimo exigido.
+- Primeira data e horário permitidos.
+- Existência de avaliações pendentes.
+- Orientações para regularização.
+
+O cumprimento dos prazos não garante o
+deferimento automático da solicitação.
+
+O atendimento permanece condicionado à
+disponibilidade operacional do DVTI.
+
+### 4. Tratamento de demandas excepcionais
+
+Proposta sujeita à aprovação da gestão.
+
+- Permitir autorização excepcional apenas
+  por perfil devidamente autorizado.
+- Exigir justificativa obrigatória.
+- Registrar o responsável pela autorização.
+- Registrar data e hora.
+- Manter histórico para auditoria.
+- Impedir liberações automáticas pelo solicitante.
+
+### 5. Configurações administrativas
+
+- Permitir parametrização dos prazos.
+- Permitir configuração do horário de expediente.
+- Permitir gerenciamento do calendário operacional.
+- Restringir alterações aos perfis autorizados.
+- Registrar alterações para fins de auditoria.
+
+### 6. Segurança e integridade
+
+- Validar as regras na interface do sistema.
+- Validar as regras no banco de dados Supabase.
+- Impedir que as restrições sejam contornadas
+  por acesso direto à API.
+- Respeitar os perfis e permissões de acesso.
+- Preservar o histórico dos registros.
+- Garantir a integridade das informações.
+
+### 7. Aplicação multiplataforma
+
+Todos os requisitos deverão funcionar em:
+
+- Sistema web para computadores.
+- Aplicativo PWA para Android.
+- Aplicativo PWA para iPhone.
+- Portal do solicitante.
+- Portal do motorista.
+- Painel de gestão do DVTI.
+
+### 8. Critérios para liberação operacional
+
+- Validação do controle de quilometragem.
+- Validação da avaliação obrigatória.
+- Validação do bloqueio por avaliação pendente.
+- Validação dos prazos da Cartilha DVTI.
+- Validação dos horários de expediente.
+- Validação dos feriados.
+- Validação das permissões de acesso.
+- Testes em computadores e celulares.
+- Registro dos resultados no arquivo testes.md.
+- Homologação pela gestão do DVTI.
+
+Prioridade geral: ALTA
+Classificação: REQUISITOS OBRIGATÓRIOS
+Situação: PENDENTE DE IMPLEMENTAÇÃO E HOMOLOGAÇÃO
+
+---

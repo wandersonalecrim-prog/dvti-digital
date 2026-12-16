@@ -212,3 +212,110 @@ Prefeitura Municipal de Nova Lima
 - Correção do singular na mensagem abaixo da faixa.
 - Validação em dispositivos móveis.
 - Salvamento definitivo no GitHub.
+---
+
+## Melhorias registradas em 16/12/2026
+
+### 1. Controle obrigatório de quilometragem
+
+Prioridade: Alta
+Situação: Pendente de implementação
+Perfil: Motorista
+Requisito: Obrigatório
+
+- Exigir KM inicial em todas as viagens.
+- Exigir KM final em todas as viagens.
+- Bloquear o início da viagem sem KM inicial.
+- Bloquear o encerramento sem KM final.
+- Impedir KM final inferior ao KM inicial.
+- Calcular automaticamente o KM percorrido.
+- Integrar os registros à Parte Diária.
+- Gerar histórico de quilometragem por veículo.
+- Gerar relatórios por motorista e secretaria.
+- Registrar data e hora dos lançamentos.
+
+### 2. Avaliação obrigatória do atendimento
+
+Prioridade: Alta
+Situação: Pendente de implementação
+Perfil: Solicitante
+Requisito: Obrigatório
+
+- Solicitar avaliação após cada atendimento concluído.
+- Disponibilizar avaliação de 1 a 5 estrelas.
+- Disponibilizar campo opcional para comentários.
+- Bloquear novas solicitações enquanto houver
+  avaliações pendentes.
+- Informar ao usuário qual atendimento precisa
+  ser avaliado.
+- Liberar automaticamente novas solicitações
+  após a realização das avaliações pendentes.
+- Gerar indicadores de satisfação.
+- Gerar relatórios por motorista, secretaria
+  e período.
+
+### 3. Validação automática dos prazos da Cartilha DVTI
+
+Prioridade: Alta
+Situação: Pendente de implementação
+Perfil: Solicitante
+Requisito: Obrigatório
+
+#### Prazos mínimos
+
+- Carros e motocicletas: 2 horas úteis.
+- Vans: 3 dias úteis.
+- Micro-ônibus: 5 dias úteis.
+- Ônibus: 5 dias úteis.
+- Embarques antes das 08h: solicitar até
+  as 16h do dia útil anterior.
+- Atendimentos após as 17h: antecedência
+  mínima de 12 horas.
+- Quando houver mais de um prazo aplicável,
+  prevalecerá sempre o maior.
+- Deslocamentos fora da região central:
+  orientar maior antecedência possível.
+
+#### Horário para envio de solicitações
+
+- Segunda a sexta-feira, das 08h às 17h.
+- Bloquear solicitações das 17h01 às 07h59.
+- Bloquear solicitações aos sábados.
+- Bloquear solicitações aos domingos.
+- Bloquear solicitações nos feriados cadastrados.
+
+#### Validações automáticas
+
+- Calcular a antecedência da solicitação.
+- Considerar o calendário de dias úteis.
+- Considerar os feriados municipais,
+  estaduais e nacionais cadastrados.
+- Bloquear solicitações fora do prazo.
+- Informar o motivo do bloqueio ao usuário.
+- Informar a primeira data e horário permitidos.
+- Impedir o envio de solicitações irregulares.
+- Cumprir os prazos não garante o deferimento.
+- O atendimento depende da disponibilidade
+  operacional do DVTI.
+
+#### Tratamento excepcional proposto
+
+- Permitir autorização excepcional somente
+  por perfil autorizado da gestão DVTI.
+- Exigir justificativa obrigatória.
+- Registrar o responsável pela autorização.
+- Registrar data e horário da autorização.
+- Manter histórico para fins de auditoria.
+
+### 4. Requisitos técnicos gerais
+
+- Aplicar as regras na versão web e no PWA.
+- Validar as regras também no banco de dados.
+- Impedir que as restrições sejam contornadas
+  pela interface ou por acesso direto à API.
+- Permitir parametrização dos prazos pela gestão.
+- Manter histórico das alterações de parâmetros.
+- Realizar testes antes da implantação.
+- Registrar os resultados no arquivo testes.md.
+
+---

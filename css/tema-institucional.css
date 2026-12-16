@@ -1,0 +1,152 @@
+/* DVTI DIGITAL 2.0
+   Identidade visual institucional
+   Prefeitura Municipal de Nova Lima
+*/
+
+:root {
+    --institucional-azul: #173F6D;
+    --institucional-ciano: #32B8D9;
+    --institucional-verde: #4DBB79;
+    --institucional-laranja: #F26722;
+    --institucional-magenta: #DB267D;
+    --institucional-roxo: #7544A5;
+
+    --institucional-gradiente: linear-gradient(
+        120deg,
+        #173F6D 0%,
+        #2876B9 22%,
+        #32B8D9 38%,
+        #4DBB79 50%,
+        #F26722 67%,
+        #DB267D 83%,
+        #7544A5 100%
+    );
+}
+
+.dvti-gradiente {
+    background: var(--institucional-gradiente);
+    color: #FFFFFF;
+}
+
+.dvti-login {
+    background: var(--institucional-gradiente);
+    background-attachment: fixed;
+}
+
+.dvti-boas-vindas {
+    background:
+        linear-gradient(
+            90deg,
+            rgba(16, 42, 78, 0.85),
+            transparent
+        ),
+        var(--institucional-gradiente);
+
+    color: #FFFFFF;
+    border-radius: 14px;
+}
+/* Indicadores operacionais coloridos */
+
+.indicadores > .card:nth-of-type(1) {
+    background: #EAF5FF;
+    border-top: 5px solid #2876B9;
+}
+
+.indicadores > .card:nth-of-type(2) {
+    background: #FFF3E5;
+    border-top: 5px solid #F26722;
+}
+
+.indicadores > .card:nth-of-type(3) {
+    background: #E8F8EF;
+    border-top: 5px solid #16834A;
+}
+
+.indicadores > .card:nth-of-type(4) {
+    background: #F3EBFC;
+    border-top: 5px solid #7544A5;
+}
+
+.indicadores > .card:nth-of-type(1) .card-valor {
+    color: #2876B9;
+}
+
+.indicadores > .card:nth-of-type(2) .card-valor {
+    color: #C45116;
+}
+
+.indicadores > .card:nth-of-type(3) .card-valor {
+    color: #16834A;
+}
+
+.indicadores > .card:nth-of-type(4) .card-valor {
+    color: #7544A5;
+}
+/* Nova identidade visual do menu lateral */
+
+.sidebar {
+    background: linear-gradient(
+        160deg,
+        #102A43 0%,
+        #233B65 55%,
+        #583579 100%
+    );
+}
+
+.sidebar .marca {
+    border-bottom: 4px solid transparent;
+    border-image: linear-gradient(
+        90deg,
+        #32B8D9,
+        #4DBB79,
+        #F26722,
+        #DB267D,
+        #7544A5
+    ) 1;
+}
+/* Indicadores da gestão de solicitações */
+
+.indicador:nth-of-type(1) {
+    background: #EAF5FF;
+    border-top: 5px solid #2876B9;
+}
+
+.indicador:nth-of-type(2) {
+    background: #FFF3E5;
+    border-top: 5px solid #F26722;
+}
+
+.indicador:nth-of-type(3) {
+    background: #E8F8EF;
+    border-top: 5px solid #16834A;
+}
+
+.indicador:nth-of-type(4) {
+    background: #F3EBFC;
+    border-top: 5px solid #7544A5;
+}
+
+.indicador:nth-of-type(5) {
+    background: #E5F7FA;
+    border-top: 5px solid #087D91;
+}
+
+.indicador:nth-of-type(1) strong {
+    color: #2876B9;
+}
+
+.indicador:nth-of-type(2) strong {
+    color: #C45116;
+}
+
+.indicador:nth-of-type(3) strong {
+    color: #16834A;
+}
+
+.indicador:nth-of-type(4) strong {
+    color: #7544A5;
+}
+
+.indicador:nth-of-type(5) strong {
+    color: #087D91;
+}
