@@ -1044,4 +1044,109 @@ Prioridade geral: ALTA
 Classificação: REQUISITOS OBRIGATÓRIOS
 Situação: PENDENTE DE IMPLEMENTAÇÃO E HOMOLOGAÇÃO
 
+------
+
+## REQUISITOS OBRIGATORIOS - LGPD
+
+Data de inclusao: 16/12/2026
+Prioridade: OBRIGATORIA
+Abrangencia: TODOS OS MODULOS
+Situacao: EM IMPLEMENTACAO
+
+### 1. Fundamentacao
+
+O DVTI Digital 2.0 devera observar as diretrizes
+da Lei Federal nº 13.709/2018 - Lei Geral de
+Protecao de Dados Pessoais (LGPD).
+
+### 2. Principios de tratamento
+
+- Finalidade.
+- Adequacao.
+- Necessidade.
+- Livre acesso.
+- Qualidade dos dados.
+- Transparencia.
+- Seguranca.
+- Prevencao.
+- Nao discriminacao.
+- Responsabilizacao e prestacao de contas.
+
+### 3. Requisitos tecnicos obrigatorios
+
+- Privacidade desde a concepcao do sistema.
+- Autenticacao individual.
+- Controle de acesso por perfil e secretaria.
+- Principio do menor privilegio.
+- Protecao das tabelas por RLS.
+- Validacao das permissoes no banco de dados.
+- Comunicacao segura por HTTPS.
+- Protecao das credenciais administrativas.
+- Registro de operacoes para auditoria.
+- Bloqueio de acessos nao autorizados.
+- Protecao dos dados pessoais no PWA.
+- Proibicao de armazenamento de dados pessoais
+  no cache do Service Worker.
+- Testes periodicos de isolamento de acesso.
+- Procedimentos de backup e recuperacao.
+
+### 4. Governanca e privacidade
+
+- Definir finalidade e base legal do tratamento.
+- Coletar somente os dados necessarios.
+- Disponibilizar aviso de privacidade.
+- Definir politica de retencao e descarte.
+- Disponibilizar canal de atendimento aos titulares.
+- Registrar as operacoes de tratamento.
+- Definir procedimentos para incidentes.
+- Avaliar fornecedores de tecnologia e hospedagem.
+- Avaliar eventual transferencia internacional.
+- Documentar responsabilidades institucionais.
+- Avaliar a necessidade de relatorio de impacto.
+
+### 5. Projeto-piloto
+
+Durante os testes preliminares:
+
+- Utilizar exclusivamente dados ficticios.
+- Restringir a participacao aos usuarios autorizados.
+- Nao publicar dados pessoais no repositorio.
+- Nao publicar senhas ou chaves secretas.
+- Revisar arquivos e historico do Git.
+- Validar as permissoes do Supabase.
+- Registrar os testes no arquivo testes.md.
+
+### 6. Repositorio e hospedagem
+
+A publicacao do codigo-fonte nao devera expor
+dados pessoais, credenciais ou informacoes
+institucionais de acesso restrito.
+
+A hospedagem definitiva devera ser avaliada
+e aprovada pelas areas municipais competentes.
+
+### 7. Homologacao institucional
+
+A utilizacao operacional de dados reais
+dependera de autorizacao institucional e
+validacao pelas areas competentes, incluindo:
+
+- Tecnologia da Informacao.
+- Encarregado de Protecao de Dados.
+- Gestao do DVTI.
+
+### 8. Criterios de aceitacao
+
+- Validacao do isolamento entre perfis.
+- Validacao das permissoes administrativas.
+- Validacao da protecao de dados pessoais.
+- Validacao dos mecanismos de auditoria.
+- Validacao dos procedimentos de seguranca.
+- Documentacao das medidas implementadas.
+- Homologacao tecnica e institucional.
+
+A implementacao destes requisitos nao implica
+certificacao automatica de conformidade com
+a LGPD.
+
 ---

@@ -318,4 +318,82 @@ Requisito: Obrigatório
 - Realizar testes antes da implantação.
 - Registrar os resultados no arquivo testes.md.
 
+------
+
+## Melhorias registradas em 16/12/2026 - LGPD
+
+### Protecao de Dados Pessoais e Privacidade
+
+Prioridade: OBRIGATORIA
+Classificacao: SEGURANCA INSTITUCIONAL
+Situacao: EM IMPLEMENTACAO
+Abrangencia: TODOS OS MODULOS
+
+### 1. Objetivo
+
+Adequar o DVTI Digital 2.0 as diretrizes da
+Lei Geral de Protecao de Dados Pessoais
+(Lei Federal nº 13.709/2018).
+
+### 2. Requisitos obrigatorios
+
+- Adotar a privacidade desde a concepcao do sistema.
+- Coletar somente os dados pessoais necessarios.
+- Definir a finalidade e a base legal do tratamento.
+- Disponibilizar aviso de privacidade.
+- Restringir o acesso por perfil e secretaria.
+- Garantir autenticacao individual dos usuarios.
+- Impedir acessos e alteracoes nao autorizadas.
+- Registrar operacoes administrativas para auditoria.
+- Proteger credenciais e chaves de acesso.
+- Utilizar conexoes seguras por HTTPS.
+- Nao armazenar dados pessoais no cache do PWA.
+- Evitar a coleta desnecessaria de dados sensiveis.
+- Definir regras de retencao e descarte de dados.
+- Estabelecer procedimentos de backup e recuperacao.
+- Estabelecer procedimentos para incidentes de seguranca.
+- Disponibilizar canal de atendimento aos titulares.
+- Avaliar eventual transferencia internacional de dados.
+- Revisar as permissoes periodicamente.
+
+### 3. Diretrizes para o projeto-piloto
+
+- Utilizar dados ficticios nos testes preliminares.
+- Restringir os testes aos participantes autorizados.
+- Nao publicar dados pessoais no GitHub.
+- Nao publicar senhas ou chaves administrativas.
+- Verificar os arquivos e o historico antes da publicacao.
+- Validar o isolamento entre os perfis de acesso.
+- Registrar os resultados dos testes em testes.md.
+- Utilizar dados reais somente apos autorizacao institucional.
+
+### 4. Homologacao institucional
+
+A implantacao definitiva devera ser submetida a:
+
+- Tecnologia da Informacao da Prefeitura.
+- Encarregado de Protecao de Dados Pessoais.
+- Gestao da Divisao Municipal de Transportes.
+- Demais areas institucionais competentes.
+
+### 5. Entrega do projeto
+
+A entrega do DVTI Digital 2.0 para a Prefeitura
+devera contemplar:
+
+- Codigo-fonte atualizado.
+- Documentacao tecnica.
+- Estrutura do banco de dados.
+- Politicas de seguranca e acesso.
+- Registro dos testes realizados.
+- Manual de administracao do sistema.
+- Documentacao das medidas de privacidade.
+- Relacao de pendencias para homologacao.
+
+### 6. Criterio de conclusao
+
+A conformidade com a LGPD devera ser validada
+tecnica e institucionalmente antes da liberacao
+definitiva para uso operacional.
+
 ---
