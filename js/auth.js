@@ -19,6 +19,125 @@
 
     });
 
+
+    // MEL-017 - PROTECAO DE SESSAO E RETORNO
+
+    const paginaProtegida = [
+        "gestao.html",
+        "gestao-solicitacoes.html",
+        "solicitante.html",
+        "nova-solicitacao.html",
+        "motorista.html"
+    ].includes(location.pathname.split("/").pop());
+
+    let identidadeValidada = null;
+    let encerrando = false;
+    let paginaSaindo = false;
+    let revisao = 0;
+
+    function identidade(usuario) {
+        return JSON.stringify([
+            usuario.id,
+            usuario.perfil,
+            usuario.secretaria_id
+        ]);
+    }
+
+    function bloquearPainel(mensagem) {
+        if (!paginaProtegida) return;
+        revisao++;
+        document.documentElement.classList.add("dvti-bloqueado");
+        document.documentElement.dataset.dvtiMensagem = mensagem;
+    }
+
+    function liberarPainel() {
+        if (!encerrando && !paginaSaindo &&
+            !document.hidden && navigator.onLine &&
+            identidadeValidada) {
+            document.documentElement.classList.remove("dvti-bloqueado");
+        }
+    }
+
+    async function revalidarPainel() {
+        if (!identidadeValidada || encerrando || paginaSaindo) return;
+
+        bloquearPainel("Validando segurança da sessão...");
+        const atual = revisao;
+
+        if (!navigator.onLine) {
+            bloquearPainel("Sem conexão. Reconecte-se para continuar.");
+            return;
+        }
+
+        try {
+            const usuario = await obterUsuarioAtual();
+
+            if (atual !== revisao) return;
+
+            if (identidade(usuario) !== identidadeValidada) {
+                window.location.reload();
+                return;
+            }
+
+            liberarPainel();
+
+        } catch (erro) {
+            if (atual === revisao) {
+                bloquearPainel(
+                    "Não foi possível validar a sessão. Recarregue o aplicativo."
+                );
+            }
+        }
+    }
+
+    if (paginaProtegida) {
+
+        const estilo = document.createElement("style");
+        estilo.textContent = `
+            html.dvti-bloqueado body {
+                display: none !important;
+            }
+            html.dvti-bloqueado::before {
+                content: attr(data-dvti-mensagem);
+                display: block;
+                padding: 32px;
+                text-align: center;
+                font: 16px Arial, sans-serif;
+                color: #333;
+                background: #fff;
+            }
+        `;
+        document.head.appendChild(estilo);
+
+        bloquearPainel("Validando segurança da sessão...");
+
+        window.addEventListener("offline", () => {
+            bloquearPainel("Sem conexão. Reconecte-se para continuar.");
+        });
+
+        window.addEventListener("online", revalidarPainel);
+
+        window.addEventListener("pagehide", () => {
+            paginaSaindo = true;
+            bloquearPainel("Validando segurança da sessão...");
+        });
+
+        window.addEventListener("pageshow", evento => {
+            if (evento.persisted) {
+                evento.stopImmediatePropagation();
+                window.location.reload();
+            }
+        }, true);
+
+        document.addEventListener("visibilitychange", () => {
+            if (document.hidden) {
+                bloquearPainel("Validando segurança da sessão...");
+            } else {
+                revalidarPainel();
+            }
+        });
+    }
+
     // 01. OBTER CLIENTE SUPABASE
 
     function obterCliente() {
@@ -172,6 +291,9 @@
 
     async function sair() {
 
+        encerrando = true;
+        bloquearPainel("Encerrando sessão...");
+
         const cliente = obterCliente();
 
         const { error } =
@@ -211,6 +333,22 @@
                     "Acesso nao autorizado."
                 );
 
+            }
+
+            if (encerrando) return null;
+
+            if (paginaProtegida) {
+                const novaIdentidade = identidade(usuario);
+
+                if (identidadeValidada &&
+                    identidadeValidada !== novaIdentidade) {
+                    bloquearPainel("Acesso alterado.");
+                    window.location.reload();
+                    return null;
+                }
+
+                identidadeValidada = novaIdentidade;
+                liberarPainel();
             }
 
             return usuario;

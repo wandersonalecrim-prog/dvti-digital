@@ -5,7 +5,7 @@ Prefeitura Municipal de Nova Lima
 SEMAD | Divisão Municipal de Transportes
 
 Data de criação: 14/12/2026
-Última atualização: 16/12/2026
+Última atualização: 17/12/2026
 Versão: 2.0
 Documento de referência: PRD MASTER
 
@@ -57,7 +57,7 @@ preservando o histórico de evolução do sistema.
 | MEL-014 | Dashboard | Indicadores clicáveis | Alta | Pendente |
 | MEL-015 | PWA | Botão de instalação | Média | Pendente |
 | MEL-016 | PWA | Desempenho em celulares | Média | Pendente |
-| MEL-017 | Segurança | Proteção off-line e após logout | Crítica | Pendente |
+| MEL-017 | Segurança | Proteção off-line e após logout | Crítica | Em testes |
 | MEL-018 | Autenticação | SMTP institucional | Alta | Adiada |
 | MEL-019 | Interface | Login responsivo e logotipo | Média | Pendente |
 | MEL-020 | Infraestrutura | Homologação e endereço institucional | Alta | Pendente |
@@ -479,7 +479,7 @@ Data: 16/12/2026 | Prioridade: Média | Situação: Pendente
 - Otimizar arquivos estáticos e carregamento sem armazenar dados pessoais ou enfraquecer a segurança.
 
 ### MEL-017 - Segurança off-line e após encerramento de sessão
-Data: 16/12/2026 | Prioridade: Crítica | Situação: Pendente
+Data: 16/12/2026 | Prioridade: Crítica | Situação: Em testes
 
 - Durante teste Android foi observada exibição off-line de painel anteriormente carregado. Origem ainda não comprovada.
 - Investigar cache HTTP, service worker, restauração de páginas e estado da sessão.
@@ -530,9 +530,9 @@ Data: 16/12/2026 | Prioridade: Alta | Situação: Em testes
 ## 6. Controle quantitativo
 
 - Total de melhorias registradas: 22
-- Pendente: 14
+- Pendente: 13
 - Em desenvolvimento: 1
-- Em testes: 4
+- Em testes: 5
 - Concluída: 1
 - Adiada: 2
 

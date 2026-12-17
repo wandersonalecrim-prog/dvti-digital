@@ -212,3 +212,15 @@ Sistema Integrado de Gestão de Transportes
 
 SEMAD | Divisão Municipal de Transportes
 Prefeitura Municipal de Nova Lima
+
+## 17/12/2026 - MEL-017 - Segurança da sessão
+
+- Acesso autorizado do administrador: aprovado.
+- Bloqueio do painel sem internet: aprovado.
+- Restabelecimento após reconexão: aprovado.
+- Proteção após logout: aprovado.
+- Bloqueio de acesso direto sem autenticação: aprovado.
+- Encerramento de sessão em duas abas: pendente.
+- Validação em Android e iPhone: pendente.
+
+Situação: EM TESTES.
