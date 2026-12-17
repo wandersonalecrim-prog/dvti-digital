@@ -224,3 +224,11 @@ Prefeitura Municipal de Nova Lima
 - Validação em Android e iPhone: pendente.
 
 Situação: EM TESTES.
+
+## 17/12/2026 - MEL-003 - Concordância textual
+
+- Singular: aprovado.
+- Plural: aprovado.
+- Zero registros: aprovado.
+
+Situação: CONCLUÍDA na versão web.

@@ -43,7 +43,7 @@ preservando o histórico de evolução do sistema.
 |---|---|---|---|---|
 | MEL-001 | Solicitações | Contagem após filtros | Média | Em testes |
 | MEL-002 | Interface | Ocultar mensagens temporárias | Baixa | Pendente |
-| MEL-003 | Solicitações | Concordância singular e plural | Baixa | Em testes |
+| MEL-003 | Solicitações | Concordância singular e plural | Baixa | Concluída |
 | MEL-004 | Interface | Padronização de notificações | Baixa | Pendente |
 | MEL-005 | Autenticação | E-mail de recuperação em português | Média | Adiada |
 | MEL-006 | Autenticação | Identidade visual da redefinição | Baixa | Pendente |
@@ -109,6 +109,8 @@ Resultado esperado:
 - 2 ou mais registros encontrados.
 
 Situação em 16/12: em testes; faixa corrigida, mensagem inferior ainda pendente.
+
+**17/12/2026:** Correção validada na versão web para zero, um e múltiplos registros.
 
 ### MEL-004 - Padronização das notificações
 
@@ -532,8 +534,8 @@ Data: 16/12/2026 | Prioridade: Alta | Situação: Em testes
 - Total de melhorias registradas: 22
 - Pendente: 13
 - Em desenvolvimento: 1
-- Em testes: 5
-- Concluída: 1
+- Em testes: 4
+- Concluída: 2
 - Adiada: 2
 
 A conclusão de MEL-007 refere-se apenas à hospedagem do piloto; a homologação institucional permanece em MEL-020. Commit de conclusão não conferido nesta revisão.

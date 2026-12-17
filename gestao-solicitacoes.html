@@ -1678,8 +1678,9 @@ if (total > 0) {
         criar(
             "p",
             "",
-            registros.length +
-            " registros nos filtros selecionados."
+            (registros.length === 1
+    ? "1 registro nos filtros selecionados."
+    : registros.length + " registros nos filtros selecionados.")
         )
     );
 
