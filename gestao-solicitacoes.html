@@ -386,8 +386,327 @@ dialog::backdrop {
     font-weight: 600;
 }
 </style>
+
+<style id="dvti-indicadores-links">
+a.indicador {
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+    transition: transform .15s, box-shadow .15s;
+}
+a.indicador:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 12px rgba(0,0,0,.14);
+}
+a.indicador:focus-visible {
+    outline: 2px solid #2875ad;
+}
+</style>
+
+<style id="dvti-painel-compacto">
+
+section.indicadores {
+    display: grid;
+    grid-template-columns: repeat(20, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+section.indicadores .indicador {
+    grid-column: span 4;
+    padding: 12px 16px;
+    min-height: 72px;
+    text-decoration: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+section.indicadores .indicador:nth-child(n+6) {
+    grid-column: span 5;
+}
+
+section.indicadores .indicador span {
+    font-size: 12px;
+}
+
+section.indicadores .indicador strong {
+    font-size: 26px;
+    margin-top: 6px;
+}
+
+section.indicadores .dvti-selecionado {
+    outline: 2px solid #2875ad;
+    outline-offset: 1px;
+}
+
+.indicador[data-status="em_atendimento"] {
+    background: #e0f2fe;
+    border-top-color: #0369a1;
+}
+
+.indicador[data-status="concluida"] {
+    background: #dff5f5;
+    border-top-color: #087f8c;
+}
+
+.indicador[data-status="indeferida"] {
+    background: #fce5e5;
+    border-top-color: #b91c1c;
+}
+
+.indicador[data-status="cancelada"] {
+    background: #e2e8f0;
+    border-top-color: #64748b;
+}
+
+.indicador[data-status="fora_do_prazo"] {
+    background: #fef3c7;
+    border-top-color: #a16207;
+}
+
+.indicador[data-status="indeferida"] strong {
+    color: #b91c1c;
+}
+
+.indicador[data-status="cancelada"] strong {
+    color: #64748b;
+}
+
+.indicador[data-status="fora_do_prazo"] strong {
+    color: #a16207;
+}
+
+[data-destaque-situacao] {
+    display: none !important;
+}
+
+.dvti-filtros-adicionais {
+    padding: 14px 20px;
+}
+
+.dvti-filtros-adicionais summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: #153953;
+}
+
+.dvti-filtros-adicionais details[open] summary {
+    margin-bottom: 15px;
+}
+
+.dvti-filtros-adicionais .filtros {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+@media (max-width: 800px) {
+    section.indicadores {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    section.indicadores .indicador:nth-child(n) {
+        grid-column: span 1;
+    }
+
+    .dvti-filtros-adicionais .filtros {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 420px) {
+    .dvti-filtros-adicionais .filtros {
+        grid-template-columns: 1fr;
+    }
+}
+
+</style>
+
+<style id="dvti-listagem-alinhada">
+.dvti-compacto > summary .dvti-resumo-linha {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1.5fr)
+        minmax(0, 1fr)
+        minmax(0, 1.3fr)
+        minmax(0, 1.2fr);
+    align-items: center;
+    justify-items: center;
+    text-align: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.dvti-compacto > summary .dvti-resumo-linha > * {
+    text-align: center;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.dvti-compacto > summary::after {
+    flex-shrink: 0;
+    width: 20px;
+    text-align: center;
+}
+
+@media (max-width: 700px) {
+    .dvti-compacto > summary .dvti-resumo-linha {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .dvti-compacto .dvti-resumo-status {
+        grid-column: 1 / -1;
+    }
+}
+</style>
+<link rel="stylesheet" href="css/dvti-indicadores.css?v=1">
+
+<style id="dvti-contato-motorista">
+.dvti-telefone-motorista {
+    display: block;
+    margin-top: 5px;
+    color: #16804a;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+}
+a.dvti-telefone-motorista:hover {
+    text-decoration: underline;
+}
+</style>
+
+<style id="dvti-indicadores-linha-unica">
+
+@media (min-width: 1200px) {
+
+    section.indicadores {
+        grid-template-columns: repeat(9, minmax(0, 1fr)) !important;
+        gap: 8px !important;
+    }
+
+    section.indicadores .indicador:nth-child(n) {
+        grid-column: auto !important;
+        min-height: 70px;
+        padding: 8px 5px !important;
+        border-radius: 6px;
+    }
+
+    section.indicadores .indicador span {
+        font-size: 12px;
+        line-height: 1.2;
+        text-align: center;
+    }
+
+    section.indicadores .indicador strong {
+        font-size: 24px;
+        margin-top: 5px;
+    }
+}
+
+</style>
+<link rel="stylesheet" href="css/dvti-menu-fixo.css?v=2">
 </head>
 <body>
+
+<button type="button"
+        id="dvti-menu-mobile"
+        aria-controls="dvti-sidebar-global"
+        aria-expanded="false"
+        hidden>☰ Menu</button>
+<aside class="dvti-menu-novo" hidden id="dvti-sidebar-global">
+
+            <div class="marca">
+
+                <h1 style="display: flex; align-items: center; gap: 8px;">
+    <img src="icons/logo-frota.svg"
+         alt=""
+         style="width: 30px; height: 30px; object-fit: contain;">
+    DVTI DIGITAL
+</h1>
+
+                <p>
+                    VERSÃO 2.0
+                    <br>
+                    Gestão Municipal de Transportes
+                </p>
+
+            </div>
+
+            <div class="menu-titulo">
+                VISÃO GERAL
+            </div>
+
+            <button class="menu-item"
+                    id="menu-dashboard" onclick="window.location.href='gestao.html'">
+                ▦ Dashboard
+            </button>
+
+            <div class="menu-titulo">
+                OPERAÇÃO
+            </div>
+
+
+<button class="menu-item" onclick="window.location.href='gestao-solicitacoes.html'">
+    ▤ Solicitações
+</button>
+
+<button class="menu-item" onclick="window.location.href='gestao-solicitacoes.html?abrir=1&status=programada'">
+    ▣ Programação
+</button>
+
+
+            <button class="menu-item" disabled>
+                ▤ Parte Diária
+            </button>
+
+            <div class="menu-titulo">
+                GESTÃO DE FROTA
+            </div>
+
+            <button class="menu-item" onclick="window.location.href='veiculos.html'">
+                ◇ Veículos
+            </button>
+
+            <button class="menu-item" onclick="window.location.href='motoristas.html'">
+                ◉ Motoristas
+            </button>
+
+            <button class="menu-item" disabled>
+                ◴ Quilometragem
+            </button>
+
+            <button class="menu-item" disabled>
+                ◈ Abastecimento
+            </button>
+
+            <button class="menu-item" disabled>
+                ⚙ Manutenção
+            </button>
+
+            <div class="menu-titulo">
+                ADMINISTRAÇÃO
+            </div>
+
+            <button class="menu-item" disabled>
+                ▥ Relatórios
+            </button>
+
+            <button class="menu-item"
+                    data-admin  onclick="window.location.href='usuarios.html'">
+                ◉ Usuários e pontos focais
+            </button>
+
+            <button class="menu-item"
+                    data-admin disabled>
+                ▤ Auditoria
+            </button>
+
+            <button class="menu-item"
+                    data-admin disabled>
+                ⚙ Configurações
+            </button>
+
+        </aside>
 
 <div id="carregamento">
     Validando acesso à gestão DVTI...
@@ -429,36 +748,71 @@ dialog::backdrop {
 
     <section class="indicadores">
 
-        <article class="indicador">
-            <span>Total de solicitações</span>
-            <strong id="total">—</strong>
-        </article>
+    <a class="indicador"
+       data-status=""
+       href="gestao-solicitacoes.html?abrir=1&amp;status=">
+        <span>Total de solicitações</span>
+        <strong id="total">—</strong>
+    </a>
 
-        <article class="indicador">
-            <span>Aguardando análise</span>
-            <strong id="pendentes">—</strong>
-        </article>
+    <a class="indicador"
+       data-status="aguardando_analise"
+       href="gestao-solicitacoes.html?abrir=1&amp;status=aguardando_analise">
+        <span>Aguardando análise</span>
+        <strong id="pendentes">—</strong>
+    </a>
 
-        <article class="indicador">
-            <span>Deferidas</span>
-            <strong id="deferidas">—</strong>
-        </article>
+    <a class="indicador"
+       data-status="deferida"
+       href="gestao-solicitacoes.html?abrir=1&amp;status=deferida">
+        <span>Deferidas</span>
+        <strong id="deferidas">—</strong>
+    </a>
 
-        <article class="indicador">
-            <span>Programadas</span>
-            <strong id="programadas">—</strong>
-        </article>
+    <a class="indicador"
+       data-status="programada"
+       href="gestao-solicitacoes.html?abrir=1&amp;status=programada">
+        <span>Programadas</span>
+        <strong id="programadas">—</strong>
+    </a>
 
-        <article class="indicador">
-            <span>Concluídas</span>
-            <strong id="concluidas">—</strong>
-        </article>
+    <a class="indicador"
+       data-status="em_atendimento"
+       href="gestao-solicitacoes.html?abrir=1&amp;status=em_atendimento">
+        <span>Em atendimento</span>
+        <strong id="dvti-em-atendimento">—</strong>
+    </a>
 
+    <a class="indicador"
+       data-status="concluida"
+       href="gestao-solicitacoes.html?abrir=1&amp;status=concluida">
+        <span>Concluídas</span>
+        <strong id="concluidas">—</strong>
+    </a>
+
+    <a class="indicador"
+       data-status="indeferida"
+       href="gestao-solicitacoes.html?abrir=1&amp;status=indeferida">
+        <span>Indeferidas</span>
+        <strong id="dvti-indeferidas">—</strong>
+    </a>
+
+    <a class="indicador"
+       data-status="cancelada"
+       href="gestao-solicitacoes.html?abrir=1&amp;status=cancelada">
+        <span>Canceladas</span>
+        <strong id="dvti-canceladas">—</strong>
+    </a>
+
+    <a class="indicador"
+       data-status="fora_do_prazo"
+       href="gestao-solicitacoes.html?abrir=1&amp;status=fora_do_prazo">
+        <span>Fora do prazo</span>
+        <strong id="dvti-fora-prazo">—</strong>
+    </a>
     </section>
 
-    <section class="painel">
-
-        <h3>Filtros de atendimento</h3>
+    <section class="painel dvti-filtros-adicionais"><details><summary>Filtros adicionais</summary>
 
         <div class="filtros">
 
@@ -556,7 +910,7 @@ dialog::backdrop {
 
         </div>
 
-    </section>
+    </details></section>
 
     <div id="mensagem"
          class="mensagem"
@@ -953,6 +1307,36 @@ function usuarioNome(id) {
     )?.nome || "Não identificado";
 }
 
+
+function detalheMotorista(id) {
+
+    const bloco = detalhe("Motorista", motoristaNome(id));
+
+    const motorista = motoristas.find(m => m.id === id);
+    const telefone = String(motorista?.telefone || "").trim();
+    const numero = telefone.replace(/[^0-9]/g, "");
+
+    const contato = document.createElement(
+        numero.length >= 8 ? "a" : "small"
+    );
+
+    contato.className = "dvti-telefone-motorista";
+
+    if (numero.length >= 8) {
+        contato.href = "tel:" + (
+            numero.length === 10 || numero.length === 11
+            ? "+55" + numero
+            : numero
+        );
+        contato.textContent = "☎ " + telefone;
+    } else {
+        contato.textContent = "Telefone nao informado";
+    }
+
+    bloco.appendChild(contato);
+    return bloco;
+}
+
 function motoristaNome(id) {
 
     return motoristas.find(
@@ -1121,9 +1505,14 @@ async function carregarDados() {
 
             consultar(
                 "motoristas",
-                "id,nome,ativo,categoria_cnh," +
-                "validade_cnh"
-            ),
+                "id,nome,ativo,categoria_cnh,validade_cnh,telefone"
+            ).catch(erro => {
+                console.warn("Consulta de telefone indisponivel", erro);
+                return consultar(
+                    "motoristas",
+                    "id,nome,ativo,categoria_cnh,validade_cnh"
+                );
+            }),
 
             consultar(
                 "veiculos",
@@ -1285,7 +1674,36 @@ function atualizarFiltros() {
     }
 }
 
+
+function atualizarCartoesAdicionais() {
+
+    const mapa = {
+        "dvti-em-atendimento": "em_atendimento",
+        "dvti-indeferidas": "indeferida",
+        "dvti-canceladas": "cancelada",
+        "dvti-fora-prazo": "fora_do_prazo"
+    };
+
+    for (const [id, status] of Object.entries(mapa)) {
+        document.getElementById(id).textContent =
+            solicitacoes.filter(s => s.status === status).length;
+    }
+
+    const selecionado =
+        document.getElementById("filtro-status").value;
+
+    document.querySelectorAll(".indicador[data-status]")
+        .forEach(cartao => {
+            cartao.classList.toggle(
+                "dvti-selecionado",
+                cartao.dataset.status === selecionado
+            );
+        });
+}
+
 function filtrar() {
+    atualizarCartoesAdicionais();
+
 
     const protocolo =
         $("filtro-protocolo").value.trim();
@@ -1362,10 +1780,7 @@ function criarProgramacao(p, s) {
             veiculoNome(p.veiculo_id)
         ),
 
-        detalhe(
-            "Motorista",
-            motoristaNome(p.motorista_id)
-        ),
+        detalheMotorista(p.motorista_id),
 
         detalhe(
             "Início previsto",
@@ -2424,9 +2839,11 @@ async function inicializar() {
             window.location.search
         );
 
-        if (parametros.get("status") === "aguardando_analise") {
-            document.getElementById("filtro-status").value =
-                "aguardando_analise";
+        const filtroURL = document.getElementById("filtro-status");
+        const statusURL = parametros.get("status");
+
+        if ([...filtroURL.options].some(o => o.value === statusURL)) {
+            filtroURL.value = statusURL;
         }
 
         await carregarDados();
@@ -2711,5 +3128,26 @@ function dvtiConfirmarDeferimento(protocolo) {
     });
 }
 </script>
+
+<style>
+.indicadores .indicador[role="button"] {
+    cursor: pointer;
+    transition: transform .15s, box-shadow .15s;
+}
+
+.indicadores .indicador[role="button"]:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 12px rgba(0,0,0,.12);
+}
+
+.indicadores .indicador[role="button"]:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 3px;
+}
+</style>
+
+
+
+<script src="js/dvti-menu-fixo.js?v=1"></script>
 </body>
 </html>

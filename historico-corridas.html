@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DVTI Digital 2.0 | Histórico de corridas</title>
+
+<link rel="stylesheet" href="css/tema-institucional.css">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #eaf0f6;
+    color: #163953;
+}
+
+header {
+    background: linear-gradient(110deg,
+        #153e68, #28a8bf, #43b68b, #ec692b, #b52c91);
+    color: white;
+    padding: 22px;
+}
+
+.topo {
+    max-width: 1350px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+header h2 { margin: 0 0 6px; }
+
+main {
+    max-width: 1350px;
+    margin: 24px auto;
+    padding: 0 16px;
+}
+
+.painel {
+    background: white;
+    padding: 18px;
+    border: 1px solid #dce3eb;
+    border-radius: 10px;
+    margin-bottom: 16px;
+}
+
+.filtros {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    gap: 12px;
+}
+
+label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 13px;
+}
+
+input, select {
+    padding: 10px;
+    border: 1px solid #ccd6df;
+    border-radius: 6px;
+    width: 100%;
+    background: white;
+}
+
+button, .botao {
+    display: inline-block;
+    background: #163953;
+    color: white;
+    border: 0;
+    border-radius: 7px;
+    padding: 10px 15px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+button:disabled { opacity: .45; cursor: default; }
+
+.secundario {
+    background: #e2e8f0;
+    color: #163953;
+}
+
+.acoes {
+    display: flex;
+    gap: 8px;
+    margin-top: 15px;
+    flex-wrap: wrap;
+}
+
+.tabela { overflow-x: auto; }
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+th, td {
+    padding: 12px 8px;
+    border-bottom: 1px solid #e2e8f0;
+    text-align: center;
+}
+
+th { background: #eaf0f6; }
+
+.paginacao {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 18px;
+}
+
+footer {
+    text-align: center;
+    font-size: 12px;
+    padding: 30px;
+    color: #64748b;
+}
+
+[hidden] { display: none !important; }
+
+@media(max-width: 600px) {
+    .filtros { grid-template-columns: 1fr 1fr; }
+    .paginacao { flex-wrap: wrap; }
+}
+</style>
+<link rel="stylesheet" href="css/dvti-menu-fixo.css?v=2">
+</head>
+
+<body>
+
+<button type="button"
+        id="dvti-menu-mobile"
+        aria-controls="dvti-sidebar-global"
+        aria-expanded="false"
+        hidden>☰ Menu</button>
+<aside class="dvti-menu-novo" hidden id="dvti-sidebar-global">
+
+            <div class="marca">
+
+                <h1 style="display: flex; align-items: center; gap: 8px;">
+    <img src="icons/logo-frota.svg"
+         alt=""
+         style="width: 30px; height: 30px; object-fit: contain;">
+    DVTI DIGITAL
+</h1>
+
+                <p>
+                    VERSÃO 2.0
+                    <br>
+                    Gestão Municipal de Transportes
+                </p>
+
+            </div>
+
+            <div class="menu-titulo">
+                VISÃO GERAL
+            </div>
+
+            <button class="menu-item"
+                    id="menu-dashboard" onclick="window.location.href='gestao.html'">
+                ▦ Dashboard
+            </button>
+
+            <div class="menu-titulo">
+                OPERAÇÃO
+            </div>
+
+
+<button class="menu-item" onclick="window.location.href='gestao-solicitacoes.html'">
+    ▤ Solicitações
+</button>
+
+<button class="menu-item" onclick="window.location.href='gestao-solicitacoes.html?abrir=1&status=programada'">
+    ▣ Programação
+</button>
+
+
+            <button class="menu-item" disabled>
+                ▤ Parte Diária
+            </button>
+
+            <div class="menu-titulo">
+                GESTÃO DE FROTA
+            </div>
+
+            <button class="menu-item" onclick="window.location.href='veiculos.html'">
+                ◇ Veículos
+            </button>
+
+            <button class="menu-item" onclick="window.location.href='motoristas.html'">
+                ◉ Motoristas
+            </button>
+
+            <button class="menu-item" disabled>
+                ◴ Quilometragem
+            </button>
+
+            <button class="menu-item" disabled>
+                ◈ Abastecimento
+            </button>
+
+            <button class="menu-item" disabled>
+                ⚙ Manutenção
+            </button>
+
+            <div class="menu-titulo">
+                ADMINISTRAÇÃO
+            </div>
+
+            <button class="menu-item" disabled>
+                ▥ Relatórios
+            </button>
+
+            <button class="menu-item"
+                    data-admin  onclick="window.location.href='usuarios.html'">
+                ◉ Usuários e pontos focais
+            </button>
+
+            <button class="menu-item"
+                    data-admin disabled>
+                ▤ Auditoria
+            </button>
+
+            <button class="menu-item"
+                    data-admin disabled>
+                ⚙ Configurações
+            </button>
+
+        </aside>
+
+<header>
+    <div class="topo">
+        <div>
+            <h2>DVTI DIGITAL 2.0</h2>
+            Histórico de corridas
+        </div>
+        <div>
+            <a class="botao secundario" href="gestao.html">
+                ← Voltar ao painel
+            </a>
+        </div>
+    </div>
+</header>
+
+<main id="carregamento">Verificando acesso...</main>
+
+<main id="sistema" hidden>
+
+<h2>Histórico de corridas finalizadas</h2>
+
+<section class="painel">
+<form id="filtros">
+
+<div class="filtros">
+
+<label>Período inicial
+<input type="date" id="inicio">
+</label>
+
+<label>Período final
+<input type="date" id="fim">
+</label>
+
+<label>Protocolo
+<input type="number" min="1" id="protocolo">
+</label>
+
+<label>Secretaria
+<input type="search" id="secretaria">
+</label>
+
+<label>Placa
+<input type="search" id="placa">
+</label>
+
+<label>Motorista
+<input type="search" id="motorista">
+</label>
+
+<label>Registros por página
+<select id="limite">
+<option value="25">25</option>
+<option value="50">50</option>
+<option value="100">100</option>
+</select>
+</label>
+
+</div>
+
+<div class="acoes">
+<button type="submit" id="consultar">Consultar</button>
+<button type="reset" class="secundario">Limpar filtros</button>
+</div>
+
+</form>
+</section>
+
+<section class="painel">
+
+<h3 id="quantidade" aria-live="polite">
+    Corridas encontradas: —
+</h3>
+
+<p id="mensagem" role="status"></p>
+
+<div class="tabela">
+<table>
+<thead>
+<tr>
+<th>Protocolo</th>
+<th>Secretaria</th>
+<th>Veículo</th>
+<th>Motorista</th>
+<th>Embarque previsto</th>
+<th>Retorno previsto</th>
+<th>KM inicial</th>
+<th>KM final</th>
+<th>KM percorrido</th>
+</tr>
+</thead>
+<tbody id="registros"></tbody>
+</table>
+</div>
+
+<div class="paginacao">
+<button id="anterior" disabled>← Anterior</button>
+<span id="pagina">Página 1</span>
+<button id="proxima" disabled>Próxima →</button>
+</div>
+
+</section>
+</main>
+
+<footer>
+Prefeitura Municipal de Nova Lima<br>
+SEMAD | Divisão Municipal de Transportes<br>
+DVTI Digital 2.0
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase-config.js"></script>
+<script src="js/auth.js"></script>
+
+<script>
+const el = id => document.getElementById(id);
+
+let pagina = 0;
+let total = 0;
+let carregando = false;
+
+function formatarData(valor) {
+    return valor ? new Date(valor).toLocaleString("pt-BR") : "—";
+}
+
+async function consultar() {
+
+    if (carregando) return;
+
+    const limite = Number(el("limite").value);
+
+    if (el("inicio").value && el("fim").value &&
+        el("inicio").value > el("fim").value) {
+        el("mensagem").textContent = "Período inválido.";
+        return;
+    }
+
+    carregando = true;
+    el("consultar").disabled = true;
+    el("anterior").disabled = true;
+    el("proxima").disabled = true;
+    el("mensagem").textContent = "Consultando registros...";
+
+    try {
+
+        let q = window.supabaseClient
+            .from("v_historico_corridas")
+            .select("*", { count: "exact" });
+
+        if (el("inicio").value) {
+            q = q.gte("inicio_previsto",
+                el("inicio").value + "T00:00:00-03:00");
+        }
+
+        if (el("fim").value) {
+            const fim = new Date(el("fim").value + "T00:00:00Z");
+            fim.setUTCDate(fim.getUTCDate() + 1);
+            q = q.lt("inicio_previsto",
+                fim.toISOString().slice(0,10) + "T00:00:00-03:00");
+        }
+
+        if (el("protocolo").value) {
+            q = q.eq("protocolo", el("protocolo").value);
+        }
+
+        for (const campo of ["secretaria", "placa", "motorista"]) {
+            const valor = el(campo).value.trim();
+            if (valor) q = q.ilike(campo, "%" + valor + "%");
+        }
+
+        const {data, error, count} = await q
+            .order("inicio_previsto", {ascending:false})
+            .order("programacao_id")
+            .range(pagina * limite, pagina * limite + limite - 1);
+
+        if (error) throw error;
+
+        total = count ?? 0;
+
+        el("registros").replaceChildren();
+
+        data.forEach(r => {
+
+            const tr = document.createElement("tr");
+
+            const valores = [
+                r.protocolo,
+                r.secretaria,
+                [r.placa, r.modelo].filter(Boolean).join(" - "),
+                r.motorista,
+                formatarData(r.inicio_previsto),
+                formatarData(r.fim_previsto),
+                r.km_inicial,
+                r.km_final,
+                r.km_percorrido
+            ];
+
+            valores.forEach(valor => {
+                const td = document.createElement("td");
+                td.textContent = valor ?? "—";
+                tr.appendChild(td);
+            });
+
+            el("registros").appendChild(tr);
+        });
+
+        el("quantidade").textContent =
+            total + " corrida(s) encontrada(s)";
+
+        el("mensagem").textContent = data.length
+            ? data.length + " registro(s) nesta página."
+            : "Nenhuma corrida finalizada nos filtros selecionados.";
+
+        el("pagina").textContent = "Página " + (pagina + 1)
+            + " de " + Math.max(1, Math.ceil(total / limite));
+
+        el("anterior").disabled = pagina === 0;
+        el("proxima").disabled = (pagina + 1) * limite >= total;
+
+    } catch (erro) {
+
+        el("registros").replaceChildren();
+        el("quantidade").textContent = "Corridas encontradas: —";
+        el("mensagem").textContent =
+            "Não foi possível consultar o histórico.";
+        console.error(erro);
+
+    } finally {
+        carregando = false;
+        el("consultar").disabled = false;
+    }
+}
+
+el("filtros").addEventListener("submit", e => {
+    e.preventDefault();
+    pagina = 0;
+    consultar();
+});
+
+el("filtros").addEventListener("reset", () => {
+    setTimeout(() => {
+        pagina = 0;
+        consultar();
+    }, 0);
+});
+
+el("anterior").onclick = () => {
+    if (pagina > 0) {
+        pagina--;
+        consultar();
+    }
+};
+
+el("proxima").onclick = () => {
+    pagina++;
+    consultar();
+};
+
+(async function iniciar() {
+    try {
+        const usuario = await DVTIAuth.exigirAcesso([
+            "administrador", "programador"
+        ]);
+
+        if (!usuario) return;
+
+        el("carregamento").hidden = true;
+        el("sistema").hidden = false;
+
+        await consultar();
+
+    } catch (erro) {
+        el("carregamento").textContent = "Acesso indisponível.";
+        console.error(erro);
+    }
+})();
+</script>
+
+<script src="js/dvti-menu-fixo.js?v=1"></script>
+</body>
+</html>

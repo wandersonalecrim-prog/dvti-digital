@@ -13,14 +13,226 @@ function mensagem(texto,tipo=""){
     el("status").className = "status "+tipo;
 }
 
+
+// DVTI_MOTORISTAS_ACOES
+
+const telaMotoristas = pagina.dataset.tabela === "motoristas";
+const telaVeiculos = pagina.dataset.tabela === "veiculos";
+const telaEditavel = telaMotoristas || telaVeiculos;
+// DVTI_VEICULOS_ACOES
+
+let motoristaEdicao = null;
+let perfilCadastro = "";
+
+const cancelarEdicao = document.createElement("button");
+
+cancelarEdicao.type = "button";
+cancelarEdicao.textContent = "Cancelar edicao";
+cancelarEdicao.className = "dvti-btn-cancelar";
+cancelarEdicao.hidden = true;
+
+if (telaEditavel) {
+    form.appendChild(cancelarEdicao);
+}
+
+function encerrarEdicao() {
+    motoristaEdicao = null;
+    form.reset();
+    form.querySelector('button[type="submit"]').textContent =
+        "Cadastrar";
+    cancelarEdicao.hidden = true;
+}
+
+cancelarEdicao.onclick = encerrarEdicao;
+
+function editarMotorista(registro) {
+
+    motoristaEdicao = registro.id;
+
+    const mapa = telaVeiculos ? {
+        p_placa: "placa",
+        p_marca: "marca",
+        p_modelo: "modelo",
+        p_ano: "ano",
+        p_tipo: "tipo",
+        p_propriedade: "propriedade",
+        p_secretaria_id: "secretaria_id",
+        p_capacidade: "capacidade",
+        p_km_atual: "km_atual",
+        p_contrato: "contrato",
+        p_empresa: "empresa_responsavel",
+        p_valor_locacao: "valor_locacao_mensal"
+    } : {
+        p_nome: "nome",
+        p_matricula: "matricula",
+        p_secretaria_id: "secretaria_id",
+        p_categoria_cnh: "categoria_cnh",
+        p_validade_cnh: "validade_cnh",
+        p_vinculo: "vinculo",
+        p_telefone: "telefone",
+        p_empresa: "empresa_responsavel",
+        p_numero_cnh: "numero_cnh"
+    };
+
+    for (const [campo, coluna] of Object.entries(mapa)) {
+        const input = form.elements.namedItem(campo);
+        if (input) input.value = registro[coluna] ?? "";
+    }
+
+    form.querySelector('button[type="submit"]').textContent =
+        "Salvar alteracoes";
+
+    cancelarEdicao.hidden = false;
+
+    form.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+
+    mensagem(telaVeiculos
+        ? "Editando veiculo: " + registro.placa
+        : "Editando motorista: " + registro.nome);
+}
+
+function confirmarInativacao(nome) {
+
+    return new Promise(resolve => {
+
+        const dialog = document.createElement("dialog");
+        dialog.className = "dvti-dialog-motorista";
+
+        const titulo = document.createElement("h3");
+        titulo.textContent = "Confirmar inativacao";
+
+        const texto = document.createElement("p");
+        texto.textContent =
+            "Deseja inativar " +
+            (telaVeiculos ? "o veiculo " : "o motorista ") + nome +
+            "? O historico sera preservado.";
+
+        const cancelar = document.createElement("button");
+        cancelar.type = "button";
+        cancelar.textContent = "Cancelar";
+        cancelar.className = "dvti-btn-cancelar";
+        cancelar.onclick = () => dialog.close("cancelar");
+
+        const confirmar = document.createElement("button");
+        confirmar.type = "button";
+        confirmar.textContent = "Confirmar inativacao";
+        confirmar.className = "dvti-btn-inativar";
+        confirmar.onclick = () => dialog.close("confirmar");
+
+        dialog.append(titulo, texto, cancelar, confirmar);
+        document.body.appendChild(dialog);
+
+        dialog.addEventListener("close", () => {
+            const confirmado = dialog.returnValue === "confirmar";
+            dialog.remove();
+            resolve(confirmado);
+        }, {once:true});
+
+        dialog.showModal();
+    });
+}
+
+function criarAcoesMotorista(registro) {
+
+    const td = document.createElement("td");
+    td.className = "dvti-acoes-motorista";
+
+    const editar = document.createElement("button");
+    editar.type = "button";
+    editar.className = "dvti-btn-editar";
+    editar.textContent = "Editar";
+    editar.onclick = () => editarMotorista(registro);
+
+    td.appendChild(editar);
+
+    if (perfilCadastro === "administrador") {
+
+        const inativar = document.createElement("button");
+        inativar.type = "button";
+        inativar.className = "dvti-btn-inativar";
+
+        inativar.textContent = registro.ativo
+            ? "Inativar" : "Inativo";
+
+        inativar.disabled = !registro.ativo;
+
+        inativar.onclick = async () => {
+
+            if (!await confirmarInativacao(telaVeiculos ? registro.placa : registro.nome)) return;
+
+            inativar.disabled = true;
+
+            try {
+
+                const usuario = await DVTIAuth.exigirAcesso([
+                    "administrador"
+                ]);
+
+                if (!usuario) return;
+
+                const {error} = await cliente.rpc(
+                    telaVeiculos ? "inativar_veiculo" : "inativar_motorista",
+                    {p_id: registro.id}
+                );
+
+                if (error) throw error;
+
+                if (motoristaEdicao === registro.id) {
+                    encerrarEdicao();
+                }
+
+                mensagem(telaVeiculos
+                    ? "Veiculo inativado com sucesso."
+                    : "Motorista inativado com sucesso.", "sucesso");
+                await listar();
+
+            } catch (erro) {
+                mensagem(erro.message || "Inativacao nao realizada.", "erro");
+            } finally {
+                inativar.disabled = false;
+            }
+        };
+
+        td.appendChild(inativar);
+    }
+
+    return td;
+}
+
+
 async function listar(){
     const colunas = [...document.querySelectorAll("th[data-col]")]
         .map(th => th.dataset.col);
 
-    const {data,error} = await cliente
+    const camposConsulta = telaMotoristas
+        ? [...new Set([...colunas,
+            "id","telefone","empresa_responsavel","numero_cnh"])]
+        : telaVeiculos
+        ? [...new Set([...colunas,
+            "id","marca","ano","propriedade","capacidade",
+            "contrato","empresa_responsavel","valor_locacao_mensal"])]
+        : colunas;
+
+    const filtroFrota = new URLSearchParams(location.search).get("frota");
+
+    let consulta = cliente
         .from(pagina.dataset.tabela)
-        .select(colunas.join(","))
-        .order(colunas[0]);
+        .select(camposConsulta.join(","));
+
+    if (pagina.dataset.tabela === "veiculos") {
+        if (filtroFrota === "ativos") {
+            consulta = consulta.eq("ativo", true);
+        }
+        if (filtroFrota === "disponiveis") {
+            consulta = consulta.eq("ativo", true)
+                               .eq("status", "disponivel");
+        }
+    }
+
+    const {data,error} = await consulta.order(colunas[0]);
 
     if(error) throw error;
 
@@ -49,6 +261,10 @@ async function listar(){
             tr.appendChild(td);
         }
 
+        if (telaEditavel) {
+            tr.appendChild(criarAcoesMotorista(registro));
+        }
+
         el("registros").appendChild(tr);
     }
 
@@ -60,6 +276,7 @@ async function inicializar(){
     try{
         const usuario = await DVTIAuth.exigirAcesso(perfis);
         if(!usuario) return;
+        perfilCadastro = usuario.perfil;
 
         el("usuario-nome").textContent = usuario.nome;
 
@@ -127,14 +344,27 @@ form.addEventListener("submit",async evento=>{
                 campo.type==="number" ? Number(valor) : valor;
         }
 
+        const editando = telaEditavel && motoristaEdicao !== null;
+
+        if (editando) {
+            parametros.p_id = motoristaEdicao;
+        }
+
         const {error}=await cliente.rpc(
-            pagina.dataset.rpc,parametros
+            editando ? (telaVeiculos ? "atualizar_veiculo" : "atualizar_motorista")
+            : pagina.dataset.rpc,
+            parametros
         );
 
         if(error) throw error;
 
         form.reset();
-        mensagem("Cadastro realizado com sucesso.","sucesso");
+        if (telaEditavel) encerrarEdicao();
+        mensagem(editando
+            ? (telaVeiculos
+                ? "Veiculo atualizado com sucesso."
+                : "Motorista atualizado com sucesso.")
+            : "Cadastro realizado com sucesso.", "sucesso");
 
         try{
             await listar();

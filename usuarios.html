@@ -469,6 +469,70 @@ th {
 }
 </style>
 
+
+<style id="dvti-estilo-voltar">
+a.dvti-voltar-painel {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #e2e8f0;
+    color: #153953;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 10px 14px;
+    border-radius: 6px;
+    text-decoration: none;
+    margin-right: 8px;
+}
+a.dvti-voltar-painel:hover {
+    background: #d0dce9;
+}
+</style>
+
+<style id="dvti-acoes-usuarios">
+.dvti-alterar, .dvti-inativar {
+    border: 0;
+    border-radius: 6px;
+    padding: 8px 12px;
+    margin: 3px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 12px;
+}
+.dvti-alterar {
+    background: #e3effb;
+    color: #163b60;
+}
+.dvti-inativar {
+    background: #fbe4e4;
+    color: #a92323;
+}
+#editar-usuario {
+    width: min(460px, 90vw);
+    max-height: 90vh;
+    border: 1px solid #dce3eb;
+    border-radius: 12px;
+    padding: 24px;
+    color: #163b60;
+}
+#editar-usuario::backdrop {
+    background: rgba(15, 35, 55, .55);
+}
+#editar-usuario label {
+    display: block;
+    margin: 12px 0;
+}
+#editar-usuario input,
+#editar-usuario select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px;
+}
+#ed-mensagem {
+    color: #b42318;
+}
+</style>
+<link rel="stylesheet" href="css/dvti-menu-fixo.css?v=2">
 </head>
 <body>
 <div id="conteudo" hidden>
@@ -496,7 +560,7 @@ th {
             </div>
 
             <button class="menu-item"
-                    id="menu-dashboard" onclick="window.location.href='gestao.html'" >
+                    id="menu-dashboard"  onclick="window.location.href='gestao.html'">
                 ▦ Dashboard
             </button>
 
@@ -505,13 +569,11 @@ th {
             </div>
 
            
-<button class="menu-item"
-        onclick="window.location.href='gestao-solicitacoes.html'">
+<button class="menu-item" onclick="window.location.href='gestao-solicitacoes.html'">
     ▤ Solicitações
 </button>
 
-<button class="menu-item"
-        onclick="window.location.href='gestao-solicitacoes.html'">
+<button class="menu-item" onclick="window.location.href='gestao-solicitacoes.html?abrir=1&status=programada'">
     ▣ Programação
 </button>
 
@@ -524,11 +586,11 @@ th {
                 GESTÃO DE FROTA
             </div>
 
-            <button class="menu-item" disabled>
+            <button class="menu-item" onclick="window.location.href='veiculos.html'">
                 ◇ Veículos
             </button>
 
-            <button class="menu-item" disabled>
+            <button class="menu-item" onclick="window.location.href='motoristas.html'">
                 ◉ Motoristas
             </button>
 
@@ -553,7 +615,7 @@ th {
             </button>
 
             <button class="menu-item ativo" aria-current="page"
-                    data-admin onclick="window.location.href='usuarios.html'" >
+                    data-admin  onclick="window.location.href='usuarios.html'">
                 ◉ Usuários e pontos focais
             </button>
 
@@ -608,7 +670,8 @@ th {
 
                     </div>
 
-                    <button class="btn-sair"
+                    <a href="gestao.html" class="dvti-voltar-painel">← Voltar ao painel</a>
+<button class="btn-sair"
                             id="sair">
                         Sair
                     </button>
@@ -679,7 +742,7 @@ th {
                         <th>E-mail</th>
                         <th>Perfil</th>
                         <th>Secretaria</th>
-                        <th>Situação</th>
+                        <th>Situação</th><th>Ações</th>
                     </tr>
                 </thead>
                 <tbody id="lista"></tbody>
@@ -738,7 +801,7 @@ async function carregar() {
 
     const [resUsuarios, resSecretarias] = await Promise.all([
         cliente.from("usuarios")
-            .select("id,nome,email,perfil,ativo,secretaria_id")
+            .select("id,nome,email,perfil,ativo,secretaria_id,matricula,telefone")
             .order("nome"),
 
         cliente.from("secretarias")
@@ -789,6 +852,7 @@ async function carregar() {
             linha.appendChild(td);
         });
 
+        linha.appendChild(criarAcoesUsuario(u));
         $("lista").appendChild(linha);
     });
 
@@ -798,6 +862,154 @@ async function carregar() {
     carregado = true;
     atualizarCampos();
 }
+
+
+// DVTI_USUARIOS_ACOES
+
+let operacaoUsuario = false;
+
+function criarAcoesUsuario(u) {
+    const td = document.createElement("td");
+
+    const alterar = document.createElement("button");
+    alterar.type = "button";
+    alterar.textContent = "Alterar";
+    alterar.className = "dvti-alterar";
+    alterar.onclick = () => editarUsuario(u);
+
+    td.appendChild(alterar);
+
+    if (u.ativo && u.perfil !== "administrador") {
+        const excluir = document.createElement("button");
+        excluir.type = "button";
+        excluir.textContent = "Inativar";
+        excluir.className = "dvti-inativar";
+
+        excluir.onclick = async () => {
+            if (operacaoUsuario) return;
+
+            if (!confirm("Inativar o usuário " + u.nome + "?"))
+                return;
+
+            operacaoUsuario = true;
+            excluir.disabled = true;
+
+            try {
+                const admin = await DVTIAuth.exigirAcesso(
+                    ["administrador"]
+                );
+
+                if (!admin) return;
+
+                const {error} = await window.supabaseClient.rpc(
+                    "inativar_usuario",
+                    {p_id: u.id}
+                );
+
+                if (error) throw error;
+
+                await carregar();
+                mensagem("Usuário inativado com sucesso.");
+
+            } catch (erro) {
+                mensagem(erro.message, true);
+            } finally {
+                operacaoUsuario = false;
+                excluir.disabled = false;
+            }
+        };
+
+        td.appendChild(excluir);
+    }
+
+    return td;
+}
+
+function editarUsuario(u) {
+    if (operacaoUsuario) return;
+
+    const modal = document.getElementById("editar-usuario");
+
+    $("ed-nome").value = u.nome || "";
+    $("ed-matricula").value = u.matricula || "";
+    $("ed-telefone").value = u.telefone || "";
+
+    const select = $("ed-secretaria");
+
+    select.replaceChildren(new Option("Selecione", ""));
+
+    secretarias
+        .filter(s => s.ativo || s.id === u.secretaria_id)
+        .forEach(s => select.add(new Option(s.nome, s.id)));
+
+    select.value = u.secretaria_id || "";
+
+    select.disabled =
+        !u.ativo ||
+        u.perfil === "administrador" ||
+        u.perfil === "motorista";
+
+    $("ed-mensagem").textContent = "";
+
+    $("ed-form").onsubmit = async evento => {
+        evento.preventDefault();
+
+        if (operacaoUsuario) return;
+
+        operacaoUsuario = true;
+        $("ed-salvar").disabled = true;
+        $("ed-cancelar").disabled = true;
+
+        try {
+
+            const admin = await DVTIAuth.exigirAcesso(
+                ["administrador"]
+            );
+
+            if (!admin) return;
+
+            const {error} = await window.supabaseClient.rpc(
+                "atualizar_usuario",
+                {
+                    p_id: u.id,
+                    p_nome: $("ed-nome").value.trim(),
+                    p_secretaria_id: select.value || null,
+                    p_matricula:
+                        $("ed-matricula").value.trim() || null,
+                    p_telefone:
+                        $("ed-telefone").value.trim() || null
+                }
+            );
+
+            if (error) throw error;
+
+            modal.close();
+
+            try {
+                await carregar();
+                mensagem("Usuário alterado com sucesso!");
+            } catch (erro) {
+                mensagem("Alteração salva. Recarregue a página.", true);
+            }
+
+        } catch (erro) {
+            $("ed-mensagem").textContent = erro.message;
+        } finally {
+            operacaoUsuario = false;
+            $("ed-salvar").disabled = false;
+            $("ed-cancelar").disabled = false;
+        }
+    };
+
+    $("ed-cancelar").onclick = () => modal.close();
+
+    modal.oncancel = evento => {
+        if (operacaoUsuario) evento.preventDefault();
+    };
+
+    modal.showModal();
+}
+
 
 function uuidValido(valor) {
     return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
@@ -919,5 +1131,35 @@ document.addEventListener("click", evento => {
 
 iniciar();
 </script>
+
+<dialog id="editar-usuario">
+    <h2>Alterar usuário</h2>
+
+    <form id="ed-form">
+        <label>Nome completo
+            <input id="ed-nome" required>
+        </label>
+
+        <label>Secretaria
+            <select id="ed-secretaria"></select>
+        </label>
+
+        <label>Matrícula
+            <input id="ed-matricula">
+        </label>
+
+        <label>Telefone
+            <input id="ed-telefone" type="tel">
+        </label>
+
+        <p id="ed-mensagem" role="status"></p>
+
+        <button id="ed-salvar" type="submit"
+            class="dvti-alterar">Salvar alterações</button>
+
+        <button id="ed-cancelar" type="button"
+            class="dvti-inativar">Cancelar</button>
+    </form>
+</dialog>
 </body>
 </html>

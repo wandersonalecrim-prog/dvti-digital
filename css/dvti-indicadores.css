@@ -1,0 +1,35 @@
+
+/* DVTI Digital 2.0 - Padrao geral de indicadores */
+
+.indicadores .indicador,
+.indicadores .card {
+    text-align: center !important;
+    align-items: center !important;
+}
+
+.indicadores .indicador {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+}
+
+.indicadores .indicador span,
+.indicadores .indicador strong,
+.indicadores .card strong,
+.indicadores .card-valor,
+.indicadores .card-numero,
+.indicadores .card-titulo,
+.indicadores .card-quantidade,
+.indicadores [id^="total-"] {
+    display: block !important;
+    width: 100% !important;
+    text-align: center !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+.indicadores .card-icone {
+    margin-left: auto !important;
+    margin-right: auto !important;
+    text-align: center !important;
+}

@@ -422,6 +422,26 @@ a.dvti-atalho:focus-visible {
     outline-offset: 2px;
 }
 </style>
+
+<style id="dvti-linhas-interativas">
+a.dvti-linha-atalho {
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background .15s;
+}
+a.dvti-linha-atalho:hover {
+    background: #e2edf7;
+    border-radius: 6px;
+}
+.dvti-linha-atalho strong::after {
+    content: " ›";
+    color: #2875ad;
+    margin-left: 8px;
+}
+</style>
+<link rel="stylesheet" href="css/dvti-indicadores.css?v=1">
+<link rel="stylesheet" href="css/dvti-menu-fixo.css?v=2">
 </head>
 
 
@@ -457,7 +477,7 @@ a.dvti-atalho:focus-visible {
             </div>
 
             <button class="menu-item ativo"
-                    id="menu-dashboard">
+                    id="menu-dashboard" onclick="window.location.href='gestao.html'">
                 ▦ Dashboard
             </button>
 
@@ -466,13 +486,11 @@ a.dvti-atalho:focus-visible {
             </div>
 
            
-<button class="menu-item"
-        onclick="window.location.href='gestao-solicitacoes.html'">
+<button class="menu-item" onclick="window.location.href='gestao-solicitacoes.html'">
     ▤ Solicitações
 </button>
 
-<button class="menu-item"
-        onclick="window.location.href='gestao-solicitacoes.html'">
+<button class="menu-item" onclick="window.location.href='gestao-solicitacoes.html?abrir=1&status=programada'">
     ▣ Programação
 </button>
 
@@ -485,11 +503,11 @@ a.dvti-atalho:focus-visible {
                 GESTÃO DE FROTA
             </div>
 
-            <button class="menu-item" onclick="location.href='veiculos.html'">
+            <button class="menu-item" onclick="window.location.href='veiculos.html'">
                 ◇ Veículos
             </button>
 
-            <button class="menu-item" onclick="location.href='motoristas.html'">
+            <button class="menu-item" onclick="window.location.href='motoristas.html'">
                 ◉ Motoristas
             </button>
 
@@ -514,7 +532,7 @@ a.dvti-atalho:focus-visible {
             </button>
 
             <button class="menu-item"
-                    data-admin onclick="window.location.href='usuarios.html'" >
+                    data-admin  onclick="window.location.href='usuarios.html'">
                 ◉ Usuários e pontos focais
             </button>
 
@@ -651,7 +669,7 @@ a.dvti-atalho:focus-visible {
 
                     </a>
 
-                    <article class="card">
+                    <a class="card dvti-atalho" href="veiculos.html?frota=disponiveis">
 
                         <div class="card-icone">🚗</div>
 
@@ -668,9 +686,9 @@ a.dvti-atalho:focus-visible {
                             Veículos ativos e disponíveis
                         </div>
 
-                    </article>
+                    </a>
 
-                    <article class="card">
+                    <a class="card dvti-atalho" href="motoristas.html">
 
                         <div class="card-icone">👥</div>
 
@@ -687,7 +705,7 @@ a.dvti-atalho:focus-visible {
                             Total de registros acessíveis
                         </div>
 
-                    </article>
+                    </a>
 
                 </div>
 
@@ -697,35 +715,29 @@ a.dvti-atalho:focus-visible {
 
                         <h3>Controle de solicitações</h3>
 
-                        <div class="linha-info">
-
-                            <span>Aguardando análise</span>
+                        <a class="linha-info dvti-linha-atalho" href="gestao-solicitacoes.html?abrir=1&status=aguardando_analise"><span>Aguardando análise</span>
 
                             <strong id="resumo-pendentes">
                                 —
                             </strong>
 
-                        </div>
+                        </a>
 
-                        <div class="linha-info">
-
-                            <span>Programadas</span>
+                        <a class="linha-info dvti-linha-atalho" href="gestao-solicitacoes.html?abrir=1&status=programada"><span>Programadas</span>
 
                             <strong id="resumo-programadas">
                                 —
                             </strong>
 
-                        </div>
+                        </a>
 
-                        <div class="linha-info">
-
-                            <span>Concluídas</span>
+                        <a class="linha-info dvti-linha-atalho" href="gestao-solicitacoes.html?abrir=1&status=concluida"><span>Concluídas</span>
 
                             <strong id="resumo-concluidas">
                                 —
                             </strong>
 
-                        </div>
+                        </a>
 
                         <div class="linha-info">
 
@@ -745,35 +757,29 @@ a.dvti-atalho:focus-visible {
 
                         <h3>Controle da frota</h3>
 
-                        <div class="linha-info">
-
-                            <span>Veículos cadastrados</span>
+                        <a class="linha-info dvti-linha-atalho" href="veiculos.html"><span>Veículos cadastrados</span>
 
                             <strong id="resumo-frota">
                                 —
                             </strong>
 
-                        </div>
+                        </a>
 
-                        <div class="linha-info">
-
-                            <span>Veículos ativos</span>
+                        <a class="linha-info dvti-linha-atalho" href="veiculos.html?frota=ativos"><span>Veículos ativos</span>
 
                             <strong id="resumo-ativos">
                                 —
                             </strong>
 
-                        </div>
+                        </a>
 
-                        <div class="linha-info">
-
-                            <span>Veículos disponíveis</span>
+                        <a class="linha-info dvti-linha-atalho" href="veiculos.html?frota=disponiveis"><span>Veículos disponíveis</span>
 
                             <strong id="resumo-disponiveis">
                                 —
                             </strong>
 
-                        </div>
+                        </a>
 
                         <div class="linha-info">
 
@@ -1280,5 +1286,363 @@ a.dvti-atalho:focus-visible {
 
     </script>
 
+
+<style id="dvti-resumos-expansiveis">
+.dvti-resumo summary {
+    cursor: pointer;
+    list-style: none;
+}
+.dvti-resumo summary::-webkit-details-marker {
+    display: none;
+}
+.dvti-resumo summary:hover {
+    background: #e2edf7;
+    border-radius: 6px;
+}
+.dvti-resumo summary strong::after {
+    content: " ▼";
+    margin-left: 8px;
+    color: #2875ad;
+}
+.dvti-resumo[open] summary strong::after {
+    content: " ▲";
+}
+.dvti-relacao {
+    padding: 8px 12px;
+    background: #f1f5f9;
+    border-radius: 6px;
+    font-size: 13px;
+}
+.dvti-registro {
+    padding: 8px 0;
+    border-bottom: 1px solid #dbe3eb;
+}
+.dvti-registro:last-child {
+    border-bottom: 0;
+}
+</style>
+
+<script id="dvti-resumos-interativos">
+(function(){
+
+    function horario(valor){
+        return valor
+            ? new Date(valor).toLocaleString("pt-BR")
+            : "—";
+    }
+
+    function adicionar(painel, texto){
+        const item = document.createElement("div");
+        item.className = "dvti-registro";
+        item.textContent = texto;
+        painel.appendChild(item);
+    }
+
+    function configurar(id, carregar){
+
+        const indicador = document.getElementById(id);
+        if (!indicador) return;
+
+        const linha = indicador.closest(".linha-info");
+        if (!linha || linha.closest("details")) return;
+
+        const detalhes = document.createElement("details");
+        detalhes.className = "dvti-resumo";
+
+        const resumo = document.createElement("summary");
+        resumo.className = "linha-info";
+
+        const painel = document.createElement("div");
+        painel.className = "dvti-relacao";
+        painel.setAttribute("aria-live", "polite");
+
+        linha.replaceWith(detalhes);
+        resumo.append(...linha.childNodes);
+        detalhes.append(resumo, painel);
+
+        let carregando = false;
+
+        detalhes.addEventListener("toggle", async () => {
+
+            if (!detalhes.open || carregando) return;
+
+            carregando = true;
+            painel.textContent = "Carregando registros...";
+
+            try {
+                const usuario = await DVTIAuth.exigirAcesso([
+                    "administrador", "programador"
+                ]);
+
+                if (!usuario) return;
+
+                await carregar(window.supabaseClient, painel);
+
+            } catch (erro) {
+                painel.textContent =
+                    "Não foi possível carregar os registros.";
+                console.error(erro);
+            } finally {
+                carregando = false;
+            }
+        });
+    }
+
+    configurar("resumo-secretarias", async (cliente, painel) => {
+
+        const {data, error} = await cliente
+            .from("secretarias")
+            .select("nome")
+            .eq("ativo", true)
+            .order("nome");
+
+        if (error) throw error;
+
+        painel.replaceChildren();
+
+        if (!data.length) {
+            painel.textContent = "Nenhuma secretaria ativa.";
+        }
+
+        data.forEach(s => adicionar(painel, s.nome));
+    });
+
+    configurar("resumo-confirmadas", async (cliente, painel) => {
+
+        const {data, error} = await cliente
+            .from("programacoes")
+            .select("id,veiculo_id,motorista_id,inicio_previsto,fim_previsto")
+            .eq("status", "confirmado")
+            .order("inicio_previsto");
+
+        if (error) throw error;
+
+        painel.replaceChildren();
+
+        if (!data.length) {
+            painel.textContent = "Nenhuma programação confirmada.";
+            return;
+        }
+
+        const [veiculos, motoristas] = await Promise.all([
+            cliente.from("veiculos").select("id,placa,modelo"),
+            cliente.from("motoristas").select("id,nome")
+        ]);
+
+        if (veiculos.error) throw veiculos.error;
+        if (motoristas.error) throw motoristas.error;
+
+        const mapaV = new Map(veiculos.data.map(v => [
+            v.id, v.placa + " - " + v.modelo
+        ]));
+
+        const mapaM = new Map(motoristas.data.map(m => [
+            m.id, m.nome
+        ]));
+
+        data.forEach(p => adicionar(painel,
+            (mapaV.get(p.veiculo_id) || "Veículo não localizado") +
+            " | " +
+            (mapaM.get(p.motorista_id) || "Motorista não localizado") +
+            " | " + horario(p.inicio_previsto) +
+            " até " + horario(p.fim_previsto)
+        ));
+    });
+
+})();
+</script>
+
+<style id="dvti-gestao-compacta">
+
+.painel-duplo.dvti-grupos {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+}
+
+.dvti-grupos > section {
+    padding: 16px;
+}
+
+.dvti-grupos h3 {
+    font-size: 19px;
+    margin: 0 0 14px;
+    color: #153953;
+}
+
+.dvti-grupo-botoes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    gap: 10px;
+}
+
+.dvti-grupo-botoes > .card,
+.dvti-grupo-botoes > a,
+.dvti-grupo-botoes details > summary {
+    min-height: 72px;
+    padding: 10px !important;
+    margin: 0 !important;
+    border: 1px solid #dce3eb;
+    border-radius: 8px;
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 6px;
+    text-decoration: none;
+    color: #153953;
+    background: #eef4fa;
+    cursor: pointer;
+}
+
+.dvti-grupo-botoes strong,
+.dvti-grupo-botoes [id^="total-"] {
+    font-size: 23px;
+    text-align: center !important;
+}
+
+.dvti-grupo-botoes .card-icone,
+.dvti-grupo-botoes .card-info {
+    display: none;
+}
+
+.dvti-grupo-botoes > a:hover,
+.dvti-grupo-botoes summary:hover {
+    background: #dceaf8;
+}
+
+.dvti-grupo-botoes details[open] {
+    grid-column: 1 / -1;
+}
+
+.dvti-grupo-botoes .dvti-historico {
+    background: #153953 !important;
+    color: white !important;
+}
+
+@media(max-width: 600px) {
+    .dvti-grupo-botoes {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+</style>
+
+<script id="dvti-organizar-gestao">
+(function(){
+
+    const indicadores = document.querySelector(".indicadores");
+    const paineis = document.querySelector(".painel-duplo");
+
+    if (!indicadores || !paineis) return;
+
+    const controles = [...paineis.querySelectorAll("section")];
+
+    const solicitacoes = controles.find(p =>
+        p.querySelector("h3")?.textContent.trim() ===
+        "Controle de solicitações"
+    );
+
+    const frota = controles.find(p =>
+        p.querySelector("h3")?.textContent.trim() ===
+        "Controle da frota"
+    );
+
+    const total = [...indicadores.querySelectorAll(".card")]
+        .find(c => c.textContent.includes("Solicitações")
+                && !c.textContent.includes("pendentes"));
+
+    const motoristas = document
+        .getElementById("total-motoristas")?.closest(".card");
+
+    if (!solicitacoes || !frota || !total || !motoristas) return;
+
+    function organizar(painel, primeiro) {
+
+        const grade = document.createElement("div");
+        grade.className = "dvti-grupo-botoes";
+
+        const itens = [...painel.children].filter(e =>
+            e.matches(".linha-info, .dvti-resumo")
+        );
+
+        grade.append(primeiro, ...itens);
+        painel.append(grade);
+
+        return grade;
+    }
+
+    const gradeS = organizar(solicitacoes, total);
+    organizar(frota, motoristas);
+
+    const historico = document.createElement("a");
+    historico.className = "dvti-historico";
+    historico.href = "historico-corridas.html";
+    historico.textContent = "Histórico de corridas →";
+    gradeS.append(historico);
+
+    indicadores.hidden = true;
+    indicadores.style.display = "none";
+    paineis.classList.add("dvti-grupos");
+
+    document.querySelectorAll("h2,h3").forEach(t => {
+        if (t.textContent.trim() === "Indicadores operacionais") {
+            t.hidden = true;
+        }
+    });
+
+})();
+</script>
+
+<style id="dvti-cores-painel-compacto">
+
+.dvti-grupo-botoes > * {
+    --fundo-card: #e4f1fc;
+    --cor-card: #2875ad;
+}
+
+.dvti-grupo-botoes > :has(#resumo-pendentes) {
+    --fundo-card: #fff1df;
+    --cor-card: #c45d19;
+}
+
+.dvti-grupo-botoes > :has(#resumo-programadas),
+.dvti-grupo-botoes > :has(#total-motoristas) {
+    --fundo-card: #f1e8fa;
+    --cor-card: #8144a3;
+}
+
+.dvti-grupo-botoes > :has(#resumo-concluidas),
+.dvti-grupo-botoes > :has(#resumo-secretarias) {
+    --fundo-card: #dff5f5;
+    --cor-card: #087f8c;
+}
+
+.dvti-grupo-botoes > :has(#resumo-confirmadas),
+.dvti-grupo-botoes > :has(#resumo-ativos),
+.dvti-grupo-botoes > :has(#resumo-disponiveis) {
+    --fundo-card: #e2f5e9;
+    --cor-card: #16804a;
+}
+
+.dvti-grupo-botoes > a:not(.dvti-historico),
+.dvti-grupo-botoes > .card,
+.dvti-grupo-botoes details > summary {
+    background: var(--fundo-card) !important;
+    border-top: 4px solid var(--cor-card) !important;
+}
+
+.dvti-grupo-botoes strong,
+.dvti-grupo-botoes [id^="total-"] {
+    color: var(--cor-card) !important;
+}
+
+.dvti-grupo-botoes > a:hover,
+.dvti-grupo-botoes summary:hover {
+    filter: brightness(.97);
+}
+
+</style>
 </body>
 </html>

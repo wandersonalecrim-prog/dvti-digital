@@ -42,3 +42,26 @@
 - Menus e layout institucional validados.
 - Edicao e exclusao permanecem pendentes.
 - Proxima etapa: teste integrado de transporte.
+
+
+## 21/12/2026 - Encerramento da sessão - Etapa 64
+
+- Dashboard compacto e indicadores padronizados.
+- Atalhos de solicitações e filtros por situação.
+- Telefone obrigatório para motoristas.
+- Edição e inativação de veículos, motoristas e usuários.
+- Proteção da conta administrativa.
+- Histórico de corridas criado.
+- Menu lateral em padronização.
+- Consultas Supabase executadas até a 096.
+
+### Retomada em 22/12/2026
+
+- Conferir menu lateral em todas as telas.
+- Testar alteração e inativação dos cadastros.
+- Implementar gestão das secretarias.
+- Testar confirmação, início e finalização de corridas.
+- Validar KM inicial e final e Parte Diária.
+- Validar histórico de corridas.
+- Testar avaliação obrigatória do solicitante.
+- Revisar paginação e desempenho.

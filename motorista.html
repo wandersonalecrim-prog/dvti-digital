@@ -286,6 +286,7 @@ input[type="checkbox"] {
     <link rel="manifest" href="manifest.json">
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
     <script src="js/pwa.js" defer></script>
+<link rel="stylesheet" href="css/dvti-indicadores.css?v=1">
 </head>
 
 <body>
@@ -1536,5 +1537,61 @@ inicializar();
 
 </script>
 
+
+<style>
+.indicador[role="button"] {
+    cursor: pointer;
+    transition: transform .15s, box-shadow .15s;
+}
+.indicador[role="button"]:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 12px rgba(0,0,0,.12);
+}
+.indicador[role="button"]:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 3px;
+}
+</style>
+<script id="dvti-atalhos-indicadores">(function(){
+
+function habilitar(id, acao) {
+    const cartao = document.getElementById(id)?.closest(".indicador");
+    if (!cartao) return;
+
+    cartao.setAttribute("role", "button");
+    cartao.tabIndex = 0;
+    cartao.addEventListener("click", acao);
+    cartao.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            acao();
+        }
+    });
+}
+
+function abrirProgramacao() {
+    document.getElementById("lista-corridas")
+        ?.closest("section")
+        ?.scrollIntoView({behavior: "smooth"});
+}
+
+function abrirJornada() {
+    const painel = ["painel-abertura", "painel-fechamento"]
+        .map(id => document.getElementById(id))
+        .find(el => el && !el.hidden && el.getClientRects().length);
+
+    if (painel) {
+        painel.scrollIntoView({behavior: "smooth"});
+    } else {
+        abrirProgramacao();
+    }
+}
+
+habilitar("status-jornada", abrirJornada);
+habilitar("km-jornada", abrirJornada);
+habilitar("total-corridas", abrirProgramacao);
+habilitar("km-corridas", abrirProgramacao);
+
+})();</script>
 </body>
 </html>

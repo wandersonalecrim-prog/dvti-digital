@@ -449,6 +449,68 @@ a.dvti-atalho:focus-visible {
  color:var(--azul);background:#edf2f7
 }
 </style>
+
+<style id="dvti-estilo-voltar">
+a.dvti-voltar-painel {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #e2e8f0;
+    color: #153953;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 10px 14px;
+    border-radius: 6px;
+    text-decoration: none;
+    margin-right: 8px;
+}
+a.dvti-voltar-painel:hover {
+    background: #d0dce9;
+}
+</style>
+
+<style id="dvti-acoes-cadastro-motoristas">
+.dvti-acoes-motorista {
+    white-space: nowrap;
+}
+.dvti-btn-editar,
+.dvti-btn-inativar,
+.dvti-btn-cancelar {
+    border: 0;
+    border-radius: 6px;
+    padding: 8px 12px;
+    margin: 3px;
+    font-size: 12px;
+    cursor: pointer;
+}
+.dvti-btn-editar {
+    background: #163953;
+    color: white;
+}
+.dvti-btn-inativar {
+    background: #b91c1c;
+    color: white;
+}
+.dvti-btn-cancelar {
+    background: #e2e8f0;
+    color: #163953;
+}
+.dvti-btn-cancelar[hidden] {
+    display: none !important;
+}
+.dvti-dialog-motorista {
+    border: 0;
+    border-radius: 12px;
+    padding: 24px;
+    max-width: 420px;
+    width: 90%;
+    color: #163953;
+}
+.dvti-dialog-motorista::backdrop {
+    background: rgba(15,23,42,.45);
+}
+</style>
+<link rel="stylesheet" href="css/dvti-menu-fixo.css?v=2">
 </head>
 
 
@@ -484,7 +546,7 @@ a.dvti-atalho:focus-visible {
             </div>
 
             <button class="menu-item"
-                    id="menu-dashboard" onclick="location.href='gestao.html'">
+                    id="menu-dashboard" onclick="window.location.href='gestao.html'">
                 ▦ Dashboard
             </button>
 
@@ -493,13 +555,11 @@ a.dvti-atalho:focus-visible {
             </div>
 
            
-<button class="menu-item"
-        onclick="window.location.href='gestao-solicitacoes.html'">
+<button class="menu-item" onclick="window.location.href='gestao-solicitacoes.html'">
     ▤ Solicitações
 </button>
 
-<button class="menu-item"
-        onclick="window.location.href='gestao-solicitacoes.html'">
+<button class="menu-item" onclick="window.location.href='gestao-solicitacoes.html?abrir=1&status=programada'">
     ▣ Programação
 </button>
 
@@ -512,11 +572,11 @@ a.dvti-atalho:focus-visible {
                 GESTÃO DE FROTA
             </div>
 
-            <button class="menu-item" onclick="location.href='veiculos.html'">
+            <button class="menu-item" onclick="window.location.href='veiculos.html'">
                 ◇ Veículos
             </button>
 
-            <button class="menu-item ativo" onclick="location.href='motoristas.html'">
+            <button class="menu-item ativo" onclick="window.location.href='motoristas.html'">
                 ◉ Motoristas
             </button>
 
@@ -541,7 +601,7 @@ a.dvti-atalho:focus-visible {
             </button>
 
             <button class="menu-item"
-                    data-admin onclick="window.location.href='usuarios.html'" >
+                    data-admin  onclick="window.location.href='usuarios.html'">
                 ◉ Usuários e pontos focais
             </button>
 
@@ -598,7 +658,8 @@ a.dvti-atalho:focus-visible {
 
                     </div>
 
-                    <button class="btn-sair"
+                    <a href="gestao.html" class="dvti-voltar-painel">← Voltar ao painel</a>
+<button class="btn-sair"
                             id="btn-sair">
                         Sair
                     </button>
@@ -612,7 +673,14 @@ a.dvti-atalho:focus-visible {
  <article class="card cadastro-box">
   <h3>Cadastro de motoristas</h3>
   <form id="form-cadastro" hidden>
-   <div class="cadastro-grid"><label>Nome completo<input name="p_nome" type="text" required ></label><label>Matrícula<input name="p_matricula" type="text" ></label><label>Secretaria<select name="p_secretaria_id" required><option value="">Selecione</option></select></label><label>Categoria da CNH<select name="p_categoria_cnh" required><option value="">Selecione</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="AB">AB</option><option value="AC">AC</option><option value="AD">AD</option><option value="AE">AE</option></select></label><label>Validade da CNH<input name="p_validade_cnh" type="date" required ></label><label>Vínculo<select name="p_vinculo" required><option value="">Selecione</option><option value="efetivo">Efetivo</option><option value="comissionado">Comissionado</option><option value="contratado">Contratado</option><option value="terceirizado">Terceirizado</option><option value="cooperado">Cooperado</option><option value="outros">Outros</option></select></label><label>Telefone<input name="p_telefone" type="tel" ></label><label>Empresa responsável<input name="p_empresa" type="text" ></label><label>Número da CNH<input name="p_numero_cnh" type="text" ></label></div>
+   <div class="cadastro-grid"><label>Nome completo<input name="p_nome" type="text" required ></label><label>Matrícula<input name="p_matricula" type="text" ></label><label>Secretaria<select name="p_secretaria_id" required><option value="">Selecione</option></select></label><label>Categoria da CNH<select name="p_categoria_cnh" required><option value="">Selecione</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="AB">AB</option><option value="AC">AC</option><option value="AD">AD</option><option value="AE">AE</option></select></label><label>Validade da CNH<input name="p_validade_cnh" type="date" required ></label><label>Vínculo<select name="p_vinculo" required><option value="">Selecione</option><option value="efetivo">Efetivo</option><option value="comissionado">Comissionado</option><option value="contratado">Contratado</option><option value="terceirizado">Terceirizado</option><option value="cooperado">Cooperado</option><option value="outros">Outros</option></select></label><label>Telefone<input name="p_telefone"
+    type="tel"
+    required
+    inputmode="tel"
+    placeholder="(31) 99999-9999"
+    pattern="(?:\+55 ?)?(?:[0-9]{2}|\([0-9]{2}\)) ?[0-9]{4,5}-?[0-9]{4}"
+    maxlength="18"
+    title="Informe o telefone com DDD."></label><label>Empresa responsável<input name="p_empresa" type="text" ></label><label>Número da CNH<input name="p_numero_cnh" type="text" ></label></div>
    <button class="btn-atualizar" type="submit">Cadastrar</button>
   </form>
   <div id="status" class="status" role="status">Carregando...</div>
@@ -622,7 +690,7 @@ a.dvti-atalho:focus-visible {
   <p id="quantidade"></p>
   <div class="tabela-cadastro">
    <table>
-    <thead><tr><th data-col="nome">Nome</th><th data-col="matricula">Matrícula</th><th data-col="categoria_cnh">Categoria</th><th data-col="validade_cnh">Validade CNH</th><th data-col="vinculo">Vínculo</th><th data-col="secretaria_id">Secretaria</th><th data-col="ativo">Ativo</th></tr></thead>
+    <thead><tr><th data-col="nome">Nome</th><th data-col="matricula">Matrícula</th><th data-col="categoria_cnh">Categoria</th><th data-col="validade_cnh">Validade CNH</th><th data-col="vinculo">Vínculo</th><th data-col="secretaria_id">Secretaria</th><th data-col="telefone">Telefone</th><th data-col="ativo">Ativo</th><th>Ações</th></tr></thead>
     <tbody id="registros"></tbody>
    </table>
   </div>
@@ -633,5 +701,5 @@ a.dvti-atalho:focus-visible {
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/supabase-config.js"></script>
 <script src="js/auth.js?v=20261218-3"></script>
-<script src="js/cadastros-frota.js"></script>
+<script src="js/cadastros-frota.js?v=20261221-3"></script>
 </body></html>
