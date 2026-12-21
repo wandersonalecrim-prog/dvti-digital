@@ -408,7 +408,22 @@
     <link rel="manifest" href="manifest.json">
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
     <script src="js/pwa.js" defer></script>
+
+<style>
+a.dvti-atalho {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+}
+a.dvti-atalho:hover,
+a.dvti-atalho:focus-visible {
+    outline: 2px solid #2876b9;
+    outline-offset: 2px;
+}
+</style>
 </head>
+
 
 <body>
 
@@ -470,11 +485,11 @@
                 GESTÃO DE FROTA
             </div>
 
-            <button class="menu-item" disabled>
+            <button class="menu-item" onclick="location.href='veiculos.html'">
                 ◇ Veículos
             </button>
 
-            <button class="menu-item" disabled>
+            <button class="menu-item" onclick="location.href='motoristas.html'">
                 ◉ Motoristas
             </button>
 
@@ -499,7 +514,7 @@
             </button>
 
             <button class="menu-item"
-                    data-admin disabled>
+                    data-admin onclick="window.location.href='usuarios.html'" >
                 ◉ Usuários e pontos focais
             </button>
 
@@ -598,7 +613,7 @@
 
                 <div class="indicadores">
 
-                    <article class="card">
+                    <a class="card dvti-atalho" href="gestao-solicitacoes.html?abrir=1">
 
                         <div class="card-icone">📋</div>
 
@@ -615,9 +630,9 @@
                             Total de registros acessíveis
                         </div>
 
-                    </article>
+                    </a>
 
-                    <article class="card">
+                    <a class="card dvti-atalho" href="gestao-solicitacoes.html?abrir=1&amp;status=aguardando_analise">
 
                         <div class="card-icone">⏳</div>
 
@@ -634,7 +649,7 @@
                             Solicitações pendentes
                         </div>
 
-                    </article>
+                    </a>
 
                     <article class="card">
 

@@ -368,6 +368,24 @@ dialog::backdrop {
     <link rel="manifest" href="manifest.json">
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
     <script src="js/pwa.js" defer></script>
+
+<style id="dvti-situacao-destaque">
+[data-destaque-situacao] {
+    background: #e3f0fb;
+    border: 2px solid #2876b9;
+    border-radius: 9px;
+    padding: 10px;
+}
+[data-destaque-situacao] label {
+    color: #163b60;
+    font-weight: bold;
+}
+[data-destaque-situacao] select {
+    border: 1px solid #2876b9;
+    background: white;
+    font-weight: 600;
+}
+</style>
 </head>
 <body>
 
@@ -394,7 +412,7 @@ dialog::backdrop {
         <div class="acoes">
             <a href="gestao.html"
                class="botao secundario">
-                Painel principal
+                ← Voltar ao painel
             </a>
 
             <button id="btn-sair">
@@ -444,27 +462,7 @@ dialog::backdrop {
 
         <div class="filtros">
 
-            <div>
-                <label for="filtro-protocolo">
-                    Protocolo
-                </label>
-
-                <input id="filtro-protocolo"
-                       type="search"
-                       placeholder="Buscar">
-            </div>
-
-            <div>
-                <label for="filtro-secretaria">
-                    Secretaria
-                </label>
-
-                <select id="filtro-secretaria">
-                    <option value="">Todas</option>
-                </select>
-            </div>
-
-            <div>
+            <div data-destaque-situacao="true">
                 <label for="filtro-status">
                     Situação
                 </label>
@@ -497,6 +495,27 @@ dialog::backdrop {
                     </option>
                 </select>
             </div>
+<div>
+                <label for="filtro-protocolo">
+                    Protocolo
+                </label>
+
+                <input id="filtro-protocolo"
+                       type="search"
+                       placeholder="Buscar">
+            </div>
+
+            <div>
+                <label for="filtro-secretaria">
+                    Secretaria
+                </label>
+
+                <select id="filtro-secretaria">
+                    <option value="">Todas</option>
+                </select>
+            </div>
+
+
 
             <div>
                 <label for="filtro-tipo">
@@ -1646,6 +1665,21 @@ function atualizarFaixa() {
 if (total > 0) {
     faixa.className = "mensagem sucesso";
     faixa.replaceChildren(botao);
+
+    // DVTI - ABERTURA AUTOMATICA POR SITUACAO
+    queueMicrotask(() => {
+        const situacao = document.getElementById("filtro-status").value;
+
+        if (
+            situacao &&
+            !["todos", "todas", "all"].includes(situacao) &&
+            botao.isConnected &&
+            botao.getAttribute("aria-expanded") === "false"
+        ) {
+            botao.click();
+        }
+    });
+
     atualizarFaixa();
 
     botao.onclick = function () {
@@ -1746,10 +1780,7 @@ async function deferir(s) {
         !dadosValidos
     ) return;
 
-    const confirmado = window.confirm(
-        "Deferir a solicitação nº " +
-        s.protocolo + "?"
-    );
+    const confirmado = await dvtiConfirmarDeferimento(s.protocolo);
 
     if (!confirmado) return;
 
@@ -2387,7 +2418,29 @@ async function inicializar() {
 
         $("sistema").hidden = false;
 
+
+        // MEL-014 - ATALHOS DO DASHBOARD
+        const parametros = new URLSearchParams(
+            window.location.search
+        );
+
+        if (parametros.get("status") === "aguardando_analise") {
+            document.getElementById("filtro-status").value =
+                "aguardando_analise";
+        }
+
         await carregarDados();
+
+        if (parametros.get("abrir") === "1") {
+            const faixa = document.querySelector(
+                '.mensagem.sucesso [aria-expanded="false"]'
+            );
+
+            if (faixa) {
+                faixa.click();
+            }
+        }
+
 
     } catch (erro) {
 
@@ -2407,5 +2460,256 @@ inicializar();
 
 </script>
 
+
+<style id="dvti-listagem-compacta">
+/* DVTI - Setas de expansao */
+.dvti-compacto > summary {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    list-style: none;
+}
+.dvti-compacto > summary::-webkit-details-marker {
+    display: none;
+}
+.dvti-compacto > summary::marker {
+    content: "";
+}
+.dvti-compacto .dvti-resumo-linha {
+    flex: 1;
+    width: auto;
+}
+.dvti-compacto > summary::after {
+    content: "▼";
+    color: #163b60;
+    font-size: 17px;
+}
+.dvti-compacto[open] > summary::after {
+    content: "▲";
+}
+
+.dvti-compacto {
+    margin-bottom: 8px;
+    background: white;
+    border: 1px solid #dce3eb;
+    border-radius: 8px;
+}
+.dvti-compacto summary {
+    padding: 10px 14px;
+    min-height: 58px;
+    cursor: pointer;
+    color: #163b60;
+}
+.dvti-resumo-linha {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    width: 95%;
+    font-size: 13px;
+}
+.dvti-resumo-linha span {
+    color: #52657a;
+}
+.dvti-resumo-status {
+    background: #e3f0fb;
+    padding: 5px 10px;
+    border-radius: 12px;
+    color: #163b60 !important;
+    font-weight: bold;
+}
+.dvti-compacto[open] summary {
+    background: #edf2f7;
+}
+</style>
+
+<script>
+(function(){
+    "use strict";
+
+    const abertas = new Set();
+    const protocolo = /^Protocolo\s+n/i;
+
+    function compactar(){
+        const titulos = document.querySelectorAll(
+            ".protocolo"
+        );
+
+        titulos.forEach(titulo => {
+            const nome = titulo.textContent.trim();
+
+            if(!protocolo.test(nome)) return;
+            if(titulo.closest(".dvti-compacto")) return;
+
+            let card = titulo.parentElement;
+
+            while(card && card !== document.body){
+                const t = card.textContent;
+
+                if(
+                    t.includes("Secretaria") &&
+                    t.includes("Solicitante") &&
+                    t.includes("Embarque") &&
+                    t.includes("Destino")
+                ) break;
+
+                card = card.parentElement;
+            }
+
+            if(!card || card === document.body) return;
+
+            const outros = [...card.querySelectorAll(
+                ".protocolo"
+            )].filter(e => protocolo.test(e.textContent.trim()));
+
+            if(outros.length !== 1) return;
+
+            function valor(rotulo){
+                const campo = [...card.querySelectorAll(
+                    "span,small,label,div,p"
+                )].find(e => e.textContent.trim() === rotulo);
+
+                return campo?.nextElementSibling
+                    ?.textContent.trim() || "";
+            }
+
+            const status = [...card.querySelectorAll(
+                "span,small,strong,div"
+            )].map(e => e.textContent.trim()).find(t =>
+                /^(Aguardando análise|Deferida|Indeferida|Programada|Concluída|Cancelada)$/i.test(t)
+            ) || "";
+
+            const detalhes = document.createElement("details");
+            detalhes.className = "dvti-compacto";
+            detalhes.open = abertas.has(nome);
+
+            const resumo = document.createElement("summary");
+            const linha = document.createElement("span");
+            linha.className = "dvti-resumo-linha";
+
+            const identificacao = document.createElement("strong");
+            identificacao.textContent = nome;
+            linha.appendChild(identificacao);
+
+            ["Secretaria","Tipo de veículo","Embarque"].forEach(rotulo => {
+                const dado = valor(rotulo);
+                if(!dado) return;
+                const info = document.createElement("span");
+                info.textContent = dado;
+                linha.appendChild(info);
+            });
+
+            if(status){
+                const situacao = document.createElement("span");
+                situacao.className = "dvti-resumo-status";
+                situacao.textContent = status;
+                linha.appendChild(situacao);
+            }
+
+            resumo.appendChild(linha);
+            detalhes.appendChild(resumo);
+
+            card.before(detalhes);
+            detalhes.appendChild(card);
+
+            detalhes.addEventListener("toggle", () => {
+                if(detalhes.open) abertas.add(nome);
+                else abertas.delete(nome);
+            });
+        });
+    }
+
+    const observador = new MutationObserver(compactar);
+    observador.observe(document.body,{
+        childList:true,
+        subtree:true
+    });
+
+    compactar();
+})();
+</script>
+
+<style>
+#dvti-confirmar-deferimento {
+    margin: auto;
+    width: min(440px, calc(100% - 32px));
+    padding: 26px;
+    border: 0;
+    border-radius: 14px;
+    box-shadow: 0 12px 40px #0003;
+    color: #263547;
+    background: white;
+}
+#dvti-confirmar-deferimento::backdrop {
+    background: #102c4966;
+}
+#dvti-confirmar-deferimento h3 {
+    color: #163b60;
+    margin-bottom: 16px;
+}
+#dvti-confirmar-deferimento p {
+    line-height: 1.6;
+    margin-bottom: 12px;
+}
+.dvti-confirmacao-acoes {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 24px;
+}
+.dvti-confirmacao-acoes button {
+    padding: 12px 16px;
+    border: 0;
+    border-radius: 7px;
+    cursor: pointer;
+}
+</style>
+
+<dialog id="dvti-confirmar-deferimento"
+        aria-labelledby="dvti-titulo-confirmacao">
+    <h3 id="dvti-titulo-confirmacao">
+        Confirmar deferimento
+    </h3>
+    <p id="dvti-texto-confirmacao"></p>
+    <p>Após a confirmação, a solicitação ficará disponível
+       para programação.</p>
+
+    <form method="dialog" class="dvti-confirmacao-acoes">
+        <button value="cancelar"
+                style="background:#e2e8f0;color:#163b60"
+                autofocus>
+            Cancelar
+        </button>
+        <button value="confirmar"
+                style="background:#163b60;color:white">
+            Confirmar deferimento
+        </button>
+    </form>
+</dialog>
+
+<script>
+function dvtiConfirmarDeferimento(protocolo) {
+    return new Promise(resolve => {
+        const janela = document.getElementById(
+            "dvti-confirmar-deferimento"
+        );
+
+        document.getElementById(
+            "dvti-texto-confirmacao"
+        ).textContent =
+            "Deseja deferir a solicitação de transporte nº "
+            + protocolo + "?";
+
+        janela.returnValue = "";
+
+        janela.addEventListener("close", () => {
+            resolve(janela.returnValue === "confirmar");
+        }, {once:true});
+
+        janela.showModal();
+    });
+}
+</script>
 </body>
 </html>

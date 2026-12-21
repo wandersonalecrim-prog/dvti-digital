@@ -1,0 +1,637 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#163b60">
+
+    <title>DVTI Digital 2.0 | Motoristas</title>
+
+    <style>
+
+        :root {
+            --azul: #163b60;
+            --azul-escuro: #102c49;
+            --azul-claro: #2876b9;
+            --fundo: #edf2f7;
+            --texto: #263547;
+            --cinza: #64748b;
+            --branco: #ffffff;
+            --verde: #16834b;
+            --borda: #dce3eb;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--fundo);
+            color: var(--texto);
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        button {
+            font-family: inherit;
+            cursor: pointer;
+        }
+
+        .sidebar {
+            width: 245px;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            background: var(--azul-escuro);
+            color: white;
+            overflow-y: auto;
+            z-index: 100;
+        }
+
+        .marca {
+            padding: 28px 20px;
+            border-bottom: 1px solid #ffffff20;
+        }
+
+        .marca h1 {
+            font-size: 22px;
+            margin-bottom: 7px;
+        }
+
+        .marca p {
+            color: #b8cce0;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .menu-titulo {
+            color: #8eabc6;
+            font-size: 10px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            padding: 22px 20px 10px;
+        }
+
+        .menu-item {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 20px;
+            background: transparent;
+            border: 0;
+            color: #e2e8f0;
+            text-align: left;
+            font-size: 13px;
+        }
+
+        .menu-item.ativo {
+            background: var(--azul-claro);
+            border-left: 4px solid #79c2ff;
+        }
+
+        .menu-item:disabled {
+            opacity: 0.60;
+            cursor: default;
+        }
+
+        .principal {
+            margin-left: 245px;
+            min-height: 100vh;
+        }
+
+        .topo {
+            min-height: 75px;
+            background: white;
+            border-bottom: 1px solid var(--borda);
+            padding: 15px 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .topo h2 {
+            color: var(--azul);
+            font-size: 19px;
+        }
+
+        .topo p {
+            font-size: 12px;
+            color: var(--cinza);
+            margin-top: 5px;
+        }
+
+        .usuario {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: var(--azul);
+            color: white;
+            display: grid;
+            place-items: center;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .usuario-nome {
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .usuario-perfil {
+            font-size: 11px;
+            color: var(--cinza);
+            margin-top: 5px;
+        }
+
+        .btn-sair {
+            border: 1px solid var(--borda);
+            background: white;
+            color: #b42318;
+            padding: 9px 14px;
+            border-radius: 7px;
+        }
+
+        .btn-menu {
+            display: none;
+            background: var(--azul);
+            color: white;
+            border: 0;
+            border-radius: 6px;
+            padding: 10px;
+        }
+
+        .conteudo {
+            padding: 28px;
+        }
+
+        .boas-vindas {
+            background: linear-gradient(
+                120deg,
+                #163b60,
+                #2876b9
+            );
+            color: white;
+            border-radius: 14px;
+            padding: 28px;
+            margin-bottom: 24px;
+        }
+
+        .boas-vindas h2 {
+            font-size: 25px;
+            margin-bottom: 10px;
+        }
+
+        .boas-vindas p {
+            color: #e2e8f0;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .titulo-secao {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin: 24px 0 16px;
+            flex-wrap: wrap;
+        }
+
+        .titulo-secao h3 {
+            color: var(--azul);
+            font-size: 18px;
+        }
+
+        .btn-atualizar {
+            background: var(--azul);
+            border: none;
+            border-radius: 7px;
+            color: white;
+            padding: 10px 15px;
+            font-size: 12px;
+        }
+
+        .btn-atualizar:disabled {
+            opacity: 0.6;
+            cursor: wait;
+        }
+
+        .indicadores {
+            display: grid;
+            grid-template-columns:
+                repeat(4, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid var(--borda);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 3px 10px #00000006;
+        }
+
+        .card-icone {
+            font-size: 24px;
+            margin-bottom: 14px;
+        }
+
+        .card-label {
+            font-size: 12px;
+            color: var(--cinza);
+            margin-bottom: 10px;
+        }
+
+        .card-valor {
+            font-size: 32px;
+            font-weight: bold;
+            color: var(--azul);
+        }
+
+        .card-info {
+            margin-top: 9px;
+            font-size: 11px;
+            color: var(--cinza);
+            line-height: 1.5;
+        }
+
+        .painel-duplo {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            margin-top: 24px;
+        }
+
+        .painel h3 {
+            color: var(--azul);
+            font-size: 16px;
+            margin-bottom: 18px;
+        }
+
+        .linha-info {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #edf2f7;
+            padding: 14px 0;
+            font-size: 13px;
+            gap: 12px;
+        }
+
+        .linha-info:last-child {
+            border-bottom: none;
+        }
+
+        .linha-info strong {
+            color: var(--azul);
+            font-size: 17px;
+        }
+
+        .status {
+            padding: 13px 16px;
+            margin-top: 18px;
+            font-size: 12px;
+            border-radius: 8px;
+            line-height: 1.6;
+            background: #e8f4ff;
+            color: var(--azul);
+        }
+
+        .status.erro {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .status.sucesso {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .carregamento {
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            color: var(--azul);
+            font-size: 16px;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .rodape {
+            text-align: center;
+            margin-top: 35px;
+            padding: 20px;
+            color: var(--cinza);
+            font-size: 11px;
+            line-height: 1.7;
+        }
+
+        @media (max-width: 1100px) {
+
+            .indicadores {
+                grid-template-columns:
+                    repeat(2, minmax(0, 1fr));
+            }
+
+        }
+
+        @media (max-width: 760px) {
+
+            .sidebar {
+                transform: translateX(-100%);
+                transition: transform 0.25s;
+                width: 245px;
+            }
+
+            .sidebar.aberta {
+                transform: translateX(0);
+            }
+
+            .principal {
+                margin-left: 0;
+            }
+
+            .btn-menu {
+                display: inline-block;
+            }
+
+            .topo {
+                padding: 14px;
+            }
+
+            .conteudo {
+                padding: 14px;
+            }
+
+            .boas-vindas {
+                padding: 20px;
+            }
+
+            .boas-vindas h2 {
+                font-size: 21px;
+            }
+
+            .painel-duplo {
+                grid-template-columns: 1fr;
+            }
+
+            .card {
+                padding: 15px;
+            }
+
+            .card-valor {
+                font-size: 27px;
+            }
+
+        }
+
+    </style>
+
+<link rel="stylesheet" href="css/tema-institucional.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <script src="js/pwa.js" defer></script>
+
+<style>
+a.dvti-atalho {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+}
+a.dvti-atalho:hover,
+a.dvti-atalho:focus-visible {
+    outline: 2px solid #2876b9;
+    outline-offset: 2px;
+}
+</style>
+
+<style>
+[hidden]{display:none!important}
+.cadastro-grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+ gap:16px;margin:18px 0
+}
+.cadastro-grid label{
+ display:grid;gap:7px;font-size:13px;font-weight:bold
+}
+.cadastro-grid input,.cadastro-grid select{
+ width:100%;min-height:42px;padding:10px;
+ border:1px solid #dce3eb;border-radius:7px;background:white
+}
+.cadastro-box{margin-bottom:20px}
+.cadastro-box h3{color:var(--azul);margin-bottom:10px}
+.tabela-cadastro{overflow-x:auto}
+.tabela-cadastro table{width:100%;border-collapse:collapse}
+.tabela-cadastro th,.tabela-cadastro td{
+ padding:12px;text-align:left;border-bottom:1px solid #dce3eb;
+ font-size:13px;white-space:nowrap
+}
+.tabela-cadastro th{
+ color:var(--azul);background:#edf2f7
+}
+</style>
+</head>
+
+
+<body>
+
+    <div id="carregamento" class="carregamento">
+        Validando acesso ao DVTI Digital...
+    </div>
+
+    <div id="sistema" hidden>
+
+        <aside class="sidebar" id="sidebar">
+
+            <div class="marca">
+
+                <h1 style="display: flex; align-items: center; gap: 8px;">
+    <img src="icons/logo-frota.svg"
+         alt=""
+         style="width: 30px; height: 30px; object-fit: contain;">
+    DVTI DIGITAL
+</h1>
+
+                <p>
+                    VERSÃO 2.0
+                    <br>
+                    Gestão Municipal de Transportes
+                </p>
+
+            </div>
+
+            <div class="menu-titulo">
+                VISÃO GERAL
+            </div>
+
+            <button class="menu-item"
+                    id="menu-dashboard" onclick="location.href='gestao.html'">
+                ▦ Dashboard
+            </button>
+
+            <div class="menu-titulo">
+                OPERAÇÃO
+            </div>
+
+           
+<button class="menu-item"
+        onclick="window.location.href='gestao-solicitacoes.html'">
+    ▤ Solicitações
+</button>
+
+<button class="menu-item"
+        onclick="window.location.href='gestao-solicitacoes.html'">
+    ▣ Programação
+</button>
+
+
+            <button class="menu-item" disabled>
+                ▤ Parte Diária
+            </button>
+
+            <div class="menu-titulo">
+                GESTÃO DE FROTA
+            </div>
+
+            <button class="menu-item" onclick="location.href='veiculos.html'">
+                ◇ Veículos
+            </button>
+
+            <button class="menu-item ativo" onclick="location.href='motoristas.html'">
+                ◉ Motoristas
+            </button>
+
+            <button class="menu-item" disabled>
+                ◴ Quilometragem
+            </button>
+
+            <button class="menu-item" disabled>
+                ◈ Abastecimento
+            </button>
+
+            <button class="menu-item" disabled>
+                ⚙ Manutenção
+            </button>
+
+            <div class="menu-titulo">
+                ADMINISTRAÇÃO
+            </div>
+
+            <button class="menu-item" disabled>
+                ▥ Relatórios
+            </button>
+
+            <button class="menu-item"
+                    data-admin onclick="window.location.href='usuarios.html'" >
+                ◉ Usuários e pontos focais
+            </button>
+
+            <button class="menu-item"
+                    data-admin disabled>
+                ▤ Auditoria
+            </button>
+
+            <button class="menu-item"
+                    data-admin disabled>
+                ⚙ Configurações
+            </button>
+
+        </aside>
+
+        <main class="principal">
+
+            <header class="topo">
+
+                <button class="btn-menu"
+                        id="btn-menu"
+                        aria-label="Abrir menu"
+                        aria-expanded="false">
+                    ☰
+                </button>
+
+                <div>
+
+                    <h2>Motoristas</h2>
+
+                    <p>
+                        Prefeitura Municipal de Nova Lima
+                    </p>
+
+                </div>
+
+                <div class="usuario">
+
+                    <div class="avatar" id="avatar">
+                        DV
+                    </div>
+
+                    <div>
+
+                        <div class="usuario-nome"
+                             id="usuario-nome">
+                            —
+                        </div>
+
+                        <div class="usuario-perfil"
+                             id="usuario-perfil">
+                            —
+                        </div>
+
+                    </div>
+
+                    <button class="btn-sair"
+                            id="btn-sair">
+                        Sair
+                    </button>
+
+                </div>
+
+            </header>
+
+            
+<section class="conteudo" data-tabela="motoristas" data-rpc="cadastrar_motorista">
+ <article class="card cadastro-box">
+  <h3>Cadastro de motoristas</h3>
+  <form id="form-cadastro" hidden>
+   <div class="cadastro-grid"><label>Nome completo<input name="p_nome" type="text" required ></label><label>Matrícula<input name="p_matricula" type="text" ></label><label>Secretaria<select name="p_secretaria_id" required><option value="">Selecione</option></select></label><label>Categoria da CNH<select name="p_categoria_cnh" required><option value="">Selecione</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="AB">AB</option><option value="AC">AC</option><option value="AD">AD</option><option value="AE">AE</option></select></label><label>Validade da CNH<input name="p_validade_cnh" type="date" required ></label><label>Vínculo<select name="p_vinculo" required><option value="">Selecione</option><option value="efetivo">Efetivo</option><option value="comissionado">Comissionado</option><option value="contratado">Contratado</option><option value="terceirizado">Terceirizado</option><option value="cooperado">Cooperado</option><option value="outros">Outros</option></select></label><label>Telefone<input name="p_telefone" type="tel" ></label><label>Empresa responsável<input name="p_empresa" type="text" ></label><label>Número da CNH<input name="p_numero_cnh" type="text" ></label></div>
+   <button class="btn-atualizar" type="submit">Cadastrar</button>
+  </form>
+  <div id="status" class="status" role="status">Carregando...</div>
+ </article>
+ <article class="card cadastro-box">
+  <h3>Motoristas cadastrados</h3>
+  <p id="quantidade"></p>
+  <div class="tabela-cadastro">
+   <table>
+    <thead><tr><th data-col="nome">Nome</th><th data-col="matricula">Matrícula</th><th data-col="categoria_cnh">Categoria</th><th data-col="validade_cnh">Validade CNH</th><th data-col="vinculo">Vínculo</th><th data-col="secretaria_id">Secretaria</th><th data-col="ativo">Ativo</th></tr></thead>
+    <tbody id="registros"></tbody>
+   </table>
+  </div>
+ </article>
+ <footer class="rodape">Prefeitura Municipal de Nova Lima</footer>
+</section>
+</main></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase-config.js"></script>
+<script src="js/auth.js?v=20261218-3"></script>
+<script src="js/cadastros-frota.js"></script>
+</body></html>

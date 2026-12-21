@@ -582,3 +582,32 @@ A conclusão de MEL-007 refere-se apenas à hospedagem do piloto; a homologaçã
 DVTI DIGITAL 2.0
 SEMAD | Divisão Municipal de Transportes
 Prefeitura Municipal de Nova Lima
+
+
+### Complemento MEL-014 - Navegacao direta
+- Ocultar indicadores ao abrir a listagem.
+- Aplicar filtro automaticamente.
+- Disponibilizar botao Voltar.
+- Preservar o layout institucional.
+- Executar apos os testes operacionais.
+
+
+### Edicao e exclusao de registros em todos os modulos
+- Permitir editar todos os campos editaveis.
+- Permitir limpar campos opcionais.
+- Disponibilizar botoes Editar e Excluir.
+- Exigir confirmacao de exclusao.
+- Respeitar permissoes de acesso.
+- Registrar alteracoes na auditoria.
+- Preservar historico de registros vinculados.
+- Utilizar inativacao quando necessario.
+
+
+### Controle e alerta de vencimento da CNH
+- Alertas automaticos com 60, 30 e 15 dias de antecedencia.
+- Indicadores por cores no cadastro de motoristas.
+- Alertas no painel de gestao.
+- Notificar administrador, programador e motorista.
+- Bloquear programacao de motorista com CNH vencida.
+- Liberar apos atualizacao e validacao documental.
+- Prioridade: alta.

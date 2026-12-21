@@ -25,6 +25,9 @@
     const paginaProtegida = [
         "gestao.html",
         "gestao-solicitacoes.html",
+        "usuarios.html",
+        "motoristas.html",
+        "veiculos.html",
         "solicitante.html",
         "nova-solicitacao.html",
         "motorista.html"
