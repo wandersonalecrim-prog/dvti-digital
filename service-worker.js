@@ -5,7 +5,7 @@
 // Service Worker - Versao 1.0
 // =====================================================
 
-const CACHE_NAME = "dvti-digital-v4";
+const CACHE_NAME = "dvti-digital-v5";
 
 const ARQUIVOS_ESTATICOS = [
     "./css/tema-institucional.css",
