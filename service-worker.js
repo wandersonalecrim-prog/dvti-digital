@@ -5,7 +5,7 @@
 // Service Worker - Versao 1.0
 // =====================================================
 
-const CACHE_NAME = "dvti-digital-v1";
+const CACHE_NAME = "dvti-digital-v2";
 
 const ARQUIVOS_ESTATICOS = [
     "./css/tema-institucional.css",
@@ -91,7 +91,7 @@ self.addEventListener("fetch", event => {
 
     event.respondWith(
 
-        fetch(requisicao)
+        fetch(requisicao, { cache: "no-cache" })
             .catch(() => {
 
                 return caches.open(CACHE_NAME)
@@ -109,3 +109,9 @@ self.addEventListener("fetch", event => {
 });
 
 // FIM DO SERVICE WORKER
+
+self.addEventListener("message", event => {
+    if (event.data?.type === "DVTI_ATUALIZAR") {
+        self.skipWaiting();
+    }
+});

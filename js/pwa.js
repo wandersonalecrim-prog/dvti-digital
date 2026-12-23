@@ -19,7 +19,7 @@
 
                 const registro =
                     await navigator.serviceWorker.register(
-                        "./service-worker.js"
+                        "./service-worker.js", { updateViaCache: "none" }
                     );
 
                 console.info(
@@ -106,3 +106,63 @@
 })();
 
 // FIM DA CONFIGURACAO PWA
+
+/* DVTI - Verificacao de atualizacoes PWA */
+(() => {
+    if (!("serviceWorker" in navigator)) return;
+
+    let atualizarAgora = false;
+
+    navigator.serviceWorker.addEventListener(
+        "controllerchange", () => {
+            if (atualizarAgora) window.location.reload();
+        }
+    );
+
+    navigator.serviceWorker.ready.then(registro => {
+
+        function avisar() {
+            if (!registro.waiting ||
+                !navigator.serviceWorker.controller ||
+                document.getElementById("dvti-atualizar")) return;
+
+            const botao = document.createElement("button");
+            botao.id = "dvti-atualizar";
+            botao.textContent = "Nova versão disponível — Atualizar";
+            botao.style.cssText =
+                "position:fixed;bottom:16px;right:16px;z-index:99999;" +
+                "background:#16834b;color:white;padding:14px;" +
+                "border:0;border-radius:8px;cursor:pointer;";
+
+            botao.onclick = () => {
+                if (!confirm("Salvou os dados em preenchimento? Atualizar agora?")) return;
+                if (!registro.waiting) return;
+                atualizarAgora = true;
+                registro.waiting.postMessage({type:"DVTI_ATUALIZAR"});
+            };
+
+            document.body.appendChild(botao);
+        }
+
+        registro.addEventListener("updatefound", () => {
+            const worker = registro.installing;
+            worker?.addEventListener("statechange", () => {
+                if (worker.state === "installed") avisar();
+            });
+        });
+
+        function verificar() {
+            if (navigator.onLine) {
+                registro.update().then(avisar).catch(console.warn);
+            }
+        }
+
+        avisar();
+        verificar();
+
+        window.addEventListener("online", verificar);
+        document.addEventListener("visibilitychange", () => {
+            if (!document.hidden) verificar();
+        });
+    });
+})();
